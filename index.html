@@ -373,8 +373,7 @@ import {
 /* =====================================================================
    1. KONFIGURASI FIREBASE & WHATSAPP ADMIN
    ===================================================================== */
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
+const FIREBASE_CONFIG = {
   apiKey: "AIzaSyASXWUqR5WJYkLDg-9zEpGkWQd6Fseihq0",
   authDomain: "tarot-sarah.firebaseapp.com",
   projectId: "tarot-sarah",
@@ -949,6 +948,454 @@ function syncAdminView(){
     document.getElementById("statusNoteInput").value=readerStatusNote;
     selectedDraftStatus=readerStatus;
     renderReaderStatus();
+    renderAdmin();
+  }else{
+    adminEl.classList.add("hidden");
+    loginEl.classList.remove("hidden");
+  }
+}
+
+if(auth){
+  onAuthStateChanged(auth,async user=>{
+    currentUser=user;
+    if(user){
+      attachAdminListeners();
+      if(db&&servicesLoadedFromCloud&&services.every(s=>!s.docId)){
+        try{
+          for(const item of DEFAULT_SERVICES){
+            await setDoc(doc(db,"services",String(item.id)),item,{merge:true});
+          }
+        }catch(e){console.warn("Auto-seed skipped:",e);}
+      }
+    }else{
+      detachAdminListeners();
+      orders=[];
+      cloudClients=[];
+    }
+    syncAdminView();
+  });
+}
+
+document.getElementById("loginForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!auth)return toast("Firebase belum dikonfigurasi. Isi FIREBASE_CONFIG terlebih dahulu.");
+  const email=document.getElementById("loginEmail").value.trim();
+  const pass=document.getElementById("loginPass").value;
+  const btn=document.getElementById("loginSubmitBtn");
+  btn.disabled=true;btn.textContent="Memverifikasi...";
+  try{
+    await signInWithEmailAndPassword(auth,email,pass);
+    document.getElementById("loginPass").value="";
+    toast("Berhasil masuk ke Admin Portal.");
+  }catch(err){
+    const code=err.code||"";
+    if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found"){
+      toast("Email atau password admin salah.");
+    }else if(code==="auth/too-many-requests"){
+      toast("Terlalu banyak percobaan gagal. Coba lagi beberapa saat.");
+    }else{
+      toast("Login gagal: "+(err.message||code));
+    }
+  }finally{
+    btn.disabled=false;btn.textContent="Masuk Admin";
+  }
+};
+
+document.getElementById("demoBypassBtn").onclick=()=>{
+  demoBypassOn=true;
+  orders=readLocal("ts_orders",[]);
+  cloudClients=readLocal("ts_clients",[]);
+  syncAdminView();
+  toast("Masuk dalam mode pratinjau lokal.");
+};
+
+document.getElementById("logoutBtn").onclick=async()=>{
+  if(auth&&currentUser)await signOut(auth);
+  demoBypassOn=false;
+  syncAdminView();
+  toast("Berhasil keluar.");
+};
+
+/* --- ADMIN SETTINGS & PASSWORD UPDATE --- */
+document.getElementById("waSettingsForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!isAdminAuthorized())return;
+  const normalized=normalizePhone(document.getElementById("adminWaInput").value);
+  if(normalized.length<9)return toast("Nomor WhatsApp tidak valid.");
+  adminWhatsapp=normalized;
+  saveLocal("ts_admin_wa",adminWhatsapp);
+  document.getElementById("adminWaInput").value=adminWhatsapp;
+  if(db){
+    await setDoc(doc(db,"settings","store"),{adminWhatsapp,updatedAt:serverTimestamp()},{merge:true});
+  }
+  toast("Nomor WhatsApp admin disimpan ke Cloud.");
+};
+
+document.getElementById("changePassForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!auth||!currentUser)return toast("Fitur ini aktif saat login dengan Firebase Authentication.");
+  const curPass=document.getElementById("curPass").value;
+  const newPass=document.getElementById("newAdminPass").value;
+  const confirmPass=document.getElementById("confirmNewPass").value;
+  if(newPass.length<8)return toast("Password baru minimal 8 karakter.");
+  if(newPass!==confirmPass)return toast("Konfirmasi password baru tidak cocok.");
+  try{
+    const cred=EmailAuthProvider.credential(currentUser.email,curPass);
+    await reauthenticateWithCredential(currentUser,cred);
+    await updatePassword(currentUser,newPass);
+    e.target.reset();
+    toast("Password admin Firebase berhasil diperbarui.");
+  }catch(err){
+    if(err.code==="auth/wrong-password"||err.code==="auth/invalid-credential"){
+      toast("Password saat ini tidak sesuai.");
+    }else{
+      toast("Gagal memperbarui password: "+(err.message||err.code));
+    }
+  }
+};
+
+/* --- ADMIN PORTAL TABS, SEARCH & CRUD --- */
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".adminTab").forEach(x=>x.classList.add("hidden"));
+  document.getElementById("tab-"+b.dataset.tab).classList.remove("hidden");
+  renderAdmin();
+});
+document.getElementById("orderSearch").oninput=()=>renderAdmin();
+document.getElementById("clientSearch").oninput=()=>renderAdmin();
+
+function statusClass(s){
+  return s==="Awaiting Payment"?"st-Awaiting":s==="Paid"?"st-Paid":s==="In Progress"?"st-In":s==="Completed"?"st-Completed":"st-Cancelled";
+}
+
+function contactQuickLink(name,contact,extraText=""){
+  const raw=(contact||"").trim();
+  if(raw.startsWith("@")){
+    return `<a class="btn secondary small" href="https://instagram.com/${encodeURIComponent(raw.slice(1))}" target="_blank" rel="noopener">IG</a>`;
+  }
+  const phone=normalizePhone(raw);
+  if(phone.length>=9){
+    const msg=extraText||`Halo ${name}, terima kasih sudah menghubungi Tarot Sarah ☾`;
+    return `<a class="btn wa small" href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Chat WA</a>`;
+  }
+  return "";
+}
+
+function orderRows(list){
+  if(!list.length)return '<div class="empty">Belum ada pesanan yang cocok.</div>';
+  const onProgressList=orders.filter(x=>x.status==="In Progress").sort((a,b)=>(a.createdAtMs||0)-(b.createdAtMs||0));
+  return `<table><thead><tr><th>ID / Tanggal</th><th>Klien</th><th>Layanan</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${list.map(o=>{
+    const oid=o.docId||o.id;
+    const code=o.orderCode||o.id;
+    const qPos=o.status==="In Progress"?onProgressList.findIndex(x=>(x.docId||x.id)===oid)+1:0;
+    const replyMsg=`Halo ${o.name}, terima kasih sudah memesan *${o.service}* (${code}) di Tarot Sarah ☾`;
+    return `<tr><td><b>${esc(code)}</b><br><span class="tiny">${new Date(o.date).toLocaleDateString("id-ID")}</span></td><td>${esc(o.name)}<br><span class="tiny">${esc(o.contact)}${o.zodiac?" · "+esc(o.zodiac):""}</span></td><td>${esc(o.service)}</td><td>${rupiah(o.price)}</td><td><span class="status ${statusClass(o.status)}">${esc(o.status)}${qPos?` (#${qPos})`:""}</span></td><td><div class="actionsrow">${contactQuickLink(o.name,o.contact,replyMsg)}<select aria-label="Ubah status" onchange="changeStatus('${esc(oid)}',this.value)" style="width:auto;padding:6px;font-size:11px"><option ${o.status==="Awaiting Payment"?"selected":""}>Awaiting Payment</option><option ${o.status==="Paid"?"selected":""}>Paid</option><option ${o.status==="In Progress"?"selected":""}>In Progress</option><option ${o.status==="Completed"?"selected":""}>Completed</option><option ${o.status==="Cancelled"?"selected":""}>Cancelled</option></select><button class="btn danger small" onclick="deleteOrder('${esc(oid)}')">Hapus</button></div></td></tr><tr><td colspan="6"><span class="tiny">Pertanyaan: ${esc(o.questions)} ${o.notes?" · Catatan: "+esc(o.notes):""}</span></td></tr>`;
+  }).join("")}</tbody></table>`;
+}
+
+window.changeStatus=async(oid,status)=>{
+  if(!isAdminAuthorized())return;
+  const targetOrder=orders.find(o=>String(o.docId||o.id)===String(oid));
+  if(db){
+    await updateDoc(doc(db,"orders",oid),{status});
+    if(targetOrder)await syncOrderQueueDoc(oid,{...targetOrder,status});
+  }else{
+    orders=orders.map(o=>(o.docId||o.id)===oid?{...o,status}:o);
+    saveLocal("ts_orders",orders);
+    renderAdmin();
+    renderPublicQueue();
+  }
+  toast(status==="In Progress"?"Status diubah ke In Progress & masuk daftar antrian publik.":"Status pesanan diperbarui.");
+};
+
+window.deleteOrder=async oid=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm("Hapus pesanan ini? (Data profil klien di tab Klien tetap aman tersimpan)"))return;
+  if(db){
+    await Promise.all([
+      deleteDoc(doc(db,"orders",oid)),
+      deleteDoc(doc(db,"queue",oid)).catch(()=>{})
+    ]);
+  }else{
+    orders=orders.filter(o=>(o.docId||o.id)!==oid);
+    saveLocal("ts_orders",orders);
+    renderAdmin();
+    renderPublicQueue();
+  }
+  toast("Pesanan dihapus.");
+};
+
+/* --- CLOUD CLIENT MANAGEMENT --- */
+function mergedClientsList(){
+  const map=new Map();
+  cloudClients.forEach(c=>{
+    const key=c.docId||c.contactKey||toClientKey(c.contact);
+    map.set(key,{...c,clientKey:key});
+  });
+  orders.forEach(o=>{
+    const key=o.contactKey||toClientKey(o.contact);
+    if(!map.has(key)){
+      map.set(key,{
+        clientKey:key,
+        name:o.name,
+        contact:o.contact,
+        zodiac:o.zodiac||"",
+        lastOrderDate:o.date,
+        lastService:o.service,
+        readerNotes:""
+      });
+    }
+  });
+  return [...map.values()];
+}
+
+document.getElementById("addClientBtn").onclick=async()=>{
+  if(!isAdminAuthorized())return;
+  const name=prompt("Nama klien:");if(!name)return;
+  const contact=prompt("Kontak WhatsApp / Instagram (@username):");if(!contact)return;
+  const zodiac=(prompt("Zodiak (opsional):","")||"").trim();
+  const readerNotes=(prompt("Catatan khusus untuk klien ini (opsional):","")||"").trim();
+  const clientKey=toClientKey(contact);
+  const payload={name:name.trim(),contact:contact.trim(),contactKey:clientKey,zodiac,readerNotes,updatedAtMs:Date.now()};
+  if(db){
+    await setDoc(doc(db,"clients",clientKey),payload,{merge:true});
+  }else{
+    cloudClients.unshift({docId:clientKey,...payload});
+    saveLocal("ts_clients",cloudClients);
+    renderAdmin();
+  }
+  toast("Klien ditambahkan ke Cloud Database.");
+};
+
+window.editClientNotes=async(clientKey,name,contact)=>{
+  if(!isAdminAuthorized())return;
+  const existing=mergedClientsList().find(c=>c.clientKey===clientKey);
+  const nextNote=prompt(`Catatan privat untuk ${name} (tersinkronisasi di semua perangkat):`,existing?.readerNotes||"");
+  if(nextNote===null)return;
+  const payload={name,contact,contactKey:clientKey,readerNotes:nextNote.trim(),updatedAtMs:Date.now()};
+  if(db){
+    await setDoc(doc(db,"clients",clientKey),payload,{merge:true});
+  }else{
+    const idx=cloudClients.findIndex(c=>c.clientKey===clientKey);
+    if(idx>=0)cloudClients[idx]={...cloudClients[idx],...payload};
+    else cloudClients.unshift({docId:clientKey,...payload});
+    saveLocal("ts_clients",cloudClients);
+    renderAdmin();
+  }
+  toast("Catatan klien disimpan ke Cloud.");
+};
+
+window.deleteClientRecord=async clientKey=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm("Hapus catatan profil klien ini dari Cloud?"))return;
+  if(db){
+    await deleteDoc(doc(db,"clients",clientKey));
+  }else{
+    cloudClients=cloudClients.filter(c=>c.clientKey!==clientKey);
+    saveLocal("ts_clients",cloudClients);
+    renderAdmin();
+  }
+  toast("Profil klien dihapus.");
+};
+
+function renderAdmin(){
+  if(!isAdminAuthorized())return;
+  const allClients=mergedClientsList();
+  const paid=orders.filter(o=>["Paid","Completed"].includes(o.status));
+  const revenue=paid.reduce((a,o)=>a+Number(o.price||0),0);
+
+  document.getElementById("statClients").textContent=allClients.length;
+  document.getElementById("statOrders").textContent=orders.length;
+  document.getElementById("statActive").textContent=orders.filter(o=>o.status==="In Progress").length;
+  document.getElementById("statRevenue").textContent=rupiah(revenue);
+  document.getElementById("recentOrders").innerHTML=orderRows(orders.slice(0,5));
+
+  const oQuery=(document.getElementById("orderSearch")?.value||"").trim().toLowerCase();
+  const filteredOrders=oQuery?orders.filter(o=>[o.orderCode,o.name,o.contact,o.service,o.questions].some(v=>String(v||"").toLowerCase().includes(oQuery))):orders;
+  document.getElementById("ordersTable").innerHTML=orderRows(filteredOrders);
+
+  const cQuery=(document.getElementById("clientSearch")?.value||"").trim().toLowerCase();
+  const filteredClients=cQuery?allClients.filter(c=>[c.name,c.contact,c.zodiac,c.readerNotes].some(v=>String(v||"").toLowerCase().includes(cQuery))):allClients;
+
+  document.getElementById("clientsTable").innerHTML=filteredClients.length?`<table><thead><tr><th>Klien</th><th>Kontak</th><th>Riwayat</th><th>Catatan Reader</th><th>Aksi</th></tr></thead><tbody>${filteredClients.map(c=>{
+    const clientOrders=orders.filter(o=>(o.contactKey||toClientKey(o.contact))===c.clientKey);
+    const totalSpent=clientOrders.filter(o=>["Paid","Completed"].includes(o.status)).reduce((s,o)=>s+Number(o.price||0),0);
+    const lastDate=c.lastOrderDate||clientOrders[0]?.date;
+    return `<tr>
+      <td><b>${esc(c.name)}</b>${c.zodiac?`<br><span class="tiny">Zodiak: ${esc(c.zodiac)}</span>`:""}</td>
+      <td>${esc(c.contact)}</td>
+      <td>${clientOrders.length} pesanan · ${rupiah(totalSpent)}<br><span class="tiny">${lastDate?"Terakhir: "+new Date(lastDate).toLocaleDateString("id-ID"):"Belum ada pesanan"}</span></td>
+      <td><span class="tiny">${c.readerNotes?esc(c.readerNotes):"<em>Belum ada catatan</em>"}</span></td>
+      <td><div class="actionsrow">
+        ${contactQuickLink(c.name,c.contact)}
+        <button class="btn secondary small" onclick="editClientNotes('${esc(c.clientKey)}','${esc(c.name)}','${esc(c.contact)}')">Catatan</button>
+        <button class="btn danger small" onclick="deleteClientRecord('${esc(c.clientKey)}')">Hapus</button>
+      </div></td>
+    </tr>`;
+  }).join("")}</tbody></table>`:'<div class="empty">Database klien masih kosong.</div>';
+
+  const sortedServices=[...services].sort((a,b)=>(a.id||999)-(b.id||999));
+  document.getElementById("servicesTable").innerHTML=`<table><thead><tr><th>Nama layanan</th><th>Harga</th><th>Deskripsi</th><th>Aksi</th></tr></thead><tbody>${sortedServices.map(s=>{
+    const sid=String(s.docId||s.id);
+    return `<tr><td>${esc(s.name)}</td><td>${rupiah(s.price)}</td><td>${esc(s.desc)}</td><td><div class="actionsrow"><button class="btn secondary small" onclick="editService('${esc(sid)}')">Edit</button><button class="btn danger small" onclick="removeService('${esc(sid)}')">Hapus</button></div></td></tr>`;
+  }).join("")}</tbody></table>`;
+
+  document.getElementById("financeRevenue").textContent=rupiah(revenue);
+  document.getElementById("financePaid").textContent=paid.length;
+  document.getElementById("financeList").innerHTML=paid.length?orderRows(paid):'<div class="empty">Belum ada pemasukan tercatat. Ubah status pesanan menjadi Paid atau Completed untuk mencatat pembayaran.</div>';
+}
+
+document.getElementById("seedServicesBtn").onclick=async()=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm("Unggah seluruh 25 menu default ke Firestore?"))return;
+  if(db){
+    for(const item of DEFAULT_SERVICES){
+      await setDoc(doc(db,"services",String(item.id)),item,{merge:true});
+    }
+    toast("25 menu berhasil disinkronkan ke Firestore.");
+  }else{
+    services=[...DEFAULT_SERVICES];
+    saveLocal("ts_services",services);
+    renderServices();renderAdmin();
+    toast("25 menu dimuat ke mode lokal.");
+  }
+};
+
+document.getElementById("addServiceBtn").onclick=async()=>{
+  if(!isAdminAuthorized())return;
+  const name=prompt("Nama layanan:");if(!name)return;
+  const price=Number(prompt("Harga (angka rupiah):","15000"));if(!Number.isFinite(price)||price<0)return toast("Harga tidak valid.");
+  const desc=prompt("Deskripsi layanan:","Layanan tarot dan oracle. Gratis 1 Oracle Card.");if(desc===null)return;
+  const nextId=Date.now();
+  const item={id:nextId,name:name.trim(),price,priceLabel:rupiah(price),desc:desc.trim(),cards:"Sesuai topik",symbol:"✧"};
+  if(db){
+    await setDoc(doc(db,"services",String(nextId)),item);
+  }else{
+    services.push(item);saveLocal("ts_services",services);renderServices();renderAdmin();
+  }
+  toast("Layanan ditambahkan.");
+};
+
+window.editService=async sid=>{
+  if(!isAdminAuthorized())return;
+  const s=services.find(x=>String(x.docId||x.id)===String(sid));
+  if(!s)return;
+  const name=prompt("Nama layanan:",s.name);if(name===null)return;
+  const price=Number(prompt("Harga:",s.price));if(!Number.isFinite(price)||price<0)return toast("Harga tidak valid.");
+  const desc=prompt("Deskripsi:",s.desc);if(desc===null)return;
+  if(db){
+    await setDoc(doc(db,"services",String(sid)),{...s,name:name.trim(),price,priceLabel:rupiah(price),desc:desc.trim()},{merge:true});
+  }else{
+    services=services.map(x=>String(x.docId||x.id)===String(sid)?{...x,name:name.trim(),price,priceLabel:rupiah(price),desc:desc.trim()}:x);
+    saveLocal("ts_services",services);renderServices();renderAdmin();
+  }
+  toast("Layanan diperbarui.");
+};
+
+window.removeService=async sid=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm("Hapus layanan ini dari katalog?"))return;
+  if(db){
+    await deleteDoc(doc(db,"services",String(sid)));
+  }else{
+    services=services.filter(x=>String(x.docId||x.id)!==String(sid));
+    saveLocal("ts_services",services);renderServices();renderAdmin();
+  }
+  toast("Layanan dihapus.");
+};
+
+document.getElementById("exportBtn").onclick=()=>{
+  if(!isAdminAuthorized())return;
+  const csv=[["ID","Tanggal","Nama","Kontak","Layanan","Harga","Status","Pertanyaan","Catatan"],...orders.map(o=>[o.orderCode||o.id,o.date,o.name,o.contact,o.service,o.price,o.status,o.questions,o.notes])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download="tarot-sarah-orders.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>.textContent=orderCode;
+    document.getElementById("recSummary").innerHTML=`
+      <div class="receipt-row"><span>ID Pesanan</span><strong>${esc(orderCode)}</strong></div>
+      <div class="receipt-row"><span>Nama</span><strong>${esc(orderPayload.name)}</strong></div>
+      <div class="receipt-row"><span>Kontak</span><strong>${esc(orderPayload.contact)}</strong></div>
+      <div class="receipt-row"><span>Layanan</span><strong>${esc(orderPayload.service)}</strong></div>
+      ${addons.length?`<div class="receipt-row"><span>Add-On</span><strong>${esc(addons.join(", "))}</strong></div>`:""}
+      <div class="receipt-row"><span>Estimasi Total</span><strong style="color:var(--lav)">${rupiah(orderPayload.price)}</strong></div>
+    `;
+    document.getElementById("waConfirmLink").href=waUrl;
+    document.getElementById("waMessagePreview").textContent=lastOrderText;
+
+    document.getElementById("orderForm").classList.add("hidden");
+    document.getElementById("orderReceipt").classList.remove("hidden");
+    toast("Pesanan tersimpan! Simpan ID Pesanan untuk cek antrian.");
+  }catch(err){
+    console.error(err);
+    toast("Gagal menyimpan pesanan: "+(err.message||"Periksa Firestore Rules / koneksi."));
+  }finally{
+    btn.disabled=false;btn.textContent="Kirim & Lanjut ke Konfirmasi WhatsApp";
+  }
+};
+
+/* --- ADMIN AUTHENTICATION & REAL-TIME CLOUD LISTENERS --- */
+function isAdminAuthorized(){
+  return Boolean((auth&&currentUser)||(!isFirebaseConfigured&&demoBypassOn));
+}
+
+function detachAdminListeners(){
+  if(unsubOrders){unsubOrders();unsubOrders=null;}
+  if(unsubClients){unsubClients();unsubClients=null;}
+}
+
+function attachAdminListeners(){
+  detachAdminListeners();
+  if(!db)return;
+
+  const qOrders=query(collection(db,"orders"),orderBy("createdAtMs","desc"));
+  unsubOrders=onSnapshot(qOrders,snap=>{
+    orders=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    renderAdmin();
+  },err=>{
+    console.error("Firestore orders error:",err);
+    toast("Gagal memuat pesanan: "+(err.message||"Cek Firestore Rules."));
+  });
+
+  const qClients=query(collection(db,"clients"),orderBy("updatedAtMs","desc"));
+  unsubClients=onSnapshot(qClients,snap=>{
+    cloudClients=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    renderAdmin();
+  },err=>{
+    console.error("Firestore clients error:",err);
+  });
+}
+
+function syncAdminView(){
+  const loginEl=document.getElementById("loginView");
+  const adminEl=document.getElementById("adminView");
+  const badge=document.getElementById("firebaseStatusBadge");
+  const hint=document.getElementById("firebaseSetupHint");
+  const bypassBtn=document.getElementById("demoBypassBtn");
+
+  if(isFirebaseConfigured){
+    badge.textContent="● Firebase Connected";
+    badge.className="pill live";
+    hint.classList.add("hidden");
+    bypassBtn.classList.add("hidden");
+  }else{
+    badge.textContent="● Config Belum Diisi";
+    badge.className="pill demo";
+    hint.classList.remove("hidden");
+    bypassBtn.classList.remove("hidden");
+  }
+
+  if(isAdminAuthorized()){
+    loginEl.classList.add("hidden");
+    adminEl.classList.remove("hidden");
+    document.getElementById("activeAdminEmail").textContent=currentUser?currentUser.email:"Mode Pratinjau Lokal";
+    document.getElementById("adminSyncBadge").textContent=db?"● Firestore Cloud Sync":"● Local Demo Mode";
+    document.getElementById("adminSyncBadge").className=db?"pill live":"pill demo";
+    document.getElementById("adminWaInput").value=adminWhatsapp;
     renderAdmin();
   }else{
     adminEl.classList.add("hidden");
