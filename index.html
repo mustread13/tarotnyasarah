@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211735">
+<title>Tarot Sarah — Readings & Client Portal</title>
+<style>
+:root{--bg:#120e1d;--panel:#211a30;--panel2:#2b2240;--ink:#f7f0ff;--muted:#c1b4d4;--lav:#c9a9ff;--pink:#e7c1e8;--gold:#e8d3a5;--line:#4a3b61;--good:#9ed7bd;--warn:#f0d28e;--bad:#f0a8b4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#34244c 0,transparent 36%),radial-gradient(ellipse at 90% 18%,#292044 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}.topbar{position:sticky;top:0;z-index:10;background:#160f24eF;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff17}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:21px;letter-spacing:.04em}.moon{color:var(--gold);font-size:25px}.navlinks{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.navlinks button,.ghost{background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 12px;border-radius:999px}.navlinks button:hover,.navlinks button.active{color:var(--ink);border-color:var(--line);background:#ffffff09}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0;border-radius:999px;padding:11px 18px;background:linear-gradient(120deg,#c9a9ff,#e7c1e8);color:#241832;font-weight:700;box-shadow:0 8px 24px #0003}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn.small{padding:7px 12px;font-size:12px}.btn.secondary{background:#382b50;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.danger{background:#583044;color:#ffe6ec;box-shadow:none}.btn.wa{background:linear-gradient(120deg,#9ed7bd,#b8f2d7);color:#142b22}.hero{padding:72px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:clamp(44px,7vw,76px)/1.04 Georgia,serif;margin:16px 0;color:#fff7ff}.hero h1 em{font-weight:400;color:var(--lav)}.lead{color:var(--muted);font-size:17px;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.orb{min-height:350px;position:relative;display:grid;place-items:center}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #c9a9ff55;border-radius:50%;width:280px;height:280px;box-shadow:0 0 65px #a87be822,inset 0 0 50px #a87be811}.orb:after{width:220px;height:220px;border-color:#e8d3a577}.orbcore{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d8ff,#9874c4 35%,#37264f 72%);display:grid;place-items:center;font-size:68px;box-shadow:0 0 80px #b88bff55;z-index:1}.star{position:absolute;color:var(--gold)}.s1{top:14%;left:20%}.s2{right:13%;top:22%;font-size:22px}.s3{bottom:16%;left:19%;font-size:20px}.s4{bottom:20%;right:18%}.section{padding:58px 0}.sectionhead{text-align:center;margin-bottom:30px}.sectionhead h2,.pagehead h1{font:38px Georgia,serif;margin:8px 0}.sectionhead p,.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#2a203d,#1d172b);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 15px 40px #0002}.card .symbol{font-size:25px;color:var(--gold)}.card h3{font:22px Georgia,serif;margin:10px 0 5px}.price{font-size:22px;color:var(--lav);font-weight:700;margin:14px 0}.card p{color:var(--muted);font-size:14px}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px}.pill.live{border-color:#5b9c7f;color:var(--good);background:#244a3c44}.pill.demo{border-color:#9e8249;color:var(--warn);background:#6c522444}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px;border-left:1px solid var(--line)}.step b{color:var(--gold);font:26px Georgia,serif}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.page{padding:42px 0 70px;min-height:75vh}.pagehead{margin-bottom:24px}.pagehead p{color:var(--muted);margin:5px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#171222;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--lav);box-shadow:0 0 0 3px #c9a9ff18}textarea{min-height:100px;resize:vertical}.formcard{max-width:760px;margin:auto}.notice{padding:12px 14px;border:1px solid #8f75b5;border-radius:12px;background:#8f75b51a;color:#e9dcff;font-size:13px}.notice.warn{border-color:#9e8249;background:#6c522433;color:#ffe4a5}.success{color:var(--good)}.adminlayout{display:grid;grid-template-columns:220px 1fr;gap:18px}.sidebar{align-self:start;position:sticky;top:90px}.sidebtn{display:block;width:100%;text-align:left;padding:11px 13px;border:0;background:transparent;color:var(--muted);border-radius:10px;margin:3px 0}.sidebtn.active,.sidebtn:hover{background:#ffffff0d;color:var(--ink)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{padding:17px;border:1px solid var(--line);background:#211a30;border-radius:15px}.stat small{color:var(--muted)}.stat strong{display:block;font:27px Georgia,serif;margin-top:5px}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:15px 0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:680px;background:#1d172b}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #ffffff12;font-size:13px}th{color:var(--muted);font-weight:600;background:#ffffff08}tr:last-child td{border-bottom:0}.status{border-radius:99px;padding:4px 9px;font-size:11px;white-space:nowrap}.st-Awaiting{background:#6c5224;color:#ffe4a5}.st-Paid{background:#294b55;color:#b9efff}.st-In{background:#45345f;color:#e0caff}.st-Completed{background:#244a3c;color:#b8f2d7}.st-Cancelled{background:#583044;color:#ffd0da}.empty{text-align:center;padding:32px;color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hidden{display:none!important}.loginbox{max-width:450px;margin:35px auto}.loginbox .card{padding:28px}.loginbox h2{font:30px Georgia,serif;margin-top:0;margin-bottom:8px}.actionsrow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.tiny{font-size:11px;color:var(--muted)}.toast{position:fixed;bottom:20px;right:20px;padding:13px 17px;border-radius:12px;background:#34264b;border:1px solid var(--lav);box-shadow:0 10px 30px #0006;z-index:30}.quote{font:italic 22px Georgia,serif;color:#e9dafa;text-align:center;max-width:700px;margin:auto}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.cleanlist{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px}.cleanlist li{margin-bottom:6px}.addonbox{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#171222}.addonitem{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink);cursor:pointer}.addonitem span{display:flex;align-items:center;gap:8px}.addonitem input{width:auto;margin:0}
+.pw-wrap{position:relative;display:flex;align-items:center}.pw-wrap input{padding-right:64px}.pw-toggle{position:absolute;right:8px;background:#2b2240;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 9px;font-size:11px}.pw-toggle:hover{color:var(--ink)}.receipt{background:#171222;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff10;font-size:13px}.receipt-row:last-child{border-bottom:0}.receipt-row span:first-child{color:var(--muted)}.receipt-row strong{text-align:right;max-width:65%}.wa-preview{background:#120e1d;border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:12px;color:var(--muted);white-space:pre-wrap;margin-top:12px}.searchbar{max-width:260px;padding:8px 12px;font-size:13px}
+.queue-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}.queue-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#261d38,#1b1528);transition:transform .15s,border-color .2s}.queue-item.mine{border-color:var(--gold);background:linear-gradient(145deg,#35274d,#211833);box-shadow:0 0 28px #e8d3a524}.queue-left{display:flex;align-items:center;gap:14px}.queue-num{min-width:46px;height:46px;border-radius:14px;background:#34264b;border:1px solid var(--lav);display:grid;place-items:center;font:700 18px Georgia,serif;color:var(--gold)}.queue-item.mine .queue-num{background:var(--gold);color:#241832;border-color:var(--gold)}.queue-meta h4{margin:0;font:17px Georgia,serif;color:var(--ink)}.queue-meta p{margin:3px 0 0;font-size:13px;color:var(--muted)}.queue-match{padding:14px 16px;border-radius:14px;border:1px solid var(--gold);background:#e8d3a518;color:#fff6df;margin-top:14px;font-size:14px}
+
+/* READER STATUS STYLES */
+.status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:#211a30;color:var(--ink);white-space:nowrap}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.rs-available{border-color:#5b9c7f;background:#244a3c55;color:#c7f7e0}.rs-available .status-dot{background:var(--good);box-shadow:0 0 8px var(--good)}
+.rs-busy{border-color:#a88744;background:#6c522455;color:#ffe7ad}.rs-busy .status-dot{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.rs-offhours{border-color:#a55269;background:#58304455;color:#ffd6e0}.rs-offhours .status-dot{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.status-banner{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:#211a30cc;margin-bottom:18px;font-size:13px}
+.status-banner.rs-available{border-color:#5b9c7f;background:#244a3c33}
+.status-banner.rs-busy{border-color:#a88744;background:#6c522433}
+.status-banner.rs-offhours{border-color:#a55269;background:#58304433}
+.status-banner .status-dot{margin-top:5px;flex-shrink:0}
+.status-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.status-opt{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#171222;color:var(--muted);font-size:13px;font-weight:600;transition:all .15s}
+.status-opt:hover{border-color:var(--lav);color:var(--ink)}
+.status-opt.selected.opt-available{border-color:#5b9c7f;background:#244a3c66;color:#d6ffeb}
+.status-opt.selected.opt-busy{border-color:#a88744;background:#6c522466;color:#ffebb8}
+.status-opt.selected.opt-offhours{border-color:#a55269;background:#58304466;color:#ffe0e8}
+
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <div class="brand-wrap">
+    <div class="brand"><span class="moon">☾</span><span>TAROT SARAH</span></div>
+    <span id="navStatusPill" class="status-pill rs-available" title="Status Kak Sarah saat ini"><span class="status-dot"></span><span>Available</span></span>
+  </div>
+  <nav class="navlinks" aria-label="Navigasi">
+    <button class="active" data-page="home">Beranda</button>
+    <button data-page="services">Layanan</button>
+    <button data-page="order">Pesan Reading</button>
+    <button data-page="queue">Antrian</button>
+    <button data-page="admin">Admin</button>
+  </nav>
+</div></header>
+<main>
+<section id="home" class="view">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Non AI Tarot Reader · A moment to listen to the universe</div>
+      <h1>Temukan makna di balik <em>perjalananmu.</em></h1>
+      <div id="heroStatusBanner" class="status-banner rs-available" style="margin-top:16px"></div>
+      <p class="lead">Ruang refleksi melalui tarot dan oracle untuk membantu kamu melihat situasi dari sudut pandang yang berbeda. Bukan kepastian masa depan, melainkan teman untuk memahami pilihan hari ini.</p>
+      <div class="actions"><button class="btn" data-go="services">Jelajahi Reading</button><button class="btn secondary" data-go="order">Mulai Konsultasi</button><button class="btn secondary" data-go="queue">Cek Antrian</button></div>
+    </div>
+    <div class="orb" aria-label="Ilustrasi bulan dan bintang"><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><span class="star s4">☽</span><div class="orbcore">☾</div></div>
+  </div>
+  <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">A gentle reminder</div><h2>Setiap jawaban dimulai dari dalam diri.</h2><p>Ambil yang terasa relevan, tinggalkan yang tidak sesuai.</p></div><p class="quote">“The cards don't decide your path. They help you notice the paths already in front of you.”</p></div></div>
+  <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">Mulai dari sini</div><h2>Reading pilihan</h2></div><div class="cards" id="homeServices"></div></div></div>
+  <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">How it works</div><h2>Proses pemesanan</h2></div><div class="how"><div class="step"><b>01</b><h3>Pilih reading</h3><p class="muted">Tentukan layanan yang paling sesuai dengan pertanyaanmu.</p></div><div class="step"><b>02</b><h3>Kirim form & WA</h3><p class="muted">Isi form lalu klik tombol konfirmasi WhatsApp agar langsung terhubung dengan Sarah.</p></div><div class="step"><b>03</b><h3>Pantau antrian</h3><p class="muted">Setelah pembayaran dikonfirmasi, cek posisi antrian reading kamu di tab Antrian.</p></div></div></div></div>
+</section>
+
+<section id="services" class="view hidden"><div class="wrap page">
+  <div class="pagehead"><div class="eyebrow">Tarot Sarah menu · Non AI Tarot Reader</div><h1>Layanan Reading</h1><p>Pilih ruang refleksi yang paling dekat dengan hal yang sedang kamu hadapi. <strong style="color:var(--gold)">Setiap paket sudah termasuk gratis 1 Oracle Card.</strong></p></div>
+  <div class="cards" id="allServices"></div>
+  <div class="split" style="margin-top:24px">
+    <div class="card">
+      <div class="eyebrow">Tambahan</div>
+      <h3>Add-On</h3>
+      <ul class="cleanlist">
+        <li><strong>Pertanyaan (tambahan):</strong> Rp5.000 – Rp10.000 / question</li>
+        <li><strong>Oracle Message (tambahan):</strong> Rp2.000</li>
+        <li><strong>Extra Oracle Card:</strong> Rp2.000 / kartu</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Penting diketahui</div>
+      <h3>Catatan & Ketentuan</h3>
+      <ul class="cleanlist">
+        <li>Reading bersifat spiritual dan reflektif, bukan kepastian mutlak.</li>
+        <li>Tidak menerima pertanyaan mengenai kematian, penyakit serius, perjudian, atau hal yang melanggar hukum.</li>
+        <li>Hasil reading bersifat rahasia.</li>
+        <li>Harap berikan informasi yang jelas.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="order" class="view hidden"><div class="wrap page"><div class="pagehead" style="text-align:center"><div class="eyebrow">Your reading begins here</div><h1>Form Pemesanan</h1><p>Isi detail berikut. Setelah kirim, klik tombol WhatsApp untuk konfirmasi langsung ke Sarah.</p></div>
+  <div class="formcard">
+    <div id="orderStatusBanner" class="status-banner rs-available"></div>
+  </div>
+  <div class="card formcard">
+    <form id="orderForm" class="formgrid">
+      <div class="field"><label>Nama / Username *</label><input name="name" required placeholder="Nama kamu"></div>
+      <div class="field"><label>Kontak (WhatsApp / Instagram) *</label><input name="contact" required placeholder="0812xxxx / @username"></div>
+      <div class="field"><label>Pilih layanan *</label><select name="service" id="serviceSelect" required></select></div>
+      <div class="field"><label>Zodiak (opsional)</label><input name="zodiac" placeholder="Contoh: Libra"></div>
+      <div class="field full">
+        <label>Add-On (opsional)</label>
+        <div class="addonbox">
+          <label class="addonitem"><span><input type="checkbox" name="addonExtraOracle" value="2000">Extra Oracle Card</span><span class="pill">+Rp2.000 / kartu</span></label>
+          <label class="addonitem"><span><input type="checkbox" name="addonOracleMsg" value="2000">Oracle Message (tambahan)</span><span class="pill">+Rp2.000</span></label>
+          <label class="addonitem"><span><input type="checkbox" name="addonExtraQ" value="0">Pertanyaan tambahan (konfirmasi admin)</span><span class="pill">Rp5.000–Rp10.000 / question</span></label>
+        </div>
+      </div>
+      <div class="field full"><label>Pertanyaan / fokus reading *</label><textarea name="questions" required placeholder="Tuliskan konteks dan pertanyaanmu secara singkat dan jelas..."></textarea></div>
+      <div class="field full"><label>Catatan tambahan (opsional)</label><textarea name="notes" placeholder="Informasi tambahan yang ingin disampaikan..."></textarea></div>
+      <div class="field full"><label><input type="checkbox" required style="width:auto;margin-right:8px">Saya memahami reading bersifat spiritual & reflektif (bukan kepastian mutlak), bersifat rahasia, dan tidak mengajukan pertanyaan terkait kematian, penyakit serius, perjudian, atau hal yang melanggar hukum.</label></div>
+      <div class="field full"><button class="btn" id="orderSubmitBtn" type="submit">Kirim & Lanjut ke Konfirmasi WhatsApp</button></div>
+    </form>
+
+    <!-- WHATSAPP ORDER CONFIRMATION RECEIPT -->
+    <div id="orderReceipt" class="hidden">
+      <div class="eyebrow">Order recorded · <span id="recId">TS-0000000</span></div>
+      <h2 style="font:28px Georgia,serif;margin:8px 0">Pesanan Berhasil Dicatat!</h2>
+      <p class="muted" style="margin-top:0">Klik tombol di bawah untuk mengirim detail pesanan ini ke WhatsApp Sarah. Setelah pembayaran terkonfirmasi dan masuk tahap <b>On Progress</b>, kamu bisa memantau urutan antrianmu.</p>
+      <div class="receipt" id="recSummary"></div>
+      <div class="actions" style="margin-top:18px">
+        <a id="waConfirmLink" class="btn wa" href="#" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+        <button type="button" class="btn secondary" id="goToQueueBtn">Lihat Daftar Antrian</button>
+        <button type="button" class="btn secondary" id="copyOrderTextBtn">Salin Format Pesanan</button>
+        <button type="button" class="btn secondary" id="newOrderBtn">Buat Pesanan Lain</button>
+      </div>
+      <details style="margin-top:14px">
+        <summary class="tiny" style="cursor:pointer">Lihat pratinjau pesan WhatsApp</summary>
+        <div id="waMessagePreview" class="wa-preview"></div>
+      </details>
+    </div>
+  </div>
+</div></section>
+
+<!-- PUBLIC CLIENT QUEUE PAGE (ON PROGRESS ONLY) -->
+<section id="queue" class="view hidden"><div class="wrap page">
+  <div class="pagehead" style="text-align:center">
+    <div class="eyebrow">Live Reading Queue · On Progress Only</div>
+    <h1>Daftar Antrian Reading</h1>
+    <p>Menampilkan pesanan yang sedang diproses (<b>On Progress</b>). Urutan #1 adalah yang sedang dikerjakan terlebih dahulu.</p>
+  </div>
+
+  <div class="formcard">
+    <div id="queueStatusBanner" class="status-banner rs-available"></div>
+  </div>
+
+  <div class="card formcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <span id="queueCountPill" class="pill live">0 Antrian On Progress</span>
+      <span class="tiny">Nama disamarkan untuk menjaga privasi klien</span>
+    </div>
+
+    <div class="field">
+      <label for="queueLookupInput">Cek posisi antrian kamu (masukkan ID Pesanan seperti <b>TS-1234567</b> atau Nama kamu)</label>
+      <input id="queueLookupInput" placeholder="Contoh: TS-4829103 atau Sarah...">
+    </div>
+
+    <div id="queueMatchBanner" class="queue-match hidden"></div>
+    <div id="queueListContainer" class="queue-list"></div>
+
+    <div class="notice" style="margin-top:18px">
+      Baru saja memesan? Pesanan akan muncul di daftar ini setelah pembayaran dikonfirmasi dan status diubah menjadi <b>On Progress</b> oleh Kak Sarah.
+    </div>
+  </div>
+</div></section>
+
+<section id="admin" class="view hidden"><div class="wrap page">
+  <!-- FIREBASE ADMIN LOGIN -->
+  <div id="loginView" class="loginbox">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <div class="eyebrow">Firebase Auth · Private</div>
+        <span id="firebaseStatusBadge" class="pill demo">Checking...</span>
+      </div>
+      <h2>Welcome back, Sarah.</h2>
+      <p class="muted" style="margin-top:0">Masuk untuk mengakses database klien, pesanan, & status operasional.</p>
+      <div id="firebaseSetupHint" class="notice warn hidden" style="margin-bottom:14px">
+        <strong>Firebase belum dikonfigurasi:</strong> Isi <code>FIREBASE_CONFIG</code> di kode HTML dengan kredensial Firebase project Kakak agar database tersinkronisasi lintas perangkat.
+      </div>
+      <form id="loginForm">
+        <div class="field" style="margin-bottom:12px">
+          <label>Email Admin</label>
+          <input id="loginEmail" type="email" required placeholder="sarah@domain.com" autocomplete="username">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input id="loginPass" type="password" placeholder="Masukkan password" required autocomplete="current-password">
+            <button type="button" class="pw-toggle" data-toggle="loginPass">Lihat</button>
+          </div>
+        </div>
+        <button class="btn" id="loginSubmitBtn" style="width:100%;margin-top:16px">Masuk Admin</button>
+      </form>
+      <button type="button" class="btn secondary hidden" id="demoBypassBtn" style="width:100%;margin-top:10px">Masuk Mode Pratinjau Lokal</button>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED ADMIN PORTAL -->
+  <div id="adminView" class="hidden">
+    <div class="admin-top">
+      <div class="pagehead">
+        <div class="eyebrow">Private dashboard · <span id="activeAdminEmail">Admin</span></div>
+        <h1>Admin Portal</h1>
+        <p>Database klien, pesanan, status reader, & antrian live tersinkronisasi lintas perangkat.</p>
+      </div>
+      <div class="actionsrow">
+        <span id="adminSyncBadge" class="pill live">● Cloud Database Aktif</span>
+        <button class="btn secondary small" id="logoutBtn">Keluar</button>
+      </div>
+    </div>
+    <div class="adminlayout">
+      <aside class="sidebar">
+        <button class="sidebtn active" data-tab="overview">✧ Overview</button>
+        <button class="sidebtn" data-tab="orders">☾ Pesanan</button>
+        <button class="sidebtn" data-tab="clients">♧ Klien</button>
+        <button class="sidebtn" data-tab="servicesAdmin">✦ Layanan</button>
+        <button class="sidebtn" data-tab="finance">◇ Keuangan</button>
+        <button class="sidebtn" data-tab="security">⚿ Pengaturan & Keamanan</button>
+      </aside>
+      <div>
+        <section id="tab-overview" class="adminTab">
+          <!-- QUICK READER STATUS SWITCHER -->
+          <div class="card" style="margin-bottom:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <div>
+                <div class="eyebrow">Live Reader Availability</div>
+                <h3 style="margin:4px 0 0">Status Kak Sarah Saat Ini</h3>
+              </div>
+              <span id="adminCurrentStatusPill" class="status-pill rs-available"><span class="status-dot"></span><span>Available</span></span>
+            </div>
+            <div class="status-selector" id="statusSelectorGroup">
+              <button type="button" class="status-opt opt-available selected" data-status-val="available"><span class="status-dot" style="background:var(--good)"></span>Available</button>
+              <button type="button" class="status-opt opt-busy" data-status-val="busy"><span class="status-dot" style="background:var(--warn)"></span>Sedang Sibuk</button>
+              <button type="button" class="status-opt opt-offhours" data-status-val="offhours"><span class="status-dot" style="background:var(--bad)"></span>Di Luar Jam Operasional</button>
+            </div>
+            <form id="statusNoteForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+              <input id="statusNoteInput" style="flex:1;min-width:220px" placeholder="Catatan tambahan untuk klien (opsional, misal: Buka pukul 10.00 – 21.00 WIB)">
+              <button class="btn small" type="submit">Simpan Status & Catatan</button>
+            </form>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><small>Total klien</small><strong id="statClients">0</strong></div>
+            <div class="stat"><small>Total pesanan</small><strong id="statOrders">0</strong></div>
+            <div class="stat"><small>Antrian On Progress</small><strong id="statActive">0</strong></div>
+            <div class="stat"><small>Pemasukan tercatat</small><strong id="statRevenue">Rp0</strong></div>
+          </div>
+          <div class="card"><h3>Pesanan terbaru</h3><div id="recentOrders"></div></div>
+        </section>
+
+        <section id="tab-orders" class="adminTab hidden">
+          <div class="toolbar">
+            <h2>Daftar Pesanan</h2>
+            <div class="actionsrow">
+              <input id="orderSearch" class="searchbar" placeholder="Cari nama / ID / layanan...">
+              <button class="btn small" id="exportBtn">Export CSV</button>
+            </div>
+          </div>
+          <p class="tiny" style="margin-top:-6px;margin-bottom:12px">Ubah status menjadi <b>In Progress</b> agar pesanan muncul otomatis di halaman <b>Antrian</b> klien.</p>
+          <div class="tablewrap" id="ordersTable"></div>
+        </section>
+
+        <section id="tab-clients" class="adminTab hidden">
+          <div class="toolbar">
+            <h2>Database Klien (Cloud)</h2>
+            <div class="actionsrow">
+              <input id="clientSearch" class="searchbar" placeholder="Cari nama / kontak / zodiak...">
+              <button class="btn secondary small" id="addClientBtn">+ Tambah Klien</button>
+            </div>
+          </div>
+          <div class="tablewrap" id="clientsTable"></div>
+        </section>
+
+        <section id="tab-servicesAdmin" class="adminTab hidden">
+          <div class="toolbar">
+            <h2>Katalog Layanan</h2>
+            <div class="actionsrow">
+              <button class="btn secondary small" id="seedServicesBtn">Sync 25 Menu Default</button>
+              <button class="btn small" id="addServiceBtn">+ Tambah layanan</button>
+            </div>
+          </div>
+          <div class="tablewrap" id="servicesTable"></div>
+        </section>
+
+        <section id="tab-finance" class="adminTab hidden">
+          <div class="stats">
+            <div class="stat"><small>Total pemasukan</small><strong id="financeRevenue">Rp0</strong></div>
+            <div class="stat"><small>Pesanan lunas</small><strong id="financePaid">0</strong></div>
+          </div>
+          <div class="card"><h3>Catatan keuangan</h3><p class="muted">Pemasukan dihitung dari pesanan berstatus Paid atau Completed.</p><div id="financeList"></div></div>
+        </section>
+
+        <section id="tab-security" class="adminTab hidden">
+          <div class="split">
+            <div class="card">
+              <div class="eyebrow">Konfigurasi Kontak</div>
+              <h3>Nomor WhatsApp Admin</h3>
+              <p class="muted" style="font-size:13px">Nomor ini digunakan sebagai tujuan otomatis saat klien mengklik tombol konfirmasi WhatsApp setelah memesan.</p>
+              <form id="waSettingsForm">
+                <div class="field" style="margin-bottom:12px">
+                  <label>Nomor WhatsApp (format 628... atau 08...)</label>
+                  <input id="adminWaInput" required placeholder="Contoh: 081234567890">
+                </div>
+                <button class="btn small" type="submit">Simpan Nomor WhatsApp</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="eyebrow">Firebase Authentication</div>
+              <h3>Ganti Password Admin</h3>
+              <form id="changePassForm" autocomplete="off">
+                <div class="field" style="margin-bottom:10px">
+                  <label>Password Saat Ini *</label>
+                  <div class="pw-wrap">
+                    <input id="curPass" type="password" required placeholder="Password lama" autocomplete="current-password">
+                    <button type="button" class="pw-toggle" data-toggle="curPass">Lihat</button>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:10px">
+                  <label>Password Baru (min. 8 karakter) *</label>
+                  <div class="pw-wrap">
+                    <input id="newAdminPass" type="password" required minlength="8" placeholder="Password baru" autocomplete="new-password">
+                    <button type="button" class="pw-toggle" data-toggle="newAdminPass">Lihat</button>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:12px">
+                  <label>Konfirmasi Password Baru *</label>
+                  <div class="pw-wrap">
+                    <input id="confirmNewPass" type="password" required minlength="8" placeholder="Ulangi password baru" autocomplete="new-password">
+                    <button type="button" class="pw-toggle" data-toggle="confirmNewPass">Lihat</button>
+                  </div>
+                </div>
+                <button class="btn small" type="submit">Perbarui Password</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>☾ Tarot Sarah · Non AI Tarot Reader · A space for reflection</span><span>Tarot is for insight and self-reflection, not certainty.</span></div></footer>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  updatePassword,
+  reauthenticateWithCredential,
+  EmailAuthProvider
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  addDoc,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* =====================================================================
+   1. KONFIGURASI FIREBASE & WHATSAPP ADMIN
+   ===================================================================== */
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyASXWUqR5WJYkLDg-9zEpGkWQd6Fseihq0",
+  authDomain: "tarot-sarah.firebaseapp.com",
+  projectId: "tarot-sarah",
+  storageBucket: "tarot-sarah.firebasestorage.app",
+  messagingSenderId: "963460492761",
+  appId: "1:963460492761:web:07a6b85f9cebe1fc3b7dc8",
+  measurementId: "G-G3Q5Y1ZYHR"
+};
+
+const DEFAULT_ADMIN_WA = "6283186719523";
+
+const STATUS_META = {
+  available: {
+    pill: "Available",
+    title: "Status Sarah: Available",
+    desc: "Kak Sarah sedang online dan siap menerima serta memproses reading.",
+    cls: "rs-available"
+  },
+  busy: {
+    pill: "Sedang Sibuk",
+    title: "Status Sarah: Sedang Sibuk",
+    desc: "Kak Sarah sedang fokus mengerjakan reading atau ada aktivitas lain. Kamu tetap bisa mengisi form pemesanan, dan chat WA akan dibalas secara bertahap.",
+    cls: "rs-busy"
+  },
+  offhours: {
+    pill: "Di Luar Jam Operasional",
+    title: "Status Sarah: Di Luar Jam Operasional",
+    desc: "Saat ini sedang di luar jam operasional. Kamu tetap bisa menitipkan form pemesanan sekarang, dan akan dikonfirmasi saat jam operasional kembali buka.",
+    cls: "rs-offhours"
+  }
+};
+
+const DEFAULT_SERVICES=[
+{id:1,name:"Career & Finance Reading",price:35000,priceLabel:"Rp35.000",desc:"Mendapatkan 6–8 kartu, reading karier, keuangan, peluang, hambatan, dan langkah yang disarankan.",cards:"6–8 kartu",symbol:"✧"},
+{id:2,name:"Life Path Reading",price:40000,priceLabel:"Mulai Rp40.000",desc:"Mendapatkan 10–12 kartu, reading energi hidup saat ini, karier, cinta, keuangan, spirit guide message, advice lengkap, serta free follow-up selama 3 hari.",cards:"10–12 kartu",symbol:"✦"},
+{id:3,name:"Monthly Forecast",price:40000,priceLabel:"Mulai Rp40.000",desc:"Mendapatkan 6–8 kartu, reading karier, keuangan, peluang, hambatan, dan langkah yang disarankan.",cards:"6–8 kartu",symbol:"☾"},
+{id:4,name:"Yes/No Reading",price:4000,priceLabel:"Rp4.000",desc:"1 pertanyaan ya/tidak, 1 kartu klarifikasi, penjelasan singkat (tidak hanya “ya” atau “tidak”).",cards:"1 pertanyaan · 1 kartu klarifikasi",symbol:"✧"},
+{id:5,name:"Mini-Insight",price:4000,priceLabel:"Rp4.000",desc:"1 pertanyaan spesifik, 1 kartu tarot, jawaban singkat (±100–200 kata). Cocok untuk pertanyaan sederhana.",cards:"1 kartu tarot",symbol:"☼"},
+{id:6,name:"Basic Reading",price:15000,priceLabel:"Rp15.000",desc:"1 pertanyaan spesifik, 1 kartu tarot, jawaban singkat (±100–200 kata). Cocok untuk pertanyaan sederhana.",cards:"1 kartu tarot",symbol:"☾"},
+{id:7,name:"Deep Reading",price:30000,priceLabel:"Rp30.000",desc:"1 topik utama, 5 kartu tarot, analisis mendalam tentang energi, hambatan, dan saran. Free 2 pertanyaan lanjutan.",cards:"5 kartu tarot",symbol:"✺"},
+{id:8,name:"Love Reading",price:35000,priceLabel:"Rp35.000",desc:"6–8 kartu, perasaan dia, niat hubungan, potensi masa depan, red flags & green flags, serta saran terbaik.",cards:"6–8 kartu",symbol:"♡"},
+{id:9,name:"Workplace Deep Reading",price:35000,priceLabel:"Rp35.000",desc:"8 kartu tarot, membaca energi tempat kerja, dinamika rekan kerja & atasan, persepsi orang terhadapmu, hidden tension/office politics, peluang, tantangan, serta guidance apakah perlu bertahan, beradaptasi, atau mencari opsi lain.",cards:"8 kartu tarot",symbol:"♧"},
+{id:10,name:"Personal Magnetism Reading",price:30000,priceLabel:"Rp30.000",desc:"6 kartu, membaca aura, daya tarik alami, karakter dominan, bagaimana orang melihatmu, first impression, sisi diri yang kurang disadari, hal yang membuatmu memorable, serta cara memaksimalkan energi positif.",cards:"6 kartu",symbol:"☼"},
+{id:11,name:"Dream Interpretation",price:25000,priceLabel:"Rp25.000",desc:"5 kartu, mengungkap tema dan simbol penting dalam mimpi, pesan alam bawah sadar, kaitannya dengan kondisi emosional saat ini, hal yang perlu diperhatikan, serta guidance dari kartu.",cards:"5 kartu",symbol:"☾"},
+{id:12,name:"6th Sense Root Reading",price:35000,priceLabel:"Rp35.000",desc:"8 kartu, membaca kekuatan intuisi, cara sixth sense muncul, akar sensitivitas, membedakan intuisi dari rasa takut/overthinking, faktor yang menghambat atau memperkuat intuisi, serta guidance untuk mengelolanya secara grounded.",cards:"8 kartu",symbol:"✧"},
+{id:13,name:"Future Lover Reading",price:35000,priceLabel:"Rp35.000",desc:"8 kartu tarot berisi karakter & kepribadian, ciri-ciri/penampilan, karier & kehidupan future lover. Mencakup cara dan timing kehadiran serta potensi hubungan dengan calon jodohmu.",cards:"8 kartu tarot",symbol:"♡"},
+{id:14,name:"Decision Reading",price:20000,priceLabel:"Rp20.000",desc:"4 kartu tarot, membandingkan tiap pilihan, plus minus masing-masing, energi hasil jika memilih A/B, saran terbaik. Gratis 1 Oracle Card.",cards:"4 kartu tarot",symbol:"✧"},
+{id:15,name:"Person Reading",price:20000,priceLabel:"Rp20.000",desc:"4 kartu tarot, karakter & kepribadian, perasaan saat ini, niat terhadapmu, potensi hubungan ke depan. Gratis 1 Oracle Card.",cards:"4 kartu tarot",symbol:"♡"},
+{id:16,name:"Energy Check",price:15000,priceLabel:"Rp15.000",desc:"3 kartu tarot energi dominan saat ini, hambatan, pesan yang perlu diketahui. Gratis 1 Oracle Card.",cards:"3 kartu tarot",symbol:"☼"},
+{id:17,name:"Self Healing Reading",price:30000,priceLabel:"Rp30.000",desc:"5–6 kartu tarot, luka batin, hal yang perlu dilepaskan, kekuatan diri, langkah healing. Gratis 1 Oracle Card.",cards:"5–6 kartu tarot",symbol:"✺"},
+{id:18,name:"Reconciliation Reading",price:30000,priceLabel:"Rp30.000",desc:"5 kartu tarot, perasaan kedua pihak, hambatan, peluang balikan, saran terbaik. Gratis 1 Oracle Card.",cards:"5 kartu tarot",symbol:"♡"},
+{id:19,name:"Compatibility Reading",price:40000,priceLabel:"Rp40.000",desc:"8 kartu tarot, kecocokan, kelebihan hubungan, tantangan, cara menjaga hubungan. Gratis 1 Oracle Card.",cards:"8 kartu tarot",symbol:"♡"},
+{id:20,name:"Year Ahead Reading",price:75000,priceLabel:"Rp75.000",desc:"12 kartu (1 kartu tiap bulan), highlight peluang & tantangan, tema besar tahun tersebut, tips menghadapi setiap fase. Gratis 1 Oracle Card.",cards:"12 kartu (1 kartu/bulan)",symbol:"☾"},
+{id:21,name:"Interview/Job Reading",price:20000,priceLabel:"Rp20.000",desc:"4 kartu tarot, peluang lolos, kesan recruiter, hambatan, tips menghadapi interview. Gratis 1 Oracle Card.",cards:"4 kartu tarot",symbol:"✧"},
+{id:22,name:"Family Reading",price:35000,priceLabel:"Rp35.000",desc:"Dinamika keluarga, energi tiap anggota, masalah yang perlu diselesaikan, saran untuk keharmonisan. Gratis 1 Oracle Card.",cards:"Tarot & Oracle",symbol:"✦"},
+{id:23,name:"Past Life Reading",price:45000,priceLabel:"Rp45.000",desc:"8–10 kartu tarot, gambaran kehidupan lampau, pengaruhnya di kehidupan ini, pelajaran yang dibawa, saran untuk pertumbuhan. Gratis 1 Oracle Card.",cards:"8–10 kartu tarot",symbol:"☾"},
+{id:24,name:"Weekly Reading",price:25000,priceLabel:"Rp25.000",desc:"Prediksi energi 1 minggu, 7 kartu (1 kartu per hari), fokus, peluang & tantangan harian, tips menjalani minggu. Gratis 1 Oracle Card.",cards:"7 kartu (1 kartu/hari)",symbol:"☼"},
+{id:25,name:"Daily Reading",price:4000,priceLabel:"Rp4.000",desc:"1 kartu tarot harian, pesan & energi hari ini, fokus yang perlu dijalankan, simple, singkat & to the point. Gratis 1 Oracle Card.",cards:"1 kartu tarot harian",symbol:"☼"}
+];
+
+const readLocal=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const saveLocal=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=msg=>{const t=document.getElementById("toast");t.textContent=msg;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),3000)};
+
+function normalizePhone(raw){
+  const digits=String(raw||"").replace(/\D/g,"");
+  if(!digits)return "";
+  if(digits.startsWith("0"))return "62"+digits.slice(1);
+  if(digits.startsWith("8"))return "62"+digits;
+  return digits;
+}
+
+function toClientKey(contact){
+  const raw=String(contact||"").trim().toLowerCase();
+  const phone=normalizePhone(raw);
+  if(phone.length>=9&&!raw.startsWith("@"))return "wa_"+phone;
+  return "ig_"+raw.replace(/[^a-z0-9._]/g,"_").slice(0,60);
+}
+
+function maskClientName(name){
+  return String(name||"Klien").trim().split(/\s+/).map(part=>{
+    if(part.length<=2)return part[0]+"*";
+    return part.slice(0,2)+"***";
+  }).join(" ");
+}
+
+/* --- STATE --- */
+let services=[...DEFAULT_SERVICES];
+let servicesLoadedFromCloud=false;
+let orders=[];
+let cloudClients=[];
+let publicQueue=[];
+let adminWhatsapp=readLocal("ts_admin_wa",DEFAULT_ADMIN_WA);
+let readerStatus=readLocal("ts_reader_status","available");
+let readerStatusNote=readLocal("ts_reader_status_note","");
+let selectedDraftStatus=readerStatus;
+let currentUser=null;
+let demoBypassOn=false;
+let unsubOrders=null;
+let unsubClients=null;
+let lastOrderText="";
+let lastSubmittedOrderCode="";
+
+/* --- FIREBASE INITIALIZATION --- */
+const isFirebaseConfigured=Boolean(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.apiKey!=="YOUR_API_KEY");
+let app=null,auth=null,db=null;
+
+if(isFirebaseConfigured){
+  app=initializeApp(FIREBASE_CONFIG);
+  auth=getAuth(app);
+  db=getFirestore(app);
+}
+
+/* --- LIVE READER STATUS RENDER & ADMIN CONTROLS --- */
+function renderReaderStatus(){
+  const meta=STATUS_META[readerStatus]||STATUS_META.available;
+  const noteHtml=readerStatusNote?`<div style="margin-top:4px;color:var(--gold);font-weight:600">Catatan: ${esc(readerStatusNote)}</div>`:"";
+  const bannerHtml=`<span class="status-dot"></span><div><strong>${esc(meta.title)}</strong><div class="muted" style="margin-top:2px">${esc(meta.desc)}</div>${noteHtml}</div>`;
+
+  // Topbar pill
+  const navPill=document.getElementById("navStatusPill");
+  if(navPill){
+    navPill.className=`status-pill ${meta.cls}`;
+    navPill.innerHTML=`<span class="status-dot"></span><span>${esc(meta.pill)}</span>`;
+  }
+
+  // Banners on Home, Order, and Queue pages
+  ["heroStatusBanner","orderStatusBanner","queueStatusBanner"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){
+      el.className=`status-banner ${meta.cls}`;
+      el.innerHTML=bannerHtml;
+    }
+  });
+
+  // Admin overview status badge & selector state
+  const adminPill=document.getElementById("adminCurrentStatusPill");
+  if(adminPill){
+    adminPill.className=`status-pill ${meta.cls}`;
+    adminPill.innerHTML=`<span class="status-dot"></span><span>${esc(meta.pill)}</span>`;
+  }
+  syncStatusSelectorUI();
+}
+
+function syncStatusSelectorUI(){
+  document.querySelectorAll("[data-status-val]").forEach(btn=>{
+    btn.classList.toggle("selected",btn.dataset.statusVal===selectedDraftStatus);
+  });
+}
+
+document.querySelectorAll("[data-status-val]").forEach(btn=>{
+  btn.onclick=async()=>{
+    selectedDraftStatus=btn.dataset.statusVal;
+    syncStatusSelectorUI();
+    await persistReaderStatus(selectedDraftStatus, document.getElementById("statusNoteInput").value.trim());
+  };
+});
+
+document.getElementById("statusNoteForm").onsubmit=async e=>{
+  e.preventDefault();
+  await persistReaderStatus(selectedDraftStatus, document.getElementById("statusNoteInput").value.trim());
+};
+
+async function persistReaderStatus(statusVal, noteVal){
+  if(!isAdminAuthorized())return;
+  readerStatus=STATUS_META[statusVal]?statusVal:"available";
+  readerStatusNote=noteVal;
+  selectedDraftStatus=readerStatus;
+  saveLocal("ts_reader_status",readerStatus);
+  saveLocal("ts_reader_status_note",readerStatusNote);
+  renderReaderStatus();
+  if(db){
+    await setDoc(doc(db,"settings","store"),{
+      readerStatus,
+      readerStatusNote,
+      statusUpdatedAt:serverTimestamp()
+    },{merge:true});
+  }
+  toast(`Status diubah ke "${STATUS_META[readerStatus].pill}".`);
+}
+
+/* --- WHATSAPP MESSAGE BUILDER --- */
+function buildWhatsAppMessage(order){
+  return [
+    `Halo Kak Sarah! ☾ Saya ingin konfirmasi pesanan Tarot Reading:`,
+    ``,
+    `*ID Pesanan:* ${order.orderCode}`,
+    `*Nama:* ${order.name}`,
+    `*Kontak:* ${order.contact}`,
+    `*Layanan:* ${order.service}`,
+    order.addons?.length ? `*Add-On:* ${order.addons.join(", ")}` : null,
+    `*Estimasi Total:* ${rupiah(order.price)}`,
+    order.zodiac ? `*Zodiak:* ${order.zodiac}` : null,
+    ``,
+    `*Pertanyaan / Fokus Reading:*`,
+    order.questions,
+    order.userNotes ? `\n*Catatan Tambahan:*\n${order.userNotes}` : null,
+    ``,
+    `Terima kasih Kak! ✨`
+  ].filter(v=>v!==null).join("\n");
+}
+
+function buildWaUrl(phone,text){
+  const clean=normalizePhone(phone)||normalizePhone(DEFAULT_ADMIN_WA);
+  return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
+}
+
+/* --- NAVIGATION --- */
+function go(page){
+  document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  if(page==="admin")syncAdminView();
+  if(page==="queue")renderPublicQueue();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll("[data-toggle]").forEach(btn=>{
+  btn.onclick=()=>{
+    const inp=document.getElementById(btn.dataset.toggle);
+    if(!inp)return;
+    const isPw=inp.type==="password";
+    inp.type=isPw?"text":"password";
+    btn.textContent=isPw?"Sembunyi":"Lihat";
+  };
+});
+
+/* --- PUBLIC QUEUE RENDERING & LOOKUP (ON PROGRESS ONLY) --- */
+function getLocalQueueFromOrders(){
+  return orders
+    .filter(o=>o.status==="In Progress")
+    .sort((a,b)=>(a.createdAtMs||0)-(b.createdAtMs||0))
+    .map(o=>({
+      docId:o.docId||o.id,
+      orderCode:o.orderCode||o.id,
+      maskedName:maskClientName(o.name),
+      namePrefix:String(o.name||"").trim().toLowerCase().slice(0,3),
+      service:o.service,
+      status:"In Progress",
+      createdAtMs:o.createdAtMs||new Date(o.date).getTime()
+    }));
+}
+
+function renderPublicQueue(){
+  const list=(db?publicQueue:getLocalQueueFromOrders())
+    .filter(q=>q.status==="In Progress")
+    .sort((a,b)=>(a.createdAtMs||0)-(b.createdAtMs||0));
+
+  document.getElementById("queueCountPill").textContent=`${list.length} Antrian On Progress`;
+
+  const lookupInput=document.getElementById("queueLookupInput");
+  const rawQuery=(lookupInput?.value||"").trim().toLowerCase();
+  const banner=document.getElementById("queueMatchBanner");
+  const container=document.getElementById("queueListContainer");
+
+  let matchedIndex=-1;
+  if(rawQuery.length>=2){
+    matchedIndex=list.findIndex(item=>{
+      const codeMatch=String(item.orderCode||"").toLowerCase().includes(rawQuery);
+      const maskedMatch=String(item.maskedName||"").toLowerCase().includes(rawQuery);
+      const prefixMatch=item.namePrefix&&rawQuery.startsWith(item.namePrefix);
+      return codeMatch||maskedMatch||prefixMatch;
+    });
+  }
+
+  if(rawQuery.length>=2){
+    banner.classList.remove("hidden");
+    if(matchedIndex>=0){
+      const found=list[matchedIndex];
+      const pos=matchedIndex+1;
+      banner.innerHTML=`✦ <strong>Antrian Ditemukan!</strong> Pesanan <b>${esc(found.orderCode)}</b> (${esc(found.maskedName)} — ${esc(found.service)}) berada di <strong>Antrian Ke-${pos}</strong> dari ${list.length} reading yang sedang On Progress.`;
+    }else{
+      banner.innerHTML=`Belum ditemukan pada daftar <b>On Progress</b> untuk pencarian "<b>${esc(lookupInput.value.trim())}</b>". Jika baru memesan, pastikan pembayaran sudah dikonfirmasi oleh Kak Sarah.`;
+    }
+  }else{
+    banner.classList.add("hidden");
+  }
+
+  if(!list.length){
+    container.innerHTML='<div class="empty">Saat ini belum ada reading yang sedang On Progress.</div>';
+    return;
+  }
+
+  container.innerHTML=list.map((item,idx)=>{
+    const pos=idx+1;
+    const isMine=idx===matchedIndex;
+    return `<div class="queue-item ${isMine?"mine":""}">
+      <div class="queue-left">
+        <div class="queue-num">#${pos}</div>
+        <div class="queue-meta">
+          <h4>${esc(item.maskedName)} <span class="tiny">(${esc(item.orderCode)})</span></h4>
+          <p>${esc(item.service)}</p>
+        </div>
+      </div>
+      <div class="actionsrow">
+        ${isMine?'<span class="pill" style="border-color:var(--gold);color:var(--gold)">★ Antrian Kamu</span>':""}
+        <span class="status st-In">${pos===1?"On Progress · Sedang Dikerjakan":"On Progress"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+document.getElementById("queueLookupInput").oninput=()=>renderPublicQueue();
+
+/* --- SYNC QUEUE COLLECTION IN FIRESTORE --- */
+async function syncOrderQueueDoc(oid, orderData){
+  if(!db||!oid)return;
+  const qRef=doc(db,"queue",oid);
+  if(orderData&&orderData.status==="In Progress"){
+    await setDoc(qRef,{
+      orderCode:orderData.orderCode||oid,
+      maskedName:maskClientName(orderData.name),
+      namePrefix:String(orderData.name||"").trim().toLowerCase().slice(0,3),
+      service:orderData.service||"Tarot Reading",
+      status:"In Progress",
+      createdAtMs:orderData.createdAtMs||Date.now()
+    },{merge:true});
+  }else{
+    await deleteDoc(qRef).catch(()=>{});
+  }
+}
+
+/* --- PUBLIC CATALOG, QUEUE & STORE SETTINGS SYNC --- */
+function serviceCard(s){
+  return `<article class="card"><div class="symbol">${esc(s.symbol||"✧")}</div><span class="pill">${esc(s.cards||"Tarot reading")}</span><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="price">${esc(s.priceLabel||rupiah(s.price))}</div><button class="btn secondary small" onclick="chooseService('${esc(s.docId||s.id)}')">Pilih layanan</button></article>`;
+}
+function renderServices(){
+  const sorted=[...services].sort((a,b)=>(a.id||999)-(b.id||999));
+  document.getElementById("homeServices").innerHTML=sorted.slice(0,3).map(serviceCard).join("");
+  document.getElementById("allServices").innerHTML=sorted.map(serviceCard).join("");
+  document.getElementById("serviceSelect").innerHTML='<option value="">Pilih layanan</option>'+sorted.map(s=>`<option value="${esc(s.docId||s.id)}">${esc(s.name)} — ${esc(s.priceLabel||rupiah(s.price))}</option>`).join("");
+}
+window.chooseService=id=>{go("order");resetOrderView();document.getElementById("serviceSelect").value=id};
+
+renderReaderStatus();
+
+if(db){
+  onSnapshot(collection(db,"services"),snap=>{
+    servicesLoadedFromCloud=true;
+    if(!snap.empty){
+      services=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    }else{
+      services=[...DEFAULT_SERVICES];
+    }
+    renderServices();
+    if(isAdminAuthorized())renderAdmin();
+  },()=>{
+    services=readLocal("ts_services",DEFAULT_SERVICES);
+    renderServices();
+  });
+
+  onSnapshot(query(collection(db,"queue"),orderBy("createdAtMs","asc")),snap=>{
+    publicQueue=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    renderPublicQueue();
+  },err=>{
+    console.warn("Queue listener waiting for rules:",err);
+  });
+
+  // Real-time store settings: WhatsApp number + Sarah's live status
+  onSnapshot(doc(db,"settings","store"),snap=>{
+    if(snap.exists()){
+      const data=snap.data();
+      if(data.adminWhatsapp){
+        adminWhatsapp=data.adminWhatsapp;
+        saveLocal("ts_admin_wa",adminWhatsapp);
+        const inp=document.getElementById("adminWaInput");
+        if(inp)inp.value=adminWhatsapp;
+      }
+      if(data.readerStatus&&STATUS_META[data.readerStatus]){
+        readerStatus=data.readerStatus;
+        selectedDraftStatus=readerStatus;
+        saveLocal("ts_reader_status",readerStatus);
+      }
+      if(typeof data.readerStatusNote==="string"){
+        readerStatusNote=data.readerStatusNote;
+        saveLocal("ts_reader_status_note",readerStatusNote);
+        const noteInp=document.getElementById("statusNoteInput");
+        if(noteInp&&document.activeElement!==noteInp)noteInp.value=readerStatusNote;
+      }
+      renderReaderStatus();
+    }
+  });
+}else{
+  services=readLocal("ts_services",DEFAULT_SERVICES);
+  orders=readLocal("ts_orders",[]);
+  cloudClients=readLocal("ts_clients",[]);
+  renderServices();
+  renderPublicQueue();
+}
+
+/* --- CLIENT ORDER SUBMISSION + CLOUD CLIENT RECORD UPSERT --- */
+function resetOrderView(){
+  document.getElementById("orderForm").classList.remove("hidden");
+  document.getElementById("orderReceipt").classList.add("hidden");
+}
+document.getElementById("newOrderBtn").onclick=()=>{
+  document.getElementById("orderForm").reset();
+  resetOrderView();
+};
+document.getElementById("goToQueueBtn").onclick=()=>{
+  if(lastSubmittedOrderCode){
+    document.getElementById("queueLookupInput").value=lastSubmittedOrderCode;
+  }
+  go("queue");
+};
+document.getElementById("copyOrderTextBtn").onclick=async()=>{
+  if(!lastOrderText)return;
+  try{
+    await navigator.clipboard.writeText(lastOrderText);
+    toast("Format pesanan disalin ke clipboard.");
+  }catch{
+    toast("Gagal menyalin otomatis. Silakan salin dari pratinjau.");
+  }
+};
+
+document.getElementById("orderForm").onsubmit=async e=>{
+  e.preventDefault();
+  const btn=document.getElementById("orderSubmitBtn");
+  btn.disabled=true;btn.textContent="Menyimpan ke Cloud Database...";
+  try{
+    const f=new FormData(e.target);
+    const selectedVal=f.get("service");
+    const s=services.find(x=>String(x.docId||x.id)===String(selectedVal));
+    if(!s)return toast("Silakan pilih layanan terlebih dahulu.");
+
+    let addonTotal=0;
+    const addons=[];
+    if(f.get("addonExtraOracle")){addonTotal+=2000;addons.push("Extra Oracle Card (+Rp2.000)");}
+    if(f.get("addonOracleMsg")){addonTotal+=2000;addons.push("Oracle Message tambahan (+Rp2.000)");}
+    if(f.get("addonExtraQ")){addons.push("Pertanyaan tambahan (5~10K/question)");}
+
+    const name=f.get("name").trim();
+    const contact=f.get("contact").trim();
+    const contactKey=toClientKey(contact);
+    const zodiac=(f.get("zodiac")||"").trim();
+    const userNotes=(f.get("notes")||"").trim();
+    const combinedNotes=[addons.length?"Add-on: "+addons.join(", "):"",userNotes].filter(Boolean).join(" | ");
+    const orderCode="TS-"+Date.now().toString().slice(-7);
+    const nowIso=new Date().toISOString();
+    const nowMs=Date.now();
+
+    const orderPayload={
+      orderCode,
+      date:nowIso,
+      createdAtMs:nowMs,
+      name,
+      contact,
+      contactKey,
+      service:s.name,
+      serviceId:s.docId||s.id,
+      price:Number(s.price)+addonTotal,
+      zodiac,
+      addons,
+      questions:f.get("questions").trim(),
+      userNotes,
+      notes:combinedNotes,
+      status:"Awaiting Payment"
+    };
+
+    const clientProfileUpdate={
+      name,
+      contact,
+      contactKey,
+      ...(zodiac?{zodiac}:{}),
+      lastOrderDate:nowIso,
+      lastService:s.name,
+      updatedAtMs:nowMs
+    };
+
+    if(db){
+      await Promise.all([
+        addDoc(collection(db,"orders"),{...orderPayload,createdAt:serverTimestamp()}),
+        setDoc(doc(db,"clients",contactKey),clientProfileUpdate,{merge:true})
+      ]);
+    }else{
+      orders.unshift({docId:orderCode,...orderPayload});
+      saveLocal("ts_orders",orders);
+      const idx=cloudClients.findIndex(c=>c.contactKey===contactKey);
+      if(idx>=0)cloudClients[idx]={...cloudClients[idx],...clientProfileUpdate};
+      else cloudClients.unshift({docId:contactKey,...clientProfileUpdate,readerNotes:""});
+      saveLocal("ts_clients",cloudClients);
+    }
+
+    lastSubmittedOrderCode=orderCode;
+    lastOrderText=buildWhatsAppMessage(orderPayload);
+    const waUrl=buildWaUrl(adminWhatsapp,lastOrderText);
+
+    document.getElementById("recId").textContent=orderCode;
+    document.getElementById("recSummary").innerHTML=`
+      <div class="receipt-row"><span>ID Pesanan</span><strong>${esc(orderCode)}</strong></div>
+      <div class="receipt-row"><span>Nama</span><strong>${esc(orderPayload.name)}</strong></div>
+      <div class="receipt-row"><span>Kontak</span><strong>${esc(orderPayload.contact)}</strong></div>
+      <div class="receipt-row"><span>Layanan</span><strong>${esc(orderPayload.service)}</strong></div>
+      ${addons.length?`<div class="receipt-row"><span>Add-On</span><strong>${esc(addons.join(", "))}</strong></div>`:""}
+      <div class="receipt-row"><span>Estimasi Total</span><strong style="color:var(--lav)">${rupiah(orderPayload.price)}</strong></div>
+    `;
+    document.getElementById("waConfirmLink").href=waUrl;
+    document.getElementById("waMessagePreview").textContent=lastOrderText;
+
+    document.getElementById("orderForm").classList.add("hidden");
+    document.getElementById("orderReceipt").classList.remove("hidden");
+    toast("Pesanan tersimpan! Simpan ID Pesanan untuk cek antrian.");
+  }catch(err){
+    console.error(err);
+    toast("Gagal menyimpan pesanan: "+(err.message||"Periksa Firestore Rules / koneksi."));
+  }finally{
+    btn.disabled=false;btn.textContent="Kirim & Lanjut ke Konfirmasi WhatsApp";
+  }
+};
+
+/* --- ADMIN AUTHENTICATION & REAL-TIME CLOUD LISTENERS --- */
+function isAdminAuthorized(){
+  return Boolean((auth&&currentUser)||(!isFirebaseConfigured&&demoBypassOn));
+}
+
+function detachAdminListeners(){
+  if(unsubOrders){unsubOrders();unsubOrders=null;}
+  if(unsubClients){unsubClients();unsubClients=null;}
+}
+
+function attachAdminListeners(){
+  detachAdminListeners();
+  if(!db)return;
+
+  const qOrders=query(collection(db,"orders"),orderBy("createdAtMs","desc"));
+  unsubOrders=onSnapshot(qOrders,snap=>{
+    orders=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    renderAdmin();
+  },err=>{
+    console.error("Firestore orders error:",err);
+    toast("Gagal memuat pesanan: "+(err.message||"Cek Firestore Rules."));
+  });
+
+  const qClients=query(collection(db,"clients"),orderBy("updatedAtMs","desc"));
+  unsubClients=onSnapshot(qClients,snap=>{
+    cloudClients=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    renderAdmin();
+  },err=>{
+    console.error("Firestore clients error:",err);
+  });
+}
+
+function syncAdminView(){
+  const loginEl=document.getElementById("loginView");
+  const adminEl=document.getElementById("adminView");
+  const badge=document.getElementById("firebaseStatusBadge");
+  const hint=document.getElementById("firebaseSetupHint");
+  const bypassBtn=document.getElementById("demoBypassBtn");
+
+  if(isFirebaseConfigured){
+    badge.textContent="● Firebase Connected";
+    badge.className="pill live";
+    hint.classList.add("hidden");
+    bypassBtn.classList.add("hidden");
+  }else{
+    badge.textContent="● Config Belum Diisi";
+    badge.className="pill demo";
+    hint.classList.remove("hidden");
+    bypassBtn.classList.remove("hidden");
+  }
+
+  if(isAdminAuthorized()){
+    loginEl.classList.add("hidden");
+    adminEl.classList.remove("hidden");
+    document.getElementById("activeAdminEmail").textContent=currentUser?currentUser.email:"Mode Pratinjau Lokal";
+    document.getElementById("adminSyncBadge").textContent=db?"● Firestore Cloud Sync":"● Local Demo Mode";
+    document.getElementById("adminSyncBadge").className=db?"pill live":"pill demo";
+    document.getElementById("adminWaInput").value=adminWhatsapp;
+    document.getElementById("statusNoteInput").value=readerStatusNote;
+    selectedDraftStatus=readerStatus;
+    renderReaderStatus();
+    renderAdmin();
+  }else{
+    adminEl.classList.add("hidden");
+    loginEl.classList.remove("hidden");
+  }
+}
+
+if(auth){
+  onAuthStateChanged(auth,async user=>{
+    currentUser=user;
+    if(user){
+      attachAdminListeners();
+      if(db&&servicesLoadedFromCloud&&services.every(s=>!s.docId)){
+        try{
+          for(const item of DEFAULT_SERVICES){
+            await setDoc(doc(db,"services",String(item.id)),item,{merge:true});
+          }
+        }catch(e){console.warn("Auto-seed skipped:",e);}
+      }
+    }else{
+      detachAdminListeners();
+      orders=[];
+      cloudClients=[];
+    }
+    syncAdminView();
+  });
+}
+
+document.getElementById("loginForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!auth)return toast("Firebase belum dikonfigurasi. Isi FIREBASE_CONFIG terlebih dahulu.");
+  const email=document.getElementById("loginEmail").value.trim();
+  const pass=document.getElementById("loginPass").value;
+  const btn=document.getElementById("loginSubmitBtn");
+  btn.disabled=true;btn.textContent="Memverifikasi...";
+  try{
+    await signInWithEmailAndPassword(auth,email,pass);
+    document.getElementById("loginPass").value="";
+    toast("Berhasil masuk ke Admin Portal.");
+  }catch(err){
+    const code=err.code||"";
+    if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found"){
+      toast("Email atau password admin salah.");
+    }else if(code==="auth/too-many-requests"){
+      toast("Terlalu banyak percobaan gagal. Coba lagi beberapa saat.");
+    }else{
+      toast("Login gagal: "+(err.message||code));
+    }
+  }finally{
+    btn.disabled=false;btn.textContent="Masuk Admin";
+  }
+};
+
+document.getElementById("demoBypassBtn").onclick=()=>{
+  demoBypassOn=true;
+  orders=readLocal("ts_orders",[]);
+  cloudClients=readLocal("ts_clients",[]);
+  syncAdminView();
+  toast("Masuk dalam mode pratinjau lokal.");
+};
+
+document.getElementById("logoutBtn").onclick=async()=>{
+  if(auth&&currentUser)await signOut(auth);
+  demoBypassOn=false;
+  syncAdminView();
+  toast("Berhasil keluar.");
+};
+
+/* --- ADMIN SETTINGS & PASSWORD UPDATE --- */
+document.getElementById("waSettingsForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!isAdminAuthorized())return;
+  const normalized=normalizePhone(document.getElementById("adminWaInput").value);
+  if(normalized.length<9)return toast("Nomor WhatsApp tidak valid.");
+  adminWhatsapp=normalized;
+  saveLocal("ts_admin_wa",adminWhatsapp);
+  document.getElementById("adminWaInput").value=adminWhatsapp;
+  if(db){
+    await setDoc(doc(db,"settings","store"),{adminWhatsapp,updatedAt:serverTimestamp()},{merge:true});
+  }
+  toast("Nomor WhatsApp admin disimpan ke Cloud.");
+};
+
+document.getElementById("changePassForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!auth||!currentUser)return toast("Fitur ini aktif saat login dengan Firebase Authentication.");
+  const curPass=document.getElementById("curPass").value;
+  const newPass=document.getElementById("newAdminPass").value;
+  const confirmPass=document.getElementById("confirmNewPass").value;
+  if(newPass.length<8)return toast("Password baru minimal 8 karakter.");
+  if(newPass!==confirmPass)return toast("Konfirmasi password baru tidak cocok.");
+  try{
+    const cred=EmailAuthProvider.credential(currentUser.email,curPass);
+    await reauthenticateWithCredential(currentUser,cred);
+    await updatePassword(currentUser,newPass);
+    e.target.reset();
+    toast("Password admin Firebase berhasil diperbarui.");
+  }catch(err){
+    if(err.code==="auth/wrong-password"||err.code==="auth/invalid-credential"){
+      toast("Password saat ini tidak sesuai.");
+    }else{
+      toast("Gagal memperbarui password: "+(err.message||err.code));
+    }
+  }
+};
+
+/* --- ADMIN PORTAL TABS, SEARCH & CRUD --- */
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".adminTab").forEach(x=>x.classList.add("hidden"));
+  document.getElementById("tab-"+b.dataset.tab).classList.remove("hidden");
+  renderAdmin();
+});
+document.getElementById("orderSearch").oninput=()=>renderAdmin();
+document.getElementById("clientSearch").oninput=()=>renderAdmin();
+
+function statusClass(s){
+  return s==="Awaiting Payment"?"st-Awaiting":s==="Paid"?"st-Paid":s==="In Progress"?"st-In":s==="Completed"?"st-Completed":"st-Cancelled";
+}
+
+function contactQuickLink(name,contact,extraText=""){
+  const raw=(contact||"").trim();
+  if(raw.startsWith("@")){
+    return `<a class="btn secondary small" href="https://instagram.com/${encodeURIComponent(raw.slice(1))}" target="_blank" rel="noopener">IG</a>`;
+  }
+  const phone=normalizePhone(raw);
+  if(phone.length>=9){
+    const msg=extraText||`Halo ${name}, terima kasih sudah menghubungi Tarot Sarah ☾`;
+    return `<a class="btn wa small" href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Chat WA</a>`;
+  }
+  return "";
+}
+
+function orderRows(list){
+  if(!list.length)return '<div class="empty">Belum ada pesanan yang cocok.</div>';
+  const onProgressList=orders.filter(x=>x.status==="In Progress").sort((a,b)=>(a.createdAtMs||0)-(b.createdAtMs||0));
+  return `<table><thead><tr><th>ID / Tanggal</th><th>Klien</th><th>Layanan</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${list.map(o=>{
+    const oid=o.docId||o.id;
+    const code=o.orderCode||o.id;
+    const qPos=o.status==="In Progress"?onProgressList.findIndex(x=>(x.docId||x.id)===oid)+1:0;
+    const replyMsg=`Halo ${o.name}, terima kasih sudah memesan *${o.service}* (${code}) di Tarot Sarah ☾`;
+    return `<tr><td><b>${esc(code)}</b><br><span class="tiny">${new Date(o.date).toLocaleDateString("id-ID")}</span></td><td>${esc(o.name)}<br><span class="tiny">${esc(o.contact)}${o.zodiac?" · "+esc(o.zodiac):""}</span></td><td>${esc(o.service)}</td><td>${rupiah(o.price)}</td><td><span class="status ${statusClass(o.status)}">${esc(o.status)}${qPos?` (#${qPos})`:""}</span></td><td><div class="actionsrow">${contactQuickLink(o.name,o.contact,replyMsg)}<select aria-label="Ubah status" onchange="changeStatus('${esc(oid)}',this.value)" style="width:auto;padding:6px;font-size:11px"><option ${o.status==="Awaiting Payment"?"selected":""}>Awaiting Payment</option><option ${o.status==="Paid"?"selected":""}>Paid</option><option ${o.status==="In Progress"?"selected":""}>In Progress</option><option ${o.status==="Completed"?"selected":""}>Completed</option><option ${o.status==="Cancelled"?"selected":""}>Cancelled</option></select><button class="btn danger small" onclick="deleteOrder('${esc(oid)}')">Hapus</button></div></td></tr><tr><td colspan="6"><span class="tiny">Pertanyaan: ${esc(o.questions)} ${o.notes?" · Catatan: "+esc(o.notes):""}</span></td></tr>`;
+  }).join("")}</tbody></table>`;
+}
+
+window.changeStatus=async(oid,status)=>{
+  if(!isAdminAuthorized())return;
+  const targetOrder=orders.find(o=>String(o.docId||o.id)===String(oid));
+  if(db){
+    await updateDoc(doc(db,"orders",oid),{status});
+    if(targetOrder)await syncOrderQueueDoc(oid,{...targetOrder,status});
+  }else{
+    orders=orders.map(o=>(o.docId||o.id)===oid?{...o,status}:o);
+    saveLocal("ts_orders",orders);
+    renderAdmin();
+    renderPublicQueue();
+  }
+  toast(status==="In Progress"?"Status diubah ke In Progress & masuk daftar antrian publik.":"Status pesanan diperbarui.");
+};
+
+window.deleteOrder=async oid=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm("Hapus pesanan ini? (Data profil klien di tab Klien tetap aman tersimpan)"))return;
+  if(db){
+    await Promise.all([
+      deleteDoc(doc(db,"orders",oid)),
+      deleteDoc(doc(db,"queue",oid)).catch(()=>{})
+    ]);
+  }else{
+    orders=orders.filter(o=>(o.docId||o.id)!==oid);
+    saveLocal("ts_orders",orders);
+    renderAdmin();
+    renderPublicQueue();
+  }
+  toast("Pesanan dihapus.");
+};
+
+/* --- CLOUD CLIENT MANAGEMENT --- */
+function mergedClientsList(){
+  const map=new Map();
+  cloudClients.forEach(c=>{
+    const key=c.docId||c.contactKey||toClientKey(c.contact);
+    map.set(key,{...c,clientKey:key});
+  });
+  orders.forEach(o=>{
+    const key=o.contactKey||toClientKey(o.contact);
+    if(!map.has(key)){
+      map.set(key,{
+        clientKey:key,
+        name:o.name,
+        contact:o.contact,
+        zodiac:o.zodiac||"",
+        lastOrderDate:o.date,
+        lastService:o.service,
+        readerNotes:""
+      });
+    }
+  });
+  return [...map.values()];
+}
+
+document.getElementById("addClientBtn").onclick=async()=>{
+  if(!isAdminAuthorized())return;
+  const name=prompt("Nama klien:");if(!name)return;
+  const contact=prompt("Kontak WhatsApp / Instagram (@username):");if(!contact)return;
+  const zodiac=(prompt("Zodiak (opsional):","")||"").trim();
+  const readerNotes=(prompt("Catatan khusus untuk klien ini (opsional):","")||"").trim();
+  const clientKey=toClientKey(contact);
+  const payload={name:name.trim(),contact:contact.trim(),contactKey:clientKey,zodiac,readerNotes,updatedAtMs:Date.now()};
+  if(db){
+    await setDoc(doc(db,"clients",clientKey),payload,{merge:true});
+  }else{
+    cloudClients.unshift({docId:clientKey,...payload});
+    saveLocal("ts_clients",cloudClients);
+    renderAdmin();
+  }
+  toast("Klien ditambahkan ke Cloud Database.");
+};
+
+window.editClientNotes=async(clientKey,name,contact)=>{
+  if(!isAdminAuthorized())return;
+  const existing=mergedClientsList().find(c=>c.clientKey===clientKey);
+  const nextNote=prompt(`Catatan privat untuk ${name} (tersinkronisasi di semua perangkat):`,existing?.readerNotes||"");
+  if(nextNote===null)return;
+  const payload={name,contact,contactKey:clientKey,readerNotes:nextNote.trim(),updatedAtMs:Date.now()};
+  if(db){
+    await setDoc(doc(db,"clients",clientKey),payload,{merge:true});
+  }else{
+    const idx=cloudClients.findIndex(c=>c.clientKey===clientKey);
+    if(idx>=0)cloudClients[idx]={...cloudClients[idx],...payload};
+    else cloudClients.unshift({docId:clientKey,...payload});
+    saveLocal("ts_clients",cloudClients);
+    renderAdmin();
+  }
+  toast("Catatan klien disimpan ke Cloud.");
+};
+
+window.deleteClientRecord=async clientKey=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm("Hapus catatan profil klien ini dari Cloud?"))return;
+  if(db){
+    await deleteDoc(doc(db,"clients",clientKey));
+  }else{
+    cloudClients=cloudClients.filter(c=>c.clientKey!==clientKey);
+    saveLocal("ts_clients",cloudClients);
+    renderAdmin();
+  }
+  toast("Profil klien dihapus.");
+};
+
+function renderAdmin(){
+  if(!isAdminAuthorized())return;
+  const allClients=mergedClientsList();
+  const paid=orders.filter(o=>["Paid","Completed"].includes(o.status));
+  const revenue=paid.reduce((a,o)=>a+Number(o.price||0),0);
+
+  document.getElementById("statClients").textContent=allClients.length;
+  document.getElementById("statOrders").textContent=orders.length;
+  document.getElementById("statActive").textContent=orders.filter(o=>o.status==="In Progress").length;
+  document.getElementById("statRevenue").textContent=rupiah(revenue);
+  document.getElementById("recentOrders").innerHTML=orderRows(orders.slice(0,5));
+
+  const oQuery=(document.getElementById("orderSearch")?.value||"").trim().toLowerCase();
+  const filteredOrders=oQuery?orders.filter(o=>[o.orderCode,o.name,o.contact,o.service,o.questions].some(v=>String(v||"").toLowerCase().includes(oQuery))):orders;
+  document.getElementById("ordersTable").innerHTML=orderRows(filteredOrders);
+
+  const cQuery=(document.getElementById("clientSearch")?.value||"").trim().toLowerCase();
+  const filteredClients=cQuery?allClients.filter(c=>[c.name,c.contact,c.zodiac,c.readerNotes].some(v=>String(v||"").toLowerCase().includes(cQuery))):allClients;
+
+  document.getElementById("clientsTable").innerHTML=filteredClients.length?`<table><thead><tr><th>Klien</th><th>Kontak</th><th>Riwayat</th><th>Catatan Reader</th><th>Aksi</th></tr></thead><tbody>${filteredClients.map(c=>{
+    const clientOrders=orders.filter(o=>(o.contactKey||toClientKey(o.contact))===c.clientKey);
+    const totalSpent=clientOrders.filter(o=>["Paid","Completed"].includes(o.status)).reduce((s,o)=>s+Number(o.price||0),0);
+    const lastDate=c.lastOrderDate||clientOrders[0]?.date;
+    return `<tr>
+      <td><b>${esc(c.name)}</b>${c.zodiac?`<br><span class="tiny">Zodiak: ${esc(c.zodiac)}</span>`:""}</td>
+      <td>${esc(c.contact)}</td>
+      <td>${clientOrders.length} pesanan · ${rupiah(totalSpent)}<br><span class="tiny">${lastDate?"Terakhir: "+new Date(lastDate).toLocaleDateString("id-ID"):"Belum ada pesanan"}</span></td>
+      <td><span class="tiny">${c.readerNotes?esc(c.readerNotes):"<em>Belum ada catatan</em>"}</span></td>
+      <td><div class="actionsrow">
+        ${contactQuickLink(c.name,c.contact)}
+        <button class="btn secondary small" onclick="editClientNotes('${esc(c.clientKey)}','${esc(c.name)}','${esc(c.contact)}')">Catatan</button>
+        <button class="btn danger small" onclick="deleteClientRecord('${esc(c.clientKey)}')">Hapus</button>
+      </div></td>
+    </tr>`;
+  }).join("")}</tbody></table>`:'<div class="empty">Database klien masih kosong.</div>';
+
+  const sortedServices=[...services].sort((a,b)=>(a.id||999)-(b.id||999));
+  document.getElementById("servicesTable").innerHTML=`<table><thead><tr><th>Nama layanan</th><th>Harga</th><th>Deskripsi</th><th>Aksi</th></tr></thead><tbody>${sortedServices.map(s=>{
+    const sid=String(s.docId||s.id);
+    return `<tr><td>${esc(s.name)}</td><td>${rupiah(s.price)}</td><td>${esc(s.desc)}</td><td><div class="actionsrow"><button class="btn secondary small" onclick="editService('${esc(sid)}')">Edit</button><button class="btn danger small" onclick="removeService('${esc(sid)}')">Hapus</button></div></td></tr>`;
+  }).join("")}</tbody></table>`;
+
+  document.getElementById("financeRevenue").textContent=rupiah(revenue);
+  document.getElementById("financePaid").textContent=paid.length;
+  document.getElementById("financeList").innerHTML=paid.length?orderRows(paid):'<div class="empty">Belum ada pemasukan tercatat. Ubah status pesanan menjadi Paid atau Completed untuk mencatat pembayaran.</div>';
+}
+
+document.getElementById("seedServicesBtn").onclick=async()=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm("Unggah seluruh 25 menu default ke Firestore?"))return;
+  if(db){
+    for(const item of DEFAULT_SERVICES){
+      await setDoc(doc(db,"services",String(item.id)),item,{merge:true});
+    }
+    toast("25 menu berhasil disinkronkan ke Firestore.");
+  }else{
+    services=[...DEFAULT_SERVICES];
+    saveLocal("ts_services",services);
+    renderServices();renderAdmin();
+    toast("25 menu dimuat ke mode lokal.");
+  }
+};
+
+document.getElementById("addServiceBtn").onclick=async()=>{
+  if(!isAdminAuthorized())return;
+  const name=prompt("Nama layanan:");if(!name)return;
+  const price=Number(prompt("Harga (angka rupiah):","15000"));if(!Number.isFinite(price)||price<0)return toast("Harga tidak valid.");
+  const desc=prompt("Deskripsi layanan:","Layanan tarot dan oracle. Gratis 1 Oracle Card.");if(desc===null)return;
+  const nextId=Date.now();
+  const item={id:nextId,name:name.trim(),price,priceLabel:rupiah(price),desc:desc.trim(),cards:"Sesuai topik",symbol:"✧"};
+  if(db){
+    await setDoc(doc(db,"services",String(nextId)),item);
+  }else{
+    services.push(item);saveLocal("ts_services",services);renderServices();renderAdmin();
+  }
+  toast("Layanan ditambahkan.");
+};
+
+window.editService=async sid=>{
+  if(!isAdminAuthorized())return;
+  const s=services.find(x=>String(x.docId||x.id)===String(sid));
+  if(!s)return;
+  const name=prompt("Nama layanan:",s.name);if(name===null)return;
+  const price=Number(prompt("Harga:",s.price));if(!Number.isFinite(price)||price<0)return toast("Harga tidak valid.");
+  const desc=prompt("Deskripsi:",s.desc);if(desc===null)return;
+  if(db){
+    await setDoc(doc(db,"services",String(sid)),{...s,name:name.trim(),price,priceLabel:rupiah(price),desc:desc.trim()},{merge:true});
+  }else{
+    services=services.map(x=>String(x.docId||x.id)===String(sid)?{...x,name:name.trim(),price,priceLabel:rupiah(price),desc:desc.trim()}:x);
+    saveLocal("ts_services",services);renderServices();renderAdmin();
+  }
+  toast("Layanan diperbarui.");
+};
+
+window.removeService=async sid=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm("Hapus layanan ini dari katalog?"))return;
+  if(db){
+    await deleteDoc(doc(db,"services",String(sid)));
+  }else{
+    services=services.filter(x=>String(x.docId||x.id)!==String(sid));
+    saveLocal("ts_services",services);renderServices();renderAdmin();
+  }
+  toast("Layanan dihapus.");
+};
+
+document.getElementById("exportBtn").onclick=()=>{
+  if(!isAdminAuthorized())return;
+  const csv=[["ID","Tanggal","Nama","Kontak","Layanan","Harga","Status","Pertanyaan","Catatan"],...orders.map(o=>[o.orderCode||o.id,o.date,o.name,o.contact,o.service,o.price,o.status,o.questions,o.notes])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download="tarot-sarah-orders.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>
