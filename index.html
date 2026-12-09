@@ -8,7 +8,8 @@
 <style>
 :root{--bg:#120e1d;--panel:#211a30;--panel2:#2b2240;--ink:#f7f0ff;--muted:#c1b4d4;--lav:#c9a9ff;--pink:#e7c1e8;--gold:#e8d3a5;--line:#4a3b61;--good:#9ed7bd;--warn:#f0d28e;--bad:#f0a8b4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#34244c 0,transparent 36%),radial-gradient(ellipse at 90% 18%,#292044 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}.topbar{position:sticky;top:0;z-index:10;background:#160f24eF;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff17}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:21px;letter-spacing:.04em}.moon{color:var(--gold);font-size:25px}.navlinks{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.navlinks button,.ghost{background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 12px;border-radius:999px}.navlinks button:hover,.navlinks button.active{color:var(--ink);border-color:var(--line);background:#ffffff09}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0;border-radius:999px;padding:11px 18px;background:linear-gradient(120deg,#c9a9ff,#e7c1e8);color:#241832;font-weight:700;box-shadow:0 8px 24px #0003}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn.small{padding:7px 12px;font-size:12px}.btn.secondary{background:#382b50;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.danger{background:#583044;color:#ffe6ec;box-shadow:none}.btn.wa{background:linear-gradient(120deg,#9ed7bd,#b8f2d7);color:#142b22}.hero{padding:72px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:clamp(44px,7vw,76px)/1.04 Georgia,serif;margin:16px 0;color:#fff7ff}.hero h1 em{font-weight:400;color:var(--lav)}.lead{color:var(--muted);font-size:17px;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.orb{min-height:350px;position:relative;display:grid;place-items:center}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #c9a9ff55;border-radius:50%;width:280px;height:280px;box-shadow:0 0 65px #a87be822,inset 0 0 50px #a87be811}.orb:after{width:220px;height:220px;border-color:#e8d3a577}.orbcore{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d8ff,#9874c4 35%,#37264f 72%);display:grid;place-items:center;font-size:68px;box-shadow:0 0 80px #b88bff55;z-index:1}.star{position:absolute;color:var(--gold)}.s1{top:14%;left:20%}.s2{right:13%;top:22%;font-size:22px}.s3{bottom:16%;left:19%;font-size:20px}.s4{bottom:20%;right:18%}.section{padding:58px 0}.sectionhead{text-align:center;margin-bottom:30px}.sectionhead h2,.pagehead h1{font:38px Georgia,serif;margin:8px 0}.sectionhead p,.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#2a203d,#1d172b);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 15px 40px #0002}.card .symbol{font-size:25px;color:var(--gold)}.card h3{font:22px Georgia,serif;margin:10px 0 5px}.price{font-size:22px;color:var(--lav);font-weight:700;margin:14px 0}.card p{color:var(--muted);font-size:14px}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px}.pill.live{border-color:#5b9c7f;color:var(--good);background:#244a3c44}.pill.demo{border-color:#9e8249;color:var(--warn);background:#6c522444}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px;border-left:1px solid var(--line)}.step b{color:var(--gold);font:26px Georgia,serif}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.page{padding:42px 0 70px;min-height:75vh}.pagehead{margin-bottom:24px}.pagehead p{color:var(--muted);margin:5px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#171222;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--lav);box-shadow:0 0 0 3px #c9a9ff18}textarea{min-height:100px;resize:vertical}.formcard{max-width:760px;margin:auto}.notice{padding:12px 14px;border:1px solid #8f75b5;border-radius:12px;background:#8f75b51a;color:#e9dcff;font-size:13px}.notice.warn{border-color:#9e8249;background:#6c522433;color:#ffe4a5}.success{color:var(--good)}.adminlayout{display:grid;grid-template-columns:220px 1fr;gap:18px}.sidebar{align-self:start;position:sticky;top:90px}.sidebtn{display:block;width:100%;text-align:left;padding:11px 13px;border:0;background:transparent;color:var(--muted);border-radius:10px;margin:3px 0}.sidebtn.active,.sidebtn:hover{background:#ffffff0d;color:var(--ink)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{padding:17px;border:1px solid var(--line);background:#211a30;border-radius:15px}.stat small{color:var(--muted)}.stat strong{display:block;font:27px Georgia,serif;margin-top:5px}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:15px 0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:680px;background:#1d172b}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #ffffff12;font-size:13px}th{color:var(--muted);font-weight:600;background:#ffffff08}tr:last-child td{border-bottom:0}.status{border-radius:99px;padding:4px 9px;font-size:11px;white-space:nowrap}.st-Awaiting{background:#6c5224;color:#ffe4a5}.st-Paid{background:#294b55;color:#b9efff}.st-In{background:#45345f;color:#e0caff}.st-Completed{background:#244a3c;color:#b8f2d7}.st-Cancelled{background:#583044;color:#ffd0da}.empty{text-align:center;padding:32px;color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hidden{display:none!important}.loginbox{max-width:450px;margin:35px auto}.loginbox .card{padding:28px}.loginbox h2{font:30px Georgia,serif;margin-top:0;margin-bottom:8px}.actionsrow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.tiny{font-size:11px;color:var(--muted)}.toast{position:fixed;bottom:20px;right:20px;padding:13px 17px;border-radius:12px;background:#34264b;border:1px solid var(--lav);box-shadow:0 10px 30px #0006;z-index:30}.quote{font:italic 22px Georgia,serif;color:#e9dafa;text-align:center;max-width:700px;margin:auto}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.cleanlist{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px}.cleanlist li{margin-bottom:6px}.addonbox{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#171222}.addonitem{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink);cursor:pointer}.addonitem span{display:flex;align-items:center;gap:8px}.addonitem input{width:auto;margin:0}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}.topbar{position:sticky;top:0;z-index:10;background:#160f24eF;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff17}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:21px;letter-spacing:.04em}.moon{color:var(--gold);font-size:25px}.navlinks{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.navlinks button,.ghost{background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 12px;border-radius:999px}.navlinks button:hover,.navlinks button.active{color:var(--ink);border-color:var(--line);background:#ffffff09}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0;border-radius:999px;padding:11px 18px;background:linear-gradient(120deg,#c9a9ff,#e7c1e8);color:#241832;font-weight:700;box-shadow:0 8px 24px #0003}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn.small{padding:7px 12px;font-size:12px}.btn.secondary{background:#382b50;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.danger{background:#583044;color:#ffe6ec;box-shadow:none}.btn.wa{background:linear-gradient(120deg,#9ed7bd,#b8f2d7);color:#142b22}.hero{padding:72px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:clamp(44px,7vw,76px)/1.04 Georgia,serif;margin:16px 0;color:#fff7ff}.hero h1 em{font-weight:400;color:var(--lav)}.lead{color:var(--muted);font-size:17px;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.orb{min-height:350px;position:relative;display:grid;place-items:center}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #c9a9ff55;border-radius:50%;width:280px;height:280px;box-shadow:0 0 65px #a87be822,inset 0 0 50px #a87be811}.orb:after{width:220px;height:220px;border-color:#e8d3a577}.orbcore{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d8ff,#9874c4 35%,#37264f 72%);display:grid;place-items:center;font-size:68px;box-shadow:0 0 80px #b88bff55;z-index:1}.star{position:absolute;color:var(--gold)}.s1{top:14%;left:20%}.s2{right:13%;top:22%;font-size:22px}.s3{bottom:16%;left:19%;font-size:20px}.s4{bottom:20%;right:18%}.section{padding:58px 0}.sectionhead{text-align:center;margin-bottom:30px}.sectionhead h2,.pagehead h1{font:38px Georgia,serif;margin:8px 0}.sectionhead p,.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#2a203d,#1d172b);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 15px 40px #0002}.card .symbol{font-size:25px;color:var(--gold)}.card h3{font:22px Georgia,serif;margin:10px 0 5px}.price{font-size:22px;color:var(--lav);font-weight:700;margin:14px 0}.card p{color:var(--muted);font-size:14px}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px}.pill.live{border-color:#5b9c7f;color:var(--good);background:#244a3c44}.pill.demo{border-color:#9e8249;color:var(--warn);background:#6c522444}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px;border-left:1px solid var(--line)}.step b{color:var(--gold);font:26px Georgia,serif}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.page{padding:42px 0 70px;min-height:75vh}.pagehead{margin-bottom:24px}.pagehead p{color:var(--muted);margin:5px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#171222;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--lav);box-shadow:0 0 0 3px #c9a9ff18}textarea{min-height:100px;resize:vertical}.formcard{max-width:760px;margin:auto}.notice{padding:12px 14px;border:1px solid #8f75b5;border-radius:12px;background:#8f75b51a;color:#e9dcff;font-size:13px}.notice.warn{border-color:#9e8249;background:#6c522433;color:#ffe4a5}.success{color:var(--good)}.adminlayout{display:grid;grid-template-columns:220px 1fr;gap:18px}.sidebar{align-self:start;position:sticky;top:90px}.sidebtn{display:block;width:100%;text-align:left;padding:11px 13px;border:0;background:transparent;color:var(--muted);border-radius:10px;margin:3px 0}.sidebtn.active,.sidebtn:hover{background:#ffffff0d;color:var(--ink)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{padding:17px;border:1px solid var(--line);background:#211a30;border-radius:15px}.stat small{color:var(--muted)}.stat strong{display:block;font:27px Georgia,serif;margin-top:5px}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:15px 0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:680px;background:#1d172b}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #ffffff12;font-size:13px}th{color:var(--muted);font-weight:600;background:#ffffff08}tr:last-child td{border-bottom:0}.status{border-radius:99px;padding:4px 9px;font-size:11px;white-space:nowrap}.st-Awaiting{background:#6c5224;color:#ffe4a5}.st-Paid{background:#294b55;color:#b9efff}.st-In{background:#45345f;color:#e0caff}.st-Completed{background:#244a3c;color:#b8f2d7}.st-Cancelled{background:#583044;color:#ffd0da}.empty{text-align:center;padding:32px;color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hidden{display:none!important}.loginbox{max-width:450px;margin:35px auto}.loginbox .card{padding:28px}.loginbox h2{font:30px Georgia,serif;margin-top:0;margin-bottom:8px}.actionsrow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.tiny{font-size:11px;color:var(--muted)}.toast{position:fixed;bottom:20px;right:20px;padding:13px 17px;border-radius:12px;background:#34264b;border:1px solid var(--lav);box-shadow:0 10px 30px #0006;z-index:30}.quote{font:italic 22px Georgia,serif;color:#e9dafa;text-align:center;max-width:700px;margin:auto}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.cleanlist{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px}.cleanlist li{margin-bottom:6px}.addonbox{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#171222}.addonitem{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink);cursor:pointer}.addonitem span{display:flex;align-items:center;gap:8px}.addonitem input{width:auto;margin:0;accent-color:var(--lav)}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice-grid.two{grid-template-columns:1fr 1fr}.choice-chip{display:flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#171222;color:var(--ink);font-size:13px;cursor:pointer;transition:border-color .15s,background .15s}.choice-chip:hover{border-color:var(--lav)}.choice-chip:has(input:checked){border-color:var(--lav);background:#2e2244;color:#fff7ff;font-weight:600}.choice-chip input{width:auto;margin:0;accent-color:var(--lav)}
 .pw-wrap{position:relative;display:flex;align-items:center}.pw-wrap input{padding-right:64px}.pw-toggle{position:absolute;right:8px;background:#2b2240;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 9px;font-size:11px}.pw-toggle:hover{color:var(--ink)}.receipt{background:#171222;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff10;font-size:13px}.receipt-row:last-child{border-bottom:0}.receipt-row span:first-child{color:var(--muted)}.receipt-row strong{text-align:right;max-width:65%}.wa-preview{background:#120e1d;border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:12px;color:var(--muted);white-space:pre-wrap;margin-top:12px}.searchbar{max-width:260px;padding:8px 12px;font-size:13px}
 .queue-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}.queue-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#261d38,#1b1528);transition:transform .15s,border-color .2s}.queue-item.mine{border-color:var(--gold);background:linear-gradient(145deg,#35274d,#211833);box-shadow:0 0 28px #e8d3a524}.queue-left{display:flex;align-items:center;gap:14px}.queue-num{min-width:46px;height:46px;border-radius:14px;background:#34264b;border:1px solid var(--lav);display:grid;place-items:center;font:700 18px Georgia,serif;color:var(--gold)}.queue-item.mine .queue-num{background:var(--gold);color:#241832;border-color:var(--gold)}.queue-meta h4{margin:0;font:17px Georgia,serif;color:var(--ink)}.queue-meta p{margin:3px 0 0;font-size:13px;color:var(--muted)}.queue-match{padding:14px 16px;border-radius:14px;border:1px solid var(--gold);background:#e8d3a518;color:#fff6df;margin-top:14px;font-size:14px}
 
@@ -30,7 +31,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .status-opt.selected.opt-busy{border-color:#a88744;background:#6c522466;color:#ffebb8}
 .status-opt.selected.opt-offhours{border-color:#a55269;background:#58304466;color:#ffe0e8}
 
-@media(max-width:780px){.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
 </style>
 </head>
 <body>
@@ -100,6 +101,24 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
       <div class="field"><label>Kontak (WhatsApp / Instagram) *</label><input name="contact" required placeholder="0812xxxx / @username"></div>
       <div class="field"><label>Pilih layanan *</label><select name="service" id="serviceSelect" required></select></div>
       <div class="field"><label>Zodiak (opsional)</label><input name="zodiac" placeholder="Contoh: Libra"></div>
+
+      <div class="field full">
+        <label>Metode Reading * <span class="tiny">(bisa pilih lebih dari satu)</span></label>
+        <div class="choice-grid">
+          <label class="choice-chip"><input type="checkbox" name="readingMethod" value="Voice Note"><span>Voice Note</span></label>
+          <label class="choice-chip"><input type="checkbox" name="readingMethod" value="PDF"><span>PDF</span></label>
+          <label class="choice-chip"><input type="checkbox" name="readingMethod" value="Chat"><span>Chat</span></label>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Sistematika Reading * <span class="tiny">(pilih salah satu)</span></label>
+        <div class="choice-grid two">
+          <label class="choice-chip"><input type="radio" name="readingSystem" value="Pick a Card" required><span>Pick a Card</span></label>
+          <label class="choice-chip"><input type="radio" name="readingSystem" value="Langsung Sebar Kartu" required><span>Langsung Sebar Kartu</span></label>
+        </div>
+      </div>
+
       <div class="field full">
         <label>Add-On (opsional)</label>
         <div class="addonbox">
@@ -495,14 +514,12 @@ function renderReaderStatus(){
   const noteHtml=readerStatusNote?`<div style="margin-top:4px;color:var(--gold);font-weight:600">Catatan: ${esc(readerStatusNote)}</div>`:"";
   const bannerHtml=`<span class="status-dot"></span><div><strong>${esc(meta.title)}</strong><div class="muted" style="margin-top:2px">${esc(meta.desc)}</div>${noteHtml}</div>`;
 
-  // Topbar pill
   const navPill=document.getElementById("navStatusPill");
   if(navPill){
     navPill.className=`status-pill ${meta.cls}`;
     navPill.innerHTML=`<span class="status-dot"></span><span>${esc(meta.pill)}</span>`;
   }
 
-  // Banners on Home, Order, and Queue pages
   ["heroStatusBanner","orderStatusBanner","queueStatusBanner"].forEach(id=>{
     const el=document.getElementById(id);
     if(el){
@@ -511,7 +528,6 @@ function renderReaderStatus(){
     }
   });
 
-  // Admin overview status badge & selector state
   const adminPill=document.getElementById("adminCurrentStatusPill");
   if(adminPill){
     adminPill.className=`status-pill ${meta.cls}`;
@@ -559,6 +575,9 @@ async function persistReaderStatus(statusVal, noteVal){
 
 /* --- WHATSAPP MESSAGE BUILDER --- */
 function buildWhatsAppMessage(order){
+  const methodsText=Array.isArray(order.readingMethods)&&order.readingMethods.length
+    ? order.readingMethods.join(", ")
+    : (order.readingMethod||"-");
   return [
     `Halo Kak Sarah! ☾ Saya ingin konfirmasi pesanan Tarot Reading:`,
     ``,
@@ -566,6 +585,8 @@ function buildWhatsAppMessage(order){
     `*Nama:* ${order.name}`,
     `*Kontak:* ${order.contact}`,
     `*Layanan:* ${order.service}`,
+    `*Metode Reading:* ${methodsText}`,
+    `*Sistematika:* ${order.readingSystem||"-"}`,
     order.addons?.length ? `*Add-On:* ${order.addons.join(", ")}` : null,
     `*Estimasi Total:* ${rupiah(order.price)}`,
     order.zodiac ? `*Zodiak:* ${order.zodiac}` : null,
@@ -735,7 +756,6 @@ if(db){
     console.warn("Queue listener waiting for rules:",err);
   });
 
-  // Real-time store settings: WhatsApp number + Sarah's live status
   onSnapshot(doc(db,"settings","store"),snap=>{
     if(snap.exists()){
       const data=snap.data();
@@ -794,14 +814,20 @@ document.getElementById("copyOrderTextBtn").onclick=async()=>{
 
 document.getElementById("orderForm").onsubmit=async e=>{
   e.preventDefault();
+  const f=new FormData(e.target);
+  const selectedVal=f.get("service");
+  const s=services.find(x=>String(x.docId||x.id)===String(selectedVal));
+  if(!s)return toast("Silakan pilih layanan terlebih dahulu.");
+
+  const readingMethods=f.getAll("readingMethod").map(v=>String(v).trim()).filter(Boolean);
+  if(!readingMethods.length)return toast("Silakan pilih minimal satu Metode Reading (Voice Note / PDF / Chat).");
+
+  const readingSystem=String(f.get("readingSystem")||"").trim();
+  if(!readingSystem)return toast("Silakan pilih Sistematika Reading terlebih dahulu.");
+
   const btn=document.getElementById("orderSubmitBtn");
   btn.disabled=true;btn.textContent="Menyimpan ke Cloud Database...";
   try{
-    const f=new FormData(e.target);
-    const selectedVal=f.get("service");
-    const s=services.find(x=>String(x.docId||x.id)===String(selectedVal));
-    if(!s)return toast("Silakan pilih layanan terlebih dahulu.");
-
     let addonTotal=0;
     const addons=[];
     if(f.get("addonExtraOracle")){addonTotal+=2000;addons.push("Extra Oracle Card (+Rp2.000)");}
@@ -827,6 +853,8 @@ document.getElementById("orderForm").onsubmit=async e=>{
       contactKey,
       service:s.name,
       serviceId:s.docId||s.id,
+      readingMethods,
+      readingSystem,
       price:Number(s.price)+addonTotal,
       zodiac,
       addons,
@@ -870,6 +898,8 @@ document.getElementById("orderForm").onsubmit=async e=>{
       <div class="receipt-row"><span>Nama</span><strong>${esc(orderPayload.name)}</strong></div>
       <div class="receipt-row"><span>Kontak</span><strong>${esc(orderPayload.contact)}</strong></div>
       <div class="receipt-row"><span>Layanan</span><strong>${esc(orderPayload.service)}</strong></div>
+      <div class="receipt-row"><span>Metode Reading</span><strong>${esc(readingMethods.join(", "))}</strong></div>
+      <div class="receipt-row"><span>Sistematika</span><strong>${esc(readingSystem)}</strong></div>
       ${addons.length?`<div class="receipt-row"><span>Add-On</span><strong>${esc(addons.join(", "))}</strong></div>`:""}
       <div class="receipt-row"><span>Estimasi Total</span><strong style="color:var(--lav)">${rupiah(orderPayload.price)}</strong></div>
     `;
@@ -1084,12 +1114,14 @@ function contactQuickLink(name,contact,extraText=""){
 function orderRows(list){
   if(!list.length)return '<div class="empty">Belum ada pesanan yang cocok.</div>';
   const onProgressList=orders.filter(x=>x.status==="In Progress").sort((a,b)=>(a.createdAtMs||0)-(b.createdAtMs||0));
-  return `<table><thead><tr><th>ID / Tanggal</th><th>Klien</th><th>Layanan</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${list.map(o=>{
+  return `<table><thead><tr><th>ID / Tanggal</th><th>Klien</th><th>Layanan & Format</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${list.map(o=>{
     const oid=o.docId||o.id;
     const code=o.orderCode||o.id;
     const qPos=o.status==="In Progress"?onProgressList.findIndex(x=>(x.docId||x.id)===oid)+1:0;
+    const methodsText=Array.isArray(o.readingMethods)&&o.readingMethods.length?o.readingMethods.join(", "):(o.readingMethod||"");
+    const formatBadge=[methodsText,o.readingSystem].filter(Boolean).join(" · ");
     const replyMsg=`Halo ${o.name}, terima kasih sudah memesan *${o.service}* (${code}) di Tarot Sarah ☾`;
-    return `<tr><td><b>${esc(code)}</b><br><span class="tiny">${new Date(o.date).toLocaleDateString("id-ID")}</span></td><td>${esc(o.name)}<br><span class="tiny">${esc(o.contact)}${o.zodiac?" · "+esc(o.zodiac):""}</span></td><td>${esc(o.service)}</td><td>${rupiah(o.price)}</td><td><span class="status ${statusClass(o.status)}">${esc(o.status)}${qPos?` (#${qPos})`:""}</span></td><td><div class="actionsrow">${contactQuickLink(o.name,o.contact,replyMsg)}<select aria-label="Ubah status" onchange="changeStatus('${esc(oid)}',this.value)" style="width:auto;padding:6px;font-size:11px"><option ${o.status==="Awaiting Payment"?"selected":""}>Awaiting Payment</option><option ${o.status==="Paid"?"selected":""}>Paid</option><option ${o.status==="In Progress"?"selected":""}>In Progress</option><option ${o.status==="Completed"?"selected":""}>Completed</option><option ${o.status==="Cancelled"?"selected":""}>Cancelled</option></select><button class="btn danger small" onclick="deleteOrder('${esc(oid)}')">Hapus</button></div></td></tr><tr><td colspan="6"><span class="tiny">Pertanyaan: ${esc(o.questions)} ${o.notes?" · Catatan: "+esc(o.notes):""}</span></td></tr>`;
+    return `<tr><td><b>${esc(code)}</b><br><span class="tiny">${new Date(o.date).toLocaleDateString("id-ID")}</span></td><td>${esc(o.name)}<br><span class="tiny">${esc(o.contact)}${o.zodiac?" · "+esc(o.zodiac):""}</span></td><td>${esc(o.service)}${formatBadge?`<br><span class="tiny" style="color:var(--gold)">${esc(formatBadge)}</span>`:""}</td><td>${rupiah(o.price)}</td><td><span class="status ${statusClass(o.status)}">${esc(o.status)}${qPos?` (#${qPos})`:""}</span></td><td><div class="actionsrow">${contactQuickLink(o.name,o.contact,replyMsg)}<select aria-label="Ubah status" onchange="changeStatus('${esc(oid)}',this.value)" style="width:auto;padding:6px;font-size:11px"><option ${o.status==="Awaiting Payment"?"selected":""}>Awaiting Payment</option><option ${o.status==="Paid"?"selected":""}>Paid</option><option ${o.status==="In Progress"?"selected":""}>In Progress</option><option ${o.status==="Completed"?"selected":""}>Completed</option><option ${o.status==="Cancelled"?"selected":""}>Cancelled</option></select><button class="btn danger small" onclick="deleteOrder('${esc(oid)}')">Hapus</button></div></td></tr><tr><td colspan="6"><span class="tiny">Pertanyaan: ${esc(o.questions)} ${o.notes?" · Catatan: "+esc(o.notes):""}</span></td></tr>`;
   }).join("")}</tbody></table>`;
 }
 
@@ -1211,7 +1243,7 @@ function renderAdmin(){
   document.getElementById("recentOrders").innerHTML=orderRows(orders.slice(0,5));
 
   const oQuery=(document.getElementById("orderSearch")?.value||"").trim().toLowerCase();
-  const filteredOrders=oQuery?orders.filter(o=>[o.orderCode,o.name,o.contact,o.service,o.questions].some(v=>String(v||"").toLowerCase().includes(oQuery))):orders;
+  const filteredOrders=oQuery?orders.filter(o=>[o.orderCode,o.name,o.contact,o.service,o.readingSystem,(o.readingMethods||[]).join(" "),o.questions].some(v=>String(v||"").toLowerCase().includes(oQuery))):orders;
   document.getElementById("ordersTable").innerHTML=orderRows(filteredOrders);
 
   const cQuery=(document.getElementById("clientSearch")?.value||"").trim().toLowerCase();
@@ -1306,7 +1338,7 @@ window.removeService=async sid=>{
 
 document.getElementById("exportBtn").onclick=()=>{
   if(!isAdminAuthorized())return;
-  const csv=[["ID","Tanggal","Nama","Kontak","Layanan","Harga","Status","Pertanyaan","Catatan"],...orders.map(o=>[o.orderCode||o.id,o.date,o.name,o.contact,o.service,o.price,o.status,o.questions,o.notes])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const csv=[["ID","Tanggal","Nama","Kontak","Layanan","Metode Reading","Sistematika","Harga","Status","Pertanyaan","Catatan"],...orders.map(o=>[o.orderCode||o.id,o.date,o.name,o.contact,o.service,(o.readingMethods||[]).join(", "),o.readingSystem||"",o.price,o.status,o.questions,o.notes])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
   a.download="tarot-sarah-orders.csv";
