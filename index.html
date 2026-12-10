@@ -13,6 +13,17 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .pw-wrap{position:relative;display:flex;align-items:center}.pw-wrap input{padding-right:64px}.pw-toggle{position:absolute;right:8px;background:#2b2240;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 9px;font-size:11px}.pw-toggle:hover{color:var(--ink)}.receipt{background:#171222;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff10;font-size:13px}.receipt-row:last-child{border-bottom:0}.receipt-row span:first-child{color:var(--muted)}.receipt-row strong{text-align:right;max-width:65%}.wa-preview{background:#120e1d;border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:12px;color:var(--muted);white-space:pre-wrap;margin-top:12px}.searchbar{max-width:260px;padding:8px 12px;font-size:13px}
 .queue-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}.queue-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#261d38,#1b1528);transition:transform .15s,border-color .2s}.queue-item.mine{border-color:var(--gold);background:linear-gradient(145deg,#35274d,#211833);box-shadow:0 0 28px #e8d3a524}.queue-left{display:flex;align-items:center;gap:14px}.queue-num{min-width:46px;height:46px;border-radius:14px;background:#34264b;border:1px solid var(--lav);display:grid;place-items:center;font:700 18px Georgia,serif;color:var(--gold)}.queue-item.mine .queue-num{background:var(--gold);color:#241832;border-color:var(--gold)}.queue-meta h4{margin:0;font:17px Georgia,serif;color:var(--ink)}.queue-meta p{margin:3px 0 0;font-size:13px;color:var(--muted)}.queue-match{padding:14px 16px;border-radius:14px;border:1px solid var(--gold);background:#e8d3a518;color:#fff6df;margin-top:14px;font-size:14px}
 
+/* TESTIMONIALS STYLES */
+.testi-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.testi-stars{color:var(--gold);letter-spacing:2px;font-size:15px}
+.testi-quote{font-style:italic;color:var(--ink);font-size:14px;line-height:1.65;margin:0}
+.testi-author{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid #ffffff12}
+.testi-author strong{display:block;font-size:14px;color:var(--lav)}
+.star-picker{display:flex;gap:8px;flex-wrap:wrap}
+.star-btn{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:#171222;color:var(--muted);font-size:13px;transition:all .15s}
+.star-btn:hover{border-color:var(--gold);color:var(--ink)}
+.star-btn.active{border-color:var(--gold);background:#3a2b49;color:var(--gold);font-weight:700}
+
 /* READER STATUS STYLES */
 .status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:#211a30;color:var(--ink);white-space:nowrap}
 .status-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
@@ -45,6 +56,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
     <button data-page="services">Layanan</button>
     <button data-page="order">Pesan Reading</button>
     <button data-page="queue">Antrian</button>
+    <button data-page="testimonials">Testimoni</button>
     <button data-page="admin">Admin</button>
   </nav>
 </div></header>
@@ -63,6 +75,13 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
   <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">A gentle reminder</div><h2>Setiap jawaban dimulai dari dalam diri.</h2><p>Ambil yang terasa relevan, tinggalkan yang tidak sesuai.</p></div><p class="quote">“The cards don't decide your path. They help you notice the paths already in front of you.”</p></div></div>
   <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">Mulai dari sini</div><h2>Reading pilihan</h2></div><div class="cards" id="homeServices"></div></div></div>
   <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">How it works</div><h2>Proses pemesanan</h2></div><div class="how"><div class="step"><b>01</b><h3>Pilih reading</h3><p class="muted">Tentukan layanan yang paling sesuai dengan pertanyaanmu.</p></div><div class="step"><b>02</b><h3>Kirim form & WA</h3><p class="muted">Isi form lalu klik tombol konfirmasi WhatsApp agar langsung terhubung dengan Sarah.</p></div><div class="step"><b>03</b><h3>Pantau antrian</h3><p class="muted">Setelah pembayaran dikonfirmasi, cek posisi antrian reading kamu di tab Antrian.</p></div></div></div></div>
+  <div class="section"><div class="wrap">
+    <div class="sectionhead"><div class="eyebrow">Client reflections</div><h2>Cerita & Testimoni Klien</h2><p>Pengalaman setelah sesi reading bersama Kak Sarah.</p></div>
+    <div class="cards" id="homeTestimonials"></div>
+    <div class="actions" style="justify-content:center;margin-top:24px">
+      <button class="btn secondary" data-go="testimonials">Lihat Semua & Tulis Testimoni</button>
+    </div>
+  </div></div>
 </section>
 
 <section id="services" class="view hidden"><div class="wrap page">
@@ -185,6 +204,63 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
   </div>
 </div></section>
 
+<!-- PUBLIC TESTIMONIALS PAGE -->
+<section id="testimonials" class="view hidden"><div class="wrap page">
+  <div class="pagehead" style="text-align:center">
+    <div class="eyebrow">Client Stories & Feedback</div>
+    <h1>Testimoni Klien</h1>
+    <p>Bagikan pengalamanmu setelah menerima reading dari Kak Sarah. Setiap cerita membantu orang lain menemukan ruang refleksinya.</p>
+  </div>
+
+  <div class="card formcard" style="margin-bottom:34px">
+    <div class="eyebrow">Share your experience</div>
+    <h2 style="font:26px Georgia,serif;margin:6px 0 14px">Tulis Testimoni</h2>
+    <form id="testimonialForm" class="formgrid">
+      <div class="field">
+        <label>Nama / Inisial *</label>
+        <input name="name" required maxlength="60" placeholder="Contoh: Rani / R.">
+      </div>
+      <div class="field">
+        <label>Layanan yang dipesan *</label>
+        <select name="service" id="testiServiceSelect" required></select>
+      </div>
+      <div class="field full">
+        <label>Rating Pengalaman *</label>
+        <input type="hidden" name="rating" id="testiRatingVal" value="5">
+        <div class="star-picker" id="starPickerGroup">
+          <button type="button" class="star-btn active" data-star="5">★★★★★ (5/5)</button>
+          <button type="button" class="star-btn" data-star="4">★★★★☆ (4/5)</button>
+          <button type="button" class="star-btn" data-star="3">★★★☆☆ (3/5)</button>
+          <button type="button" class="star-btn" data-star="2">★★☆☆☆ (2/5)</button>
+          <button type="button" class="star-btn" data-star="1">★☆☆☆☆ (1/5)</button>
+        </div>
+      </div>
+      <div class="field full">
+        <label>Cerita / Testimoni kamu *</label>
+        <textarea name="message" required maxlength="600" placeholder="Ceritakan kesanmu setelah membaca atau mendengarkan hasil reading dari Kak Sarah..."></textarea>
+      </div>
+      <div class="field full">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" name="anonymous" style="width:auto;margin:0;accent-color:var(--lav)">
+          <span>Samarkan nama saya saat ditampilkan (contoh: Rani → Ra***)</span>
+        </label>
+      </div>
+      <div class="field full">
+        <button class="btn" id="testiSubmitBtn" type="submit">Kirim Testimoni</button>
+      </div>
+    </form>
+    <div id="testiSubmittedNotice" class="notice hidden" style="margin-top:14px">
+      ✦ <strong>Terima kasih banyak atas testimoninya!</strong> Ulasan kamu sudah diterima dan akan langsung tampil setelah dikonfirmasi oleh Kak Sarah.
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <h2 style="font:26px Georgia,serif;margin:0">Ulasan Terverifikasi</h2>
+    <span id="testiCountPill" class="pill live">0 Testimoni</span>
+  </div>
+  <div class="cards" id="allTestimonials"></div>
+</div></section>
+
 <section id="admin" class="view hidden"><div class="wrap page">
   <!-- FIREBASE ADMIN LOGIN -->
   <div id="loginView" class="loginbox">
@@ -194,7 +270,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
         <span id="firebaseStatusBadge" class="pill demo">Checking...</span>
       </div>
       <h2>Welcome back, Sarah.</h2>
-      <p class="muted" style="margin-top:0">Masuk untuk mengakses database klien, pesanan, & status operasional.</p>
+      <p class="muted" style="margin-top:0">Masuk untuk mengakses database klien, pesanan, testimoni, & status operasional.</p>
       <div id="firebaseSetupHint" class="notice warn hidden" style="margin-bottom:14px">
         <strong>Firebase belum dikonfigurasi:</strong> Isi <code>FIREBASE_CONFIG</code> di kode HTML dengan kredensial Firebase project Kakak agar database tersinkronisasi lintas perangkat.
       </div>
@@ -222,7 +298,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
       <div class="pagehead">
         <div class="eyebrow">Private dashboard · <span id="activeAdminEmail">Admin</span></div>
         <h1>Admin Portal</h1>
-        <p>Database klien, pesanan, status reader, & antrian live tersinkronisasi lintas perangkat.</p>
+        <p>Database klien, pesanan, testimoni, status reader, & antrian live tersinkronisasi lintas perangkat.</p>
       </div>
       <div class="actionsrow">
         <span id="adminSyncBadge" class="pill live">● Cloud Database Aktif</span>
@@ -234,6 +310,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
         <button class="sidebtn active" data-tab="overview">✧ Overview</button>
         <button class="sidebtn" data-tab="orders">☾ Pesanan</button>
         <button class="sidebtn" data-tab="clients">♧ Klien</button>
+        <button class="sidebtn" data-tab="testimonialsAdmin">★ Testimoni <span id="pendingTestiBadge" class="tiny"></span></button>
         <button class="sidebtn" data-tab="servicesAdmin">✦ Layanan</button>
         <button class="sidebtn" data-tab="finance">◇ Keuangan</button>
         <button class="sidebtn" data-tab="security">⚿ Pengaturan & Keamanan</button>
@@ -290,6 +367,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
             </div>
           </div>
           <div class="tablewrap" id="clientsTable"></div>
+        </section>
+
+        <section id="tab-testimonialsAdmin" class="adminTab hidden">
+          <div class="toolbar">
+            <h2>Moderasi Testimoni Klien</h2>
+            <button class="btn secondary small" id="addAdminTestiBtn">+ Tambah Manual</button>
+          </div>
+          <p class="tiny" style="margin-top:-6px;margin-bottom:12px">Testimoni yang dikirim klien berstatus <b>Pending</b> hingga Kak Sarah mengklik <b>Tampilkan</b>.</p>
+          <div class="tablewrap" id="testimonialsAdminTable"></div>
         </section>
 
         <section id="tab-servicesAdmin" class="adminTab hidden">
@@ -481,12 +567,18 @@ function maskClientName(name){
   }).join(" ");
 }
 
+function renderStars(rating){
+  const r=Math.max(1,Math.min(5,Number(rating)||5));
+  return "★".repeat(r)+"☆".repeat(5-r);
+}
+
 /* --- STATE --- */
 let services=[...DEFAULT_SERVICES];
 let servicesLoadedFromCloud=false;
 let orders=[];
 let cloudClients=[];
 let publicQueue=[];
+let testimonials=[];
 let adminWhatsapp=readLocal("ts_admin_wa",DEFAULT_ADMIN_WA);
 let readerStatus=readLocal("ts_reader_status","available");
 let readerStatusNote=readLocal("ts_reader_status_note","");
@@ -611,6 +703,7 @@ function go(page){
   document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   if(page==="admin")syncAdminView();
   if(page==="queue")renderPublicQueue();
+  if(page==="testimonials")renderTestimonials();
   window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
@@ -624,6 +717,101 @@ document.querySelectorAll("[data-toggle]").forEach(btn=>{
     btn.textContent=isPw?"Sembunyi":"Lihat";
   };
 });
+
+/* --- TESTIMONIALS RENDER & SUBMISSION --- */
+function testimonialCard(t){
+  const dateLabel=t.createdAtMs?new Date(t.createdAtMs).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"";
+  return `<article class="card testi-card">
+    <div>
+      <div class="testi-stars" aria-label="Rating ${t.rating} dari 5">${renderStars(t.rating)}</div>
+      <p class="testi-quote" style="margin-top:10px">“${esc(t.message)}”</p>
+    </div>
+    <div class="testi-author">
+      <div>
+        <strong>${esc(t.displayName||t.name)}</strong>
+        <span class="tiny">${esc(t.service||"Tarot Reading")}</span>
+      </div>
+      ${dateLabel?`<span class="tiny">${esc(dateLabel)}</span>`:""}
+    </div>
+  </article>`;
+}
+
+function renderTestimonials(){
+  const approved=[...testimonials]
+    .filter(t=>t.approved===true)
+    .sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0));
+
+  const homeWrap=document.getElementById("homeTestimonials");
+  if(homeWrap){
+    homeWrap.innerHTML=approved.length
+      ? approved.slice(0,3).map(testimonialCard).join("")
+      : '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">Belum ada testimoni yang ditampilkan. Jadilah yang pertama membagikan pengalamanmu!</div>';
+  }
+
+  const allWrap=document.getElementById("allTestimonials");
+  const countPill=document.getElementById("testiCountPill");
+  if(countPill)countPill.textContent=`${approved.length} Testimoni`;
+  if(allWrap){
+    allWrap.innerHTML=approved.length
+      ? approved.map(testimonialCard).join("")
+      : '<div class="empty" style="grid-column:1/-1">Belum ada testimoni terverifikasi saat ini.</div>';
+  }
+}
+
+document.querySelectorAll("[data-star]").forEach(btn=>{
+  btn.onclick=()=>{
+    const val=Number(btn.dataset.star)||5;
+    document.getElementById("testiRatingVal").value=String(val);
+    document.querySelectorAll("[data-star]").forEach(b=>b.classList.toggle("active",b===btn));
+  };
+});
+
+document.getElementById("testimonialForm").onsubmit=async e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const rawName=String(f.get("name")||"").trim();
+  const service=String(f.get("service")||"").trim();
+  const message=String(f.get("message")||"").trim();
+  const rating=Math.max(1,Math.min(5,Number(f.get("rating"))||5));
+  const isAnon=Boolean(f.get("anonymous"));
+
+  if(!rawName||!service||!message)return toast("Mohon lengkapi semua kolom testimoni.");
+
+  const btn=document.getElementById("testiSubmitBtn");
+  btn.disabled=true;btn.textContent="Mengirim Testimoni...";
+
+  try{
+    const payload={
+      name:rawName,
+      displayName:isAnon?maskClientName(rawName):rawName,
+      service,
+      rating,
+      message,
+      approved:false,
+      createdAtMs:Date.now()
+    };
+
+    if(db){
+      await addDoc(collection(db,"testimonials"),{...payload,createdAt:serverTimestamp()});
+    }else{
+      testimonials.unshift({docId:"T-"+Date.now(),...payload});
+      saveLocal("ts_testimonials",testimonials);
+      renderTestimonials();
+      if(isAdminAuthorized())renderAdmin();
+    }
+
+    e.target.reset();
+    document.getElementById("testiRatingVal").value="5";
+    document.querySelectorAll("[data-star]").forEach(b=>b.classList.toggle("active",b.dataset.star==="5"));
+    document.getElementById("testiSubmittedNotice").classList.remove("hidden");
+    toast("Testimoni berhasil dikirim & menunggu konfirmasi admin.");
+  }catch(err){
+    console.error(err);
+    toast("Gagal mengirim testimoni: "+(err.message||"Periksa Firestore Rules."));
+  }finally{
+    btn.disabled=false;btn.textContent="Kirim Testimoni";
+  }
+};
 
 /* --- PUBLIC QUEUE RENDERING & LOOKUP (ON PROGRESS ONLY) --- */
 function getLocalQueueFromOrders(){
@@ -720,7 +908,7 @@ async function syncOrderQueueDoc(oid, orderData){
   }
 }
 
-/* --- PUBLIC CATALOG, QUEUE & STORE SETTINGS SYNC --- */
+/* --- PUBLIC CATALOG, QUEUE, TESTIMONIALS & STORE SETTINGS SYNC --- */
 function serviceCard(s){
   return `<article class="card"><div class="symbol">${esc(s.symbol||"✧")}</div><span class="pill">${esc(s.cards||"Tarot reading")}</span><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="price">${esc(s.priceLabel||rupiah(s.price))}</div><button class="btn secondary small" onclick="chooseService('${esc(s.docId||s.id)}')">Pilih layanan</button></article>`;
 }
@@ -729,6 +917,10 @@ function renderServices(){
   document.getElementById("homeServices").innerHTML=sorted.slice(0,3).map(serviceCard).join("");
   document.getElementById("allServices").innerHTML=sorted.map(serviceCard).join("");
   document.getElementById("serviceSelect").innerHTML='<option value="">Pilih layanan</option>'+sorted.map(s=>`<option value="${esc(s.docId||s.id)}">${esc(s.name)} — ${esc(s.priceLabel||rupiah(s.price))}</option>`).join("");
+  const testiSel=document.getElementById("testiServiceSelect");
+  if(testiSel){
+    testiSel.innerHTML='<option value="">Pilih layanan</option>'+sorted.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("")+'<option value="Tarot Reading Umum">Lainnya / Umum</option>';
+  }
 }
 window.chooseService=id=>{go("order");resetOrderView();document.getElementById("serviceSelect").value=id};
 
@@ -754,6 +946,16 @@ if(db){
     renderPublicQueue();
   },err=>{
     console.warn("Queue listener waiting for rules:",err);
+  });
+
+  onSnapshot(query(collection(db,"testimonials"),orderBy("createdAtMs","desc")),snap=>{
+    testimonials=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    renderTestimonials();
+    if(isAdminAuthorized())renderAdmin();
+  },err=>{
+    console.warn("Testimonials listener waiting for rules:",err);
+    testimonials=readLocal("ts_testimonials",[]);
+    renderTestimonials();
   });
 
   onSnapshot(doc(db,"settings","store"),snap=>{
@@ -783,8 +985,10 @@ if(db){
   services=readLocal("ts_services",DEFAULT_SERVICES);
   orders=readLocal("ts_orders",[]);
   cloudClients=readLocal("ts_clients",[]);
+  testimonials=readLocal("ts_testimonials",[]);
   renderServices();
   renderPublicQueue();
+  renderTestimonials();
 }
 
 /* --- CLIENT ORDER SUBMISSION + CLOUD CLIENT RECORD UPSERT --- */
@@ -1157,6 +1361,60 @@ window.deleteOrder=async oid=>{
   toast("Pesanan dihapus.");
 };
 
+/* --- ADMIN TESTIMONIAL MODERATION --- */
+document.getElementById("addAdminTestiBtn").onclick=async()=>{
+  if(!isAdminAuthorized())return;
+  const name=prompt("Nama / Inisial klien:");if(!name)return;
+  const service=prompt("Layanan yang dipesan:","Love Reading");if(!service)return;
+  const rating=Math.max(1,Math.min(5,Number(prompt("Rating (1 - 5):","5"))||5));
+  const message=prompt("Isi testimoni:");if(!message)return;
+  const payload={
+    name:name.trim(),
+    displayName:name.trim(),
+    service:service.trim(),
+    rating,
+    message:message.trim(),
+    approved:true,
+    createdAtMs:Date.now()
+  };
+  if(db){
+    await addDoc(collection(db,"testimonials"),{...payload,createdAt:serverTimestamp()});
+  }else{
+    testimonials.unshift({docId:"T-"+Date.now(),...payload});
+    saveLocal("ts_testimonials",testimonials);
+    renderTestimonials();
+    renderAdmin();
+  }
+  toast("Testimoni ditambahkan & langsung ditampilkan.");
+};
+
+window.toggleTestimonialApproval=async(tid,nextApproved)=>{
+  if(!isAdminAuthorized())return;
+  if(db){
+    await updateDoc(doc(db,"testimonials",tid),{approved:nextApproved});
+  }else{
+    testimonials=testimonials.map(t=>(t.docId||t.id)===tid?{...t,approved:nextApproved}:t);
+    saveLocal("ts_testimonials",testimonials);
+    renderTestimonials();
+    renderAdmin();
+  }
+  toast(nextApproved?"Testimoni ditampilkan ke publik.":"Testimoni disembunyikan.");
+};
+
+window.deleteTestimonial=async tid=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm("Hapus testimoni ini secara permanen?"))return;
+  if(db){
+    await deleteDoc(doc(db,"testimonials",tid));
+  }else{
+    testimonials=testimonials.filter(t=>(t.docId||t.id)!==tid);
+    saveLocal("ts_testimonials",testimonials);
+    renderTestimonials();
+    renderAdmin();
+  }
+  toast("Testimoni dihapus.");
+};
+
 /* --- CLOUD CLIENT MANAGEMENT --- */
 function mergedClientsList(){
   const map=new Map();
@@ -1242,6 +1500,10 @@ function renderAdmin(){
   document.getElementById("statRevenue").textContent=rupiah(revenue);
   document.getElementById("recentOrders").innerHTML=orderRows(orders.slice(0,5));
 
+  const pendingCount=testimonials.filter(t=>!t.approved).length;
+  const pendingBadge=document.getElementById("pendingTestiBadge");
+  if(pendingBadge)pendingBadge.textContent=pendingCount?`(${pendingCount})`:"";
+
   const oQuery=(document.getElementById("orderSearch")?.value||"").trim().toLowerCase();
   const filteredOrders=oQuery?orders.filter(o=>[o.orderCode,o.name,o.contact,o.service,o.readingSystem,(o.readingMethods||[]).join(" "),o.questions].some(v=>String(v||"").toLowerCase().includes(oQuery))):orders;
   document.getElementById("ordersTable").innerHTML=orderRows(filteredOrders);
@@ -1265,6 +1527,23 @@ function renderAdmin(){
       </div></td>
     </tr>`;
   }).join("")}</tbody></table>`:'<div class="empty">Database klien masih kosong.</div>';
+
+  const sortedTesti=[...testimonials].sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0));
+  document.getElementById("testimonialsAdminTable").innerHTML=sortedTesti.length?`<table><thead><tr><th>Klien & Layanan</th><th>Rating</th><th>Testimoni</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${sortedTesti.map(t=>{
+    const tid=String(t.docId||t.id);
+    return `<tr>
+      <td><b>${esc(t.displayName||t.name)}</b>${t.displayName!==t.name?`<br><span class="tiny">Asli: ${esc(t.name)}</span>`:""}<br><span class="tiny">${esc(t.service)}</span></td>
+      <td style="color:var(--gold);white-space:nowrap">${renderStars(t.rating)}</td>
+      <td>${esc(t.message)}</td>
+      <td><span class="status ${t.approved?"st-Completed":"st-Awaiting"}">${t.approved?"Ditampilkan":"Pending"}</span></td>
+      <td><div class="actionsrow">
+        ${t.approved
+          ? `<button class="btn secondary small" onclick="toggleTestimonialApproval('${esc(tid)}',false)">Sembunyikan</button>`
+          : `<button class="btn small" onclick="toggleTestimonialApproval('${esc(tid)}',true)">Tampilkan</button>`}
+        <button class="btn danger small" onclick="deleteTestimonial('${esc(tid)}')">Hapus</button>
+      </div></td>
+    </tr>`;
+  }).join("")}</tbody></table>`:'<div class="empty">Belum ada testimoni yang masuk.</div>';
 
   const sortedServices=[...services].sort((a,b)=>(a.id||999)-(b.id||999));
   document.getElementById("servicesTable").innerHTML=`<table><thead><tr><th>Nama layanan</th><th>Harga</th><th>Deskripsi</th><th>Aksi</th></tr></thead><tbody>${sortedServices.map(s=>{
