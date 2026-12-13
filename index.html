@@ -382,7 +382,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
           <div class="toolbar">
             <h2>Katalog Layanan</h2>
             <div class="actionsrow">
-              <button class="btn secondary small" id="seedServicesBtn">Sync 25 Menu Default</button>
+              <button class="btn secondary small" id="seedServicesBtn">Sync 28 Menu Default</button>
               <button class="btn small" id="addServiceBtn">+ Tambah layanan</button>
             </div>
           </div>
@@ -536,7 +536,10 @@ const DEFAULT_SERVICES=[
 {id:22,name:"Family Reading",price:35000,priceLabel:"Rp35.000",desc:"Dinamika keluarga, energi tiap anggota, masalah yang perlu diselesaikan, saran untuk keharmonisan. Gratis 1 Oracle Card.",cards:"Tarot & Oracle",symbol:"✦"},
 {id:23,name:"Past Life Reading",price:45000,priceLabel:"Rp45.000",desc:"8–10 kartu tarot, gambaran kehidupan lampau, pengaruhnya di kehidupan ini, pelajaran yang dibawa, saran untuk pertumbuhan. Gratis 1 Oracle Card.",cards:"8–10 kartu tarot",symbol:"☾"},
 {id:24,name:"Weekly Reading",price:25000,priceLabel:"Rp25.000",desc:"Prediksi energi 1 minggu, 7 kartu (1 kartu per hari), fokus, peluang & tantangan harian, tips menjalani minggu. Gratis 1 Oracle Card.",cards:"7 kartu (1 kartu/hari)",symbol:"☼"},
-{id:25,name:"Daily Reading",price:4000,priceLabel:"Rp4.000",desc:"1 kartu tarot harian, pesan & energi hari ini, fokus yang perlu dijalankan, simple, singkat & to the point. Gratis 1 Oracle Card.",cards:"1 kartu tarot harian",symbol:"☼"}
+{id:25,name:"Daily Reading",price:4000,priceLabel:"Rp4.000",desc:"1 kartu tarot harian, pesan & energi hari ini, fokus yang perlu dijalankan, simple, singkat & to the point. Gratis 1 Oracle Card.",cards:"1 kartu tarot harian",symbol:"☼"},
+{id:26,name:"Academic Reading",price:30000,priceLabel:"Rp30.000",desc:"Arahan studi, jurusan, & beasiswa, potensi akademis & tantangan studi, solusi hambatan tugas/skripsi/tes, serta saran untuk fokus & produktivitas. Gratis 1 Oracle Card.",cards:"Tarot & Oracle",symbol:"✧"},
+{id:27,name:"Spirit Guide Reading",price:45000,priceLabel:"Rp45.000",desc:"Pesan & bimbingan Spirit Guide, mengetahui kehadiran pembimbing spiritual, energi & pelajaran hidup saat ini, serta saran koneksi & bimbingan spiritual. Gratis 1 Oracle Card.",cards:"Tarot & Oracle",symbol:"✦"},
+{id:28,name:"Lost Item Reading",price:35000,priceLabel:"Rp35.000* (Bayar Hanya Jika Ketemu)",desc:"Melacak barang hilang/terselip, petunjuk lokasi, arah, & kronologi, serta rekomendasi tindakan pencarian. Payment hanya apabila barang ketemu! Gratis 1 Oracle Card.",cards:"Bayar Hanya Jika Ketemu",symbol:"☾"}
 ];
 
 const readLocal=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -1558,17 +1561,17 @@ function renderAdmin(){
 
 document.getElementById("seedServicesBtn").onclick=async()=>{
   if(!isAdminAuthorized())return;
-  if(!confirm("Unggah seluruh 25 menu default ke Firestore?"))return;
+  if(!confirm("Unggah seluruh 28 menu default ke Firestore?"))return;
   if(db){
     for(const item of DEFAULT_SERVICES){
       await setDoc(doc(db,"services",String(item.id)),item,{merge:true});
     }
-    toast("25 menu berhasil disinkronkan ke Firestore.");
+    toast("28 menu berhasil disinkronkan ke Firestore.");
   }else{
     services=[...DEFAULT_SERVICES];
     saveLocal("ts_services",services);
     renderServices();renderAdmin();
-    toast("25 menu dimuat ke mode lokal.");
+    toast("28 menu dimuat ke mode lokal.");
   }
 };
 
