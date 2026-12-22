@@ -42,6 +42,28 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .status-opt.selected.opt-busy{border-color:#a88744;background:#6c522466;color:#ffebb8}
 .status-opt.selected.opt-offhours{border-color:#a55269;background:#58304466;color:#ffe0e8}
 
+/* MULTI-PACKAGE PICKER STYLES */
+.service-picker-wrap{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#171222}
+.service-picker-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.service-picker-search{flex:1;min-width:180px;padding:9px 12px;font-size:13px;border-radius:10px}
+.service-picker-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:280px;overflow-y:auto;padding-right:4px}
+.service-picker-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#211a30;color:var(--ink);font-size:13px;cursor:pointer;transition:border-color .15s,background .15s}
+.service-picker-item:hover{border-color:var(--lav)}
+.service-picker-item.checked{border-color:var(--lav);background:#2f2347;box-shadow:0 0 0 1px #c9a9ff33 inset}
+.service-picker-left{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.service-picker-left input{width:auto;margin:3px 0 0;accent-color:var(--lav);flex-shrink:0}
+.service-picker-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.service-picker-name{font-weight:600;line-height:1.3}
+.service-picker-price{color:var(--lav);font-weight:700;font-size:12px;white-space:nowrap;flex-shrink:0}
+.selected-summary{display:flex;flex-direction:column;gap:8px;padding:11px 13px;border-radius:11px;background:#241b35;border:1px solid #6b5491}
+.selected-summary-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.selected-total{color:var(--gold);font:700 17px Georgia,serif}
+.selected-chips{display:flex;flex-wrap:wrap;gap:6px}
+.selected-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#34264b;border:1px solid var(--line);color:var(--ink);font-size:12px}
+.selected-chip button{background:transparent;border:0;color:var(--muted);padding:0 2px;font-size:14px;line-height:1}
+.selected-chip button:hover{color:var(--bad)}
+.service-picker-empty{grid-column:1/-1;text-align:center;padding:18px;color:var(--muted);font-size:13px}
+
 /* BEST SELLER BADGE */
 .card.is-bestseller{border-color:#e8d3a5aa;box-shadow:0 15px 40px #0003,0 0 26px #e8d3a51a}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
@@ -60,7 +82,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .trust-foot{text-align:center;margin-top:10px;font-size:12px;color:var(--muted)}
 .public-stats-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:12px}
 
-@media(max-width:780px){.trust-grid,.public-stats-form{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
+@media(max-width:780px){.trust-grid,.public-stats-form,.service-picker-list{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
 </style>
 </head>
 <body>
@@ -159,8 +181,24 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
     <form id="orderForm" class="formgrid">
       <div class="field"><label>Nama / Username *</label><input name="name" required placeholder="Nama kamu"></div>
       <div class="field"><label>Kontak (WhatsApp / Instagram) *</label><input name="contact" required placeholder="0812xxxx / @username"></div>
-      <div class="field"><label>Pilih layanan *</label><select name="service" id="serviceSelect" required></select></div>
       <div class="field"><label>Zodiak (opsional)</label><input name="zodiac" placeholder="Contoh: Libra"></div>
+      <div class="field full">
+        <label>Pilih paket layanan * <span class="tiny">(bisa pilih lebih dari 1 paket, tanpa batas maksimal)</span></label>
+        <div class="service-picker-wrap">
+          <div class="service-picker-top">
+            <input type="search" id="servicePickerSearch" class="service-picker-search" placeholder="Cari nama paket (misal: Love, Career, Daily...)">
+            <button type="button" class="btn secondary small" id="clearSelectedServicesBtn">Kosongkan Pilihan</button>
+          </div>
+          <div id="servicePickerList" class="service-picker-list" role="group" aria-label="Daftar paket layanan"></div>
+          <div id="selectedServicesSummary" class="selected-summary">
+            <div class="selected-summary-head">
+              <span id="selectedServicesCount">0 paket dipilih</span>
+              <span>Estimasi total: <strong id="liveOrderEstimate" class="selected-total">Rp0</strong></span>
+            </div>
+            <div id="selectedServicesChips" class="selected-chips"></div>
+          </div>
+        </div>
+      </div>
 
       <div class="field full">
         <label>Metode Reading * <span class="tiny">(bisa pilih lebih dari satu)</span></label>
@@ -392,7 +430,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
               </div>
               <span id="publicStatsPreviewPill" class="pill live">0 pesanan · 0 klien</span>
             </div>
-            <p class="muted" style="font-size:13px;margin:8px 0 0">Angka di beranda diambil dari total pesanan non-batal &amp; klien unik di database, ditambah angka riwayat lama (opsional) sebelum website digunakan. Data pribadi klien tetap aman dan tidak dibuka ke publik.</p>
+            <p class="muted" style="font-size:13px;margin:8px 0 0">Angka di beranda otomatis disinkronkan agar sama persis dengan total pesanan &amp; klien di Admin Portal, ditambah angka riwayat lama (opsional) sebelum website digunakan. Data pribadi klien tetap aman dan tidak dibuka ke publik.</p>
             <form id="publicStatsForm" class="public-stats-form">
               <div class="field">
                 <label for="baseOrdersInput">Tambahan pesanan lama (sebelum website)</label>
@@ -660,8 +698,11 @@ let currentUser=null;
 let demoBypassOn=false;
 let unsubOrders=null;
 let unsubClients=null;
+let ordersSnapLoaded=false;
+let clientsSnapLoaded=false;
 let lastOrderText="";
 let lastSubmittedOrderCode="";
+let selectedServiceIds=new Set();
 
 /* --- FIREBASE INITIALIZATION --- */
 const isFirebaseConfigured=Boolean(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.apiKey!=="YOUR_API_KEY");
@@ -707,12 +748,12 @@ function formatCountId(n){
 }
 
 function computeDbTotals(){
-  const nonCancelledOrders=orders.filter(o=>o.status!=="Cancelled").length;
+  const dbOrders=orders.length;
   const uniqueClients=mergedClientsList().length;
   return {
-    dbOrders:nonCancelledOrders,
+    dbOrders,
     dbClients:uniqueClients,
-    totalOrders:nonCancelledOrders+Math.max(0,Math.floor(Number(baseOrdersOffset)||0)),
+    totalOrders:dbOrders+Math.max(0,Math.floor(Number(baseOrdersOffset)||0)),
     totalClients:uniqueClients+Math.max(0,Math.floor(Number(baseClientsOffset)||0))
   };
 }
@@ -725,8 +766,10 @@ function renderPublicStats(){
   const ratingSubEl=document.getElementById("publicRatingSub");
   const updatedEl=document.getElementById("publicStatsUpdated");
 
-  const displayOrders=Math.max(0,Math.floor(Number(publicTotalOrders)||0));
-  const displayClients=Math.max(0,Math.floor(Number(publicTotalClients)||0));
+  const hasLiveAdminData=isAdminAuthorized()&&(!db||ordersSnapLoaded||clientsSnapLoaded||orders.length>0||cloudClients.length>0);
+  const liveTotals=hasLiveAdminData?computeDbTotals():null;
+  const displayOrders=Math.max(0,Math.floor(Number(liveTotals?liveTotals.totalOrders:publicTotalOrders)||0));
+  const displayClients=Math.max(0,Math.floor(Number(liveTotals?liveTotals.totalClients:publicTotalClients)||0));
 
   if(ordersEl)ordersEl.textContent=displayOrders>0?formatCountId(displayOrders)+"+":"0";
   if(clientsEl)clientsEl.textContent=displayClients>0?formatCountId(displayClients)+"+":"0";
@@ -759,7 +802,7 @@ function renderPublicStats(){
   const breakdown=document.getElementById("adminStatsBreakdown");
   if(breakdown&&isAdminAuthorized()){
     const t=computeDbTotals();
-    breakdown.textContent=`Database saat ini: ${formatCountId(t.dbOrders)} pesanan non-batal · ${formatCountId(t.dbClients)} klien unik · Total tampil: ${formatCountId(t.totalOrders)} pesanan & ${formatCountId(t.totalClients)} klien`;
+    breakdown.textContent=`Database saat ini: ${formatCountId(t.dbOrders)} pesanan tercatat · ${formatCountId(t.dbClients)} klien unik · Total tampil: ${formatCountId(t.totalOrders)} pesanan & ${formatCountId(t.totalClients)} klien`;
   }
 }
 
@@ -845,13 +888,16 @@ function buildWhatsAppMessage(order){
   const methodsText=Array.isArray(order.readingMethods)&&order.readingMethods.length
     ? order.readingMethods.join(", ")
     : (order.readingMethod||"-");
+  const svcLines=Array.isArray(order.services)&&order.services.length>1
+    ? `*Layanan (${order.services.length} paket):*\n`+order.services.map(item=>`- ${item.name} (${item.priceLabel||rupiah(item.price)})`).join("\n")
+    : `*Layanan:* ${order.service}`;
   return [
     `Halo Kak Sarah! ☾ Saya ingin konfirmasi pesanan Tarot Reading:`,
     ``,
     `*ID Pesanan:* ${order.orderCode}`,
     `*Nama:* ${order.name}`,
     `*Kontak:* ${order.contact}`,
-    `*Layanan:* ${order.service}`,
+    svcLines,
     `*Metode Reading:* ${methodsText}`,
     `*Sistematika:* ${order.readingSystem||"-"}`,
     order.addons?.length ? `*Add-On:* ${order.addons.join(", ")}` : null,
@@ -1089,21 +1135,93 @@ function serviceCard(s){
   const best=Boolean(s.isBestSeller);
   return `<article class="card${best?" is-bestseller":""}"><div class="card-top"><div class="symbol">${esc(s.symbol||"✧")}</div>${best?'<span class="badge-bestseller">★ Terlaris</span>':""}</div><span class="pill">${esc(s.cards||"Tarot reading")}</span><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="price">${esc(s.priceLabel||rupiah(s.price))}</div><button class="btn secondary small" onclick="chooseService('${esc(s.docId||s.id)}')">Pilih layanan</button></article>`;
 }
-function renderServices(){
-  const sorted=[...services].sort((a,b)=>{
+function getSortedServices(){
+  return [...services].sort((a,b)=>{
     const bsDiff=(b.isBestSeller?1:0)-(a.isBestSeller?1:0);
     if(bsDiff!==0)return bsDiff;
     return (a.id||999)-(b.id||999);
   });
+}
+function getServiceId(s){return String(s.docId||s.id);}
+function getSelectedServicesList(){
+  return getSortedServices().filter(s=>selectedServiceIds.has(getServiceId(s)));
+}
+function updateOrderEstimate(){
+  const selected=getSelectedServicesList();
+  const form=document.getElementById("orderForm");
+  let addonTotal=0;
+  let hasExtraQ=false;
+  if(form){
+    if(form.querySelector('input[name="addonExtraOracle"]')?.checked)addonTotal+=2000;
+    if(form.querySelector('input[name="addonOracleMsg"]')?.checked)addonTotal+=2000;
+    if(form.querySelector('input[name="addonExtraQ"]')?.checked)hasExtraQ=true;
+  }
+  const baseTotal=selected.reduce((sum,s)=>sum+(Number(s.price)||0),0);
+  const grandTotal=baseTotal+addonTotal;
+  const countEl=document.getElementById("selectedServicesCount");
+  const totalEl=document.getElementById("liveOrderEstimate");
+  const chipsEl=document.getElementById("selectedServicesChips");
+  if(countEl)countEl.textContent=selected.length?`${selected.length} paket dipilih`:"0 paket dipilih (wajib pilih minimal 1)";
+  if(totalEl)totalEl.textContent=rupiah(grandTotal)+(hasExtraQ?" + pertanyaan tambahan":"");
+  if(chipsEl){
+    chipsEl.innerHTML=selected.map(s=>{
+      const sid=getServiceId(s);
+      return `<span class="selected-chip">${esc(s.name)} <button type="button" aria-label="Hapus ${esc(s.name)}" onclick="toggleServiceSelection('${esc(sid)}')">×</button></span>`;
+    }).join("");
+  }
+}
+function renderServicePicker(){
+  const listEl=document.getElementById("servicePickerList");
+  if(!listEl)return;
+  const q=(document.getElementById("servicePickerSearch")?.value||"").trim().toLowerCase();
+  const sorted=getSortedServices();
+  const validIds=new Set(sorted.map(getServiceId));
+  selectedServiceIds.forEach(id=>{if(!validIds.has(id))selectedServiceIds.delete(id);});
+  const filtered=q?sorted.filter(s=>[s.name,s.desc,s.cards].some(v=>String(v||"").toLowerCase().includes(q))):sorted;
+  if(!filtered.length){
+    listEl.innerHTML='<div class="service-picker-empty">Tidak ada paket yang cocok dengan pencarian.</div>';
+  }else{
+    listEl.innerHTML=filtered.map(s=>{
+      const sid=getServiceId(s);
+      const isChecked=selectedServiceIds.has(sid);
+      const bestBadge=s.isBestSeller?' <span class="tiny" style="color:var(--gold)">★ Terlaris</span>':"";
+      return `<label class="service-picker-item${isChecked?" checked":""}">
+        <div class="service-picker-left">
+          <input type="checkbox" ${isChecked?"checked":""} onchange="toggleServiceSelection('${esc(sid)}',this.checked)">
+          <div class="service-picker-meta">
+            <span class="service-picker-name">${esc(s.name)}${bestBadge}</span>
+            <span class="tiny">${esc(s.cards||"Tarot reading")}</span>
+          </div>
+        </div>
+        <span class="service-picker-price">${esc(s.priceLabel||rupiah(s.price))}</span>
+      </label>`;
+    }).join("");
+  }
+  updateOrderEstimate();
+}
+window.toggleServiceSelection=(sid,forcedState)=>{
+  const key=String(sid);
+  const shouldAdd=typeof forcedState==="boolean"?forcedState:!selectedServiceIds.has(key);
+  if(shouldAdd)selectedServiceIds.add(key);
+  else selectedServiceIds.delete(key);
+  renderServicePicker();
+};
+function renderServices(){
+  const sorted=getSortedServices();
   document.getElementById("homeServices").innerHTML=sorted.slice(0,3).map(serviceCard).join("");
   document.getElementById("allServices").innerHTML=sorted.map(serviceCard).join("");
-  document.getElementById("serviceSelect").innerHTML='<option value="">Pilih layanan</option>'+sorted.map(s=>`<option value="${esc(s.docId||s.id)}">${esc(s.name)} — ${esc(s.priceLabel||rupiah(s.price))}</option>`).join("");
+  renderServicePicker();
   const testiSel=document.getElementById("testiServiceSelect");
   if(testiSel){
     testiSel.innerHTML='<option value="">Pilih layanan</option>'+sorted.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("")+'<option value="Tarot Reading Umum">Lainnya / Umum</option>';
   }
 }
-window.chooseService=id=>{go("order");resetOrderView();document.getElementById("serviceSelect").value=id};
+window.chooseService=id=>{
+  selectedServiceIds.add(String(id));
+  go("order");
+  resetOrderView();
+  renderServicePicker();
+};
 
 renderReaderStatus();
 renderPublicStats();
@@ -1207,8 +1325,21 @@ function resetOrderView(){
   document.getElementById("orderForm").classList.remove("hidden");
   document.getElementById("orderReceipt").classList.add("hidden");
 }
+document.getElementById("servicePickerSearch").oninput=()=>renderServicePicker();
+document.getElementById("clearSelectedServicesBtn").onclick=()=>{
+  selectedServiceIds.clear();
+  renderServicePicker();
+};
+["addonExtraOracle","addonOracleMsg","addonExtraQ"].forEach(name=>{
+  const el=document.querySelector(`input[name="${name}"]`);
+  if(el)el.addEventListener("change",updateOrderEstimate);
+});
 document.getElementById("newOrderBtn").onclick=()=>{
   document.getElementById("orderForm").reset();
+  selectedServiceIds.clear();
+  const searchEl=document.getElementById("servicePickerSearch");
+  if(searchEl)searchEl.value="";
+  renderServicePicker();
   resetOrderView();
 };
 document.getElementById("goToQueueBtn").onclick=()=>{
@@ -1230,9 +1361,11 @@ document.getElementById("copyOrderTextBtn").onclick=async()=>{
 document.getElementById("orderForm").onsubmit=async e=>{
   e.preventDefault();
   const f=new FormData(e.target);
-  const selectedVal=f.get("service");
-  const s=services.find(x=>String(x.docId||x.id)===String(selectedVal));
-  if(!s)return toast("Silakan pilih layanan terlebih dahulu.");
+  const selectedList=getSelectedServicesList();
+  if(!selectedList.length)return toast("Silakan pilih minimal 1 paket layanan terlebih dahulu.");
+  const serviceNamesJoined=selectedList.map(x=>x.name).join(", ");
+  const serviceItems=selectedList.map(x=>({id:getServiceId(x),name:x.name,price:Number(x.price)||0,priceLabel:x.priceLabel||rupiah(x.price)}));
+  const servicesBasePrice=selectedList.reduce((sum,x)=>sum+(Number(x.price)||0),0);
 
   const readingMethods=f.getAll("readingMethod").map(v=>String(v).trim()).filter(Boolean);
   if(!readingMethods.length)return toast("Silakan pilih minimal satu Metode Reading (Voice Note / PDF / Chat).");
@@ -1266,11 +1399,13 @@ document.getElementById("orderForm").onsubmit=async e=>{
       name,
       contact,
       contactKey,
-      service:s.name,
-      serviceId:s.docId||s.id,
+      service:serviceNamesJoined,
+      services:serviceItems,
+      serviceIds:serviceItems.map(x=>x.id),
+      serviceId:serviceItems[0].id,
       readingMethods,
       readingSystem,
-      price:Number(s.price)+addonTotal,
+      price:servicesBasePrice+addonTotal,
       zodiac,
       addons,
       questions:f.get("questions").trim(),
@@ -1285,7 +1420,7 @@ document.getElementById("orderForm").onsubmit=async e=>{
       contactKey,
       ...(zodiac?{zodiac}:{}),
       lastOrderDate:nowIso,
-      lastService:s.name,
+      lastService:serviceNamesJoined,
       updatedAtMs:nowMs
     };
 
@@ -1312,7 +1447,7 @@ document.getElementById("orderForm").onsubmit=async e=>{
       <div class="receipt-row"><span>ID Pesanan</span><strong>${esc(orderCode)}</strong></div>
       <div class="receipt-row"><span>Nama</span><strong>${esc(orderPayload.name)}</strong></div>
       <div class="receipt-row"><span>Kontak</span><strong>${esc(orderPayload.contact)}</strong></div>
-      <div class="receipt-row"><span>Layanan</span><strong>${esc(orderPayload.service)}</strong></div>
+      <div class="receipt-row"><span>Layanan${serviceItems.length>1?` (${serviceItems.length} paket)`:""}</span><strong>${serviceItems.length>1?serviceItems.map(x=>`${esc(x.name)} (${esc(x.priceLabel)})`).join("<br>"):esc(orderPayload.service)}</strong></div>
       <div class="receipt-row"><span>Metode Reading</span><strong>${esc(readingMethods.join(", "))}</strong></div>
       <div class="receipt-row"><span>Sistematika</span><strong>${esc(readingSystem)}</strong></div>
       ${addons.length?`<div class="receipt-row"><span>Add-On</span><strong>${esc(addons.join(", "))}</strong></div>`:""}
@@ -1340,6 +1475,16 @@ function isAdminAuthorized(){
 function detachAdminListeners(){
   if(unsubOrders){unsubOrders();unsubOrders=null;}
   if(unsubClients){unsubClients();unsubClients=null;}
+  ordersSnapLoaded=false;
+  clientsSnapLoaded=false;
+}
+
+function autoSyncPublicStatsIfNeeded(){
+  if(!isAdminAuthorized()||!db||!ordersSnapLoaded||!clientsSnapLoaded)return;
+  const t=computeDbTotals();
+  if(t.totalOrders!==publicTotalOrders||t.totalClients!==publicTotalClients){
+    syncPublicStatsToCloud(false);
+  }
 }
 
 function attachAdminListeners(){
@@ -1349,7 +1494,9 @@ function attachAdminListeners(){
   const qOrders=query(collection(db,"orders"),orderBy("createdAtMs","desc"));
   unsubOrders=onSnapshot(qOrders,snap=>{
     orders=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    ordersSnapLoaded=true;
     renderAdmin();
+    autoSyncPublicStatsIfNeeded();
   },err=>{
     console.error("Firestore orders error:",err);
     toast("Gagal memuat pesanan: "+(err.message||"Cek Firestore Rules."));
@@ -1358,7 +1505,9 @@ function attachAdminListeners(){
   const qClients=query(collection(db,"clients"),orderBy("updatedAtMs","desc"));
   unsubClients=onSnapshot(qClients,snap=>{
     cloudClients=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    clientsSnapLoaded=true;
     renderAdmin();
+    autoSyncPublicStatsIfNeeded();
   },err=>{
     console.error("Firestore clients error:",err);
   });
@@ -1798,8 +1947,15 @@ document.getElementById("autoBestSellerBtn").onclick=async()=>{
   if(!isAdminAuthorized())return;
   const counts=new Map();
   orders.filter(o=>o.status!=="Cancelled").forEach(o=>{
-    const key=String(o.service||"").trim().toLowerCase();
-    if(key)counts.set(key,(counts.get(key)||0)+1);
+    if(Array.isArray(o.services)&&o.services.length){
+      o.services.forEach(item=>{
+        const key=String(item.name||"").trim().toLowerCase();
+        if(key)counts.set(key,(counts.get(key)||0)+1);
+      });
+    }else{
+      const key=String(o.service||"").trim().toLowerCase();
+      if(key)counts.set(key,(counts.get(key)||0)+1);
+    }
   });
   if(!counts.size)return toast("Belum ada data pesanan aktif/selesai untuk menghitung layanan terlaris.");
   const topNames=new Set([...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>k));
