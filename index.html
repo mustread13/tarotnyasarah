@@ -132,7 +132,33 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .footer-links a{color:var(--lav);text-decoration:none}
 .footer-links a:hover{text-decoration:underline}
 
-@media(max-width:780px){.trust-grid,.public-stats-form,.service-picker-list,.quiz-options,.quiz-results{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
+
+/* DAILY CARD PULL (MINI INTERACTIVE) */
+.daily-card-section{padding:24px 0 58px}
+.daily-wrap{background:linear-gradient(155deg,#281e3d,#181226);border:1px solid #c9a9ff44;border-radius:24px;padding:30px 26px;text-align:center;box-shadow:0 18px 46px #0003}
+.daily-date{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:99px;border:1px solid #e8d3a555;background:#e8d3a512;color:var(--gold);font-size:12px;font-weight:600}
+.daily-deck{display:grid;grid-template-columns:repeat(3,minmax(0,180px));justify-content:center;gap:18px;margin:26px auto 10px}
+.tarot-pick{background:transparent;border:0;padding:0;perspective:1000px;height:250px;cursor:pointer;transition:opacity .25s,transform .25s}
+.tarot-pick:hover:not(.is-picked):not(.is-dim){transform:translateY(-6px)}
+.tarot-pick.is-dim{opacity:.42;transform:scale(.96)}
+.tarot-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.tarot-pick.is-picked .tarot-inner{transform:rotateY(180deg)}
+.tarot-face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 14px;border:1.5px solid #e8d3a588;box-shadow:0 12px 30px #0004}
+.tarot-back{background:radial-gradient(circle at 50% 35%,#3f2d61,#1f1730 78%);color:var(--gold)}
+.tarot-back::before{content:"";position:absolute;inset:9px;border:1px solid #e8d3a544;border-radius:12px;pointer-events:none}
+.tarot-back-sym{font-size:38px;line-height:1;margin-bottom:8px;text-shadow:0 0 22px #e8d3a555}
+.tarot-back-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#d9c8f0}
+.tarot-front{transform:rotateY(180deg);background:linear-gradient(155deg,#352652,#1d162e);border-color:var(--gold);color:#fff7ff;gap:8px}
+.tarot-front-sym{font-size:42px;color:var(--gold);line-height:1}
+.tarot-front-name{font:700 17px/1.25 Georgia,serif;color:#fff7ff}
+.tarot-front-sub{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--lav)}
+.daily-result{max-width:640px;margin:22px auto 0;padding:22px 22px 20px;border-radius:18px;border:1px solid #e8d3a566;background:#161023d9;text-align:center}
+.daily-result h3{font:24px Georgia,serif;margin:6px 0 8px;color:#fff7ff}
+.daily-result p{margin:0;color:var(--ink);font-size:15px;line-height:1.65}
+.daily-prompt{margin-top:12px;padding:10px 14px;border-radius:12px;background:#c9a9ff14;border:1px solid #c9a9ff33;color:#e7d8ff;font-size:13px;font-style:italic}
+.daily-cta-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+@media(max-width:780px){.daily-deck{grid-template-columns:repeat(3,1fr);gap:10px}.tarot-pick{height:178px}.tarot-back-sym{font-size:28px}.tarot-front-sym{font-size:30px}.tarot-front-name{font-size:13px}.daily-wrap{padding:22px 16px}.trust-grid,.public-stats-form,.service-picker-list,.quiz-options,.quiz-results{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
 </style>
 </head>
 <body>
@@ -186,6 +212,16 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
     <div class="trust-foot" id="publicStatsUpdated"></div>
   </div></div>
   <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">A gentle reminder</div><h2>Setiap jawaban dimulai dari dalam diri.</h2><p>Ambil yang terasa relevan, tinggalkan yang tidak sesuai.</p></div><p class="quote">“The cards don't decide your path. They help you notice the paths already in front of you.”</p></div></div>
+  <div class="daily-card-section" aria-label="Tarik 1 Kartu Harian"><div class="wrap">
+    <div class="daily-wrap">
+      <div class="eyebrow">Gratis · Refleksi Harian</div>
+      <h2 style="font:34px Georgia,serif;margin:8px 0 6px">Tarik 1 Kartu Harian</h2>
+      <p class="muted" style="max-width:520px;margin:0 auto">Tarik napas sebentar, fokuskan pikiranmu, lalu pilih satu dari tiga kartu di bawah untuk pesan refleksi hari ini.</p>
+      <div class="daily-date" id="dailyCardDate"></div>
+      <div class="daily-deck" id="dailyCardDeck" role="group" aria-label="Pilih 1 dari 3 kartu tertutup"></div>
+      <div id="dailyCardResult" class="daily-result hidden" aria-live="polite"></div>
+    </div>
+  </div></div>
   <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">Mulai dari sini</div><h2>Reading pilihan</h2></div><div class="cards" id="homeServices"></div></div></div>
   <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">How it works</div><h2>Proses pemesanan</h2></div><div class="how"><div class="step"><b>01</b><h3>Pilih reading</h3><p class="muted">Tentukan layanan yang paling sesuai dengan pertanyaanmu.</p></div><div class="step"><b>02</b><h3>Kirim form & WA</h3><p class="muted">Isi form lalu klik tombol konfirmasi WhatsApp agar langsung terhubung dengan Sarah.</p></div><div class="step"><b>03</b><h3>Pantau antrian</h3><p class="muted">Setelah pembayaran dikonfirmasi, cek posisi antrian reading kamu di tab Antrian.</p></div></div></div></div>
   <div class="section"><div class="wrap">
@@ -2413,6 +2449,119 @@ document.getElementById("exportBtn").onclick=()=>{
   a.click();
   URL.revokeObjectURL(a.href);
 };
+
+/* --- DAILY CARD PULL (MINI INTERACTIVE) --- */
+const DAILY_CARDS=[
+  {name:"The Star",keyword:"Harapan & Pemulihan",symbol:"✦",msg:"Kamu mungkin sedang dalam fase menenangkan diri setelah banyak hal yang menguras tenaga. Tidak perlu terburu-buru merasa sempurna—langkah kecil yang konsisten sudah cukup untuk membuka arah baru.",prompt:"Hal kecil apa yang bisa kamu syukuri atau rawat hari ini?"},
+  {name:"The Hermit",keyword:"Jeda Sejenak",symbol:"☾",msg:"Hari ini cocok untuk sedikit menepi dari kebisingan dan mendengarkan suara hatimu sendiri. Jawaban yang kamu cari sering kali muncul justru saat kamu berhenti memaksanya.",prompt:"Kapan terakhir kali kamu memberi ruang hening untuk dirimu sendiri?"},
+  {name:"The Sun",keyword:"Kejelasan",symbol:"☼",msg:"Situasi yang sempat terasa kabur mulai menemukan titik terangnya. Izinkan dirimu menikmati kemajuan kecil yang ada tanpa terus-menerus meragukan kemampuanmu.",prompt:"Bagian mana dari hidupmu yang mulai terasa lebih ringan minggu ini?"},
+  {name:"Temperance",keyword:"Keseimbangan",symbol:"✧",msg:"Tidak semua hal harus diputuskan dalam hitam atau putih hari ini. Cobalah mengambil tempo yang lebih lembut agar emosi dan logika bisa berjalan beriringan.",prompt:"Di area mana kamu merasa terlalu keras pada diri sendiri?"},
+  {name:"The Moon",keyword:"Intuisi",symbol:"☽",msg:"Perasaanmu mungkin sedang lebih peka dari biasanya. Bedakan antara rasa takut yang datang dari asumsi dan sinyal intuisi yang terasa tenang namun jujur.",prompt:"Apakah ada kekhawatiran yang sebenarnya belum tentu terjadi?"},
+  {name:"Strength",keyword:"Kelembutan yang Kuat",symbol:"✺",msg:"Kekuatanmu tidak selalu terlihat dari suara yang keras atau sikap bertahan mati-matian. Keteguhan untuk tetap lembut dan sadar di tengah situasi rumit adalah bentuk keberanian besar.",prompt:"Bagaimana cara paling ramah untuk merespons dirimu hari ini?"},
+  {name:"The Chariot",keyword:"Fokus & Arah",symbol:"✦",msg:"Energi hari ini mendukungmu untuk menyatukan prioritas yang sempat terpecah. Pilih satu hal yang paling berarti, lalu arahkan langkahmu ke sana dengan tenang.",prompt:"Satu langkah nyata apa yang ingin kamu selesaikan sebelum hari berakhir?"},
+  {name:"The Empress",keyword:"Merawat Diri",symbol:"♡",msg:"Kamu sudah terlalu sering memberi energi untuk banyak orang dan situasi. Hari ini adalah pengingat hangat bahwa kamu juga layak menerima perhatian dan istirahat yang cukup.",prompt:"Kebutuhan diri apa yang akhir-akhir ini sempat tertunda?"},
+  {name:"The Magician",keyword:"Potensi",symbol:"✧",msg:"Sumber daya yang kamu butuhkan untuk memulai sebenarnya sudah lebih dekat dari yang kamu kira. Mulailah dengan apa yang ada di tanganmu sekarang.",prompt:"Bakat atau keahlian apa yang bisa kamu manfaatkan lebih berani hari ini?"},
+  {name:"Wheel of Fortune",keyword:"Perubahan Siklus",symbol:"☾",msg:"Roda keadaan selalu bergerak, bahkan saat semuanya terasa berjalan di tempat. Bersikaplah terbuka pada kejutan kecil yang mungkin mengalihkanmu ke jalur yang lebih pas.",prompt:"Hal apa yang siap kamu lepaskan agar ada ruang untuk peluang baru?"},
+  {name:"Justice",keyword:"Kejujuran pada Diri",symbol:"◇",msg:"Hari ini mengajakmu melihat situasi apa adanya tanpa memihak terlalu jauh pada rasa bersalah atau pembenaran. Kejernihan datang saat kamu berani bersikap adil pada diri sendiri.",prompt:"Keputusan kecil apa yang paling selaras dengan nilaimu saat ini?"},
+  {name:"The World",keyword:"Penutup & Awal Baru",symbol:"☼",msg:"Sebuah fase sedang mulai menemukan titik selesainya. Hargai seberapa jauh kamu sudah melangkah sebelum membuka halaman berikutnya.",prompt:"Pelajaran terbesar apa yang kamu bawa dari beberapa minggu terakhir?"}
+];
+
+function getTodayKey(){
+  const d=new Date();
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,"0");
+  const day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+
+function getDailyCardState(){
+  const today=getTodayKey();
+  const saved=readLocal("ts_daily_card_state",null);
+  if(saved&&saved.date===today&&Array.isArray(saved.slots)&&saved.slots.length===3){
+    return saved;
+  }
+  const indices=[...DAILY_CARDS.keys()];
+  for(let i=indices.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [indices[i],indices[j]]=[indices[j],indices[i]];
+  }
+  const next={date:today,slots:indices.slice(0,3),pickedIndex:null};
+  saveLocal("ts_daily_card_state",next);
+  return next;
+}
+
+function orderMiniInsight(){
+  const found=services.find(s=>String(s.name||"").trim().toLowerCase()==="mini-insight");
+  const targetId=found?(found.docId||found.id):"5";
+  chooseService(targetId);
+}
+window.orderMiniInsight=orderMiniInsight;
+
+function renderDailyCard(){
+  const deckEl=document.getElementById("dailyCardDeck");
+  const resultEl=document.getElementById("dailyCardResult");
+  const dateEl=document.getElementById("dailyCardDate");
+  if(!deckEl||!resultEl)return;
+
+  if(dateEl){
+    const label=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    dateEl.textContent=`☾ ${label}`;
+  }
+
+  const state=getDailyCardState();
+  const hasPicked=state.pickedIndex!==null&&state.pickedIndex>=0&&state.pickedIndex<3;
+
+  deckEl.innerHTML=state.slots.map((cardIdx,pos)=>{
+    const card=DAILY_CARDS[cardIdx]||DAILY_CARDS[0];
+    const isPicked=hasPicked&&state.pickedIndex===pos;
+    const isDim=hasPicked&&!isPicked;
+    return `<button type="button" class="tarot-pick${isPicked?" is-picked":""}${isDim?" is-dim":""}" aria-label="${isPicked?esc(card.name):`Pilih kartu ${pos+1}`}" ${hasPicked?"disabled":""} onclick="pickDailyCard(${pos})">
+      <div class="tarot-inner">
+        <div class="tarot-face tarot-back">
+          <div class="tarot-back-sym">☾</div>
+          <div class="tarot-back-label">Kartu ${pos+1}</div>
+        </div>
+        <div class="tarot-face tarot-front">
+          <div class="tarot-front-sym">${esc(card.symbol)}</div>
+          <div class="tarot-front-name">${esc(card.name)}</div>
+          <div class="tarot-front-sub">${esc(card.keyword)}</div>
+        </div>
+      </div>
+    </button>`;
+  }).join("");
+
+  if(hasPicked){
+    const card=DAILY_CARDS[state.slots[state.pickedIndex]]||DAILY_CARDS[0];
+    resultEl.classList.remove("hidden");
+    resultEl.innerHTML=`
+      <span class="pill" style="border-color:var(--gold);color:var(--gold)">${esc(card.symbol)} ${esc(card.keyword)}</span>
+      <h3>${esc(card.name)}</h3>
+      <p>${esc(card.msg)}</p>
+      <div class="daily-prompt">Refleksi: ${esc(card.prompt)}</div>
+      <div class="daily-cta-row">
+        <button type="button" class="btn" onclick="orderMiniInsight()">Mau penjelasan spesifik? Pesan Mini-Insight Rp4.000</button>
+        <button type="button" class="btn secondary small" onclick="resetDailyCard()">Acak Ulang</button>
+      </div>`;
+  }else{
+    resultEl.classList.add("hidden");
+    resultEl.innerHTML="";
+  }
+}
+
+window.pickDailyCard=pos=>{
+  const state=getDailyCardState();
+  if(state.pickedIndex!==null)return;
+  state.pickedIndex=pos;
+  saveLocal("ts_daily_card_state",state);
+  renderDailyCard();
+};
+
+window.resetDailyCard=()=>{
+  localStorage.removeItem("ts_daily_card_state");
+  renderDailyCard();
+};
+
+renderDailyCard();
 </script>
 </body>
 </html>
