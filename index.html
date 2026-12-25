@@ -82,7 +82,45 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .trust-foot{text-align:center;margin-top:10px;font-size:12px;color:var(--muted)}
 .public-stats-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:12px}
 
-@media(max-width:780px){.trust-grid,.public-stats-form,.service-picker-list{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
+
+/* CATEGORY FILTER & RECOMMENDATION QUIZ */
+.filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 18px}
+.filter-pills{display:flex;gap:8px;flex-wrap:wrap}
+.filter-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#211a30;color:var(--muted);font-size:13px;font-weight:600;transition:all .15s}
+.filter-pill:hover{border-color:var(--lav);color:var(--ink)}
+.filter-pill.active{background:linear-gradient(120deg,#c9a9ff,#e7c1e8);color:#241832;border-color:transparent;box-shadow:0 6px 18px #c9a9ff2b}
+.filter-pill .fp-count{font-size:11px;opacity:.85;padding:1px 6px;border-radius:99px;background:#00000024}
+.filter-pill:not(.active) .fp-count{background:#ffffff0f;color:var(--muted)}
+.quiz-card{background:linear-gradient(145deg,#2d2243,#1c1629);border:1px solid #c9a9ff55;border-radius:20px;padding:22px 24px;margin-bottom:22px;box-shadow:0 16px 42px #0003}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.quiz-head h3{font:24px Georgia,serif;margin:4px 0 2px}
+.quiz-progress{display:flex;align-items:center;gap:6px}
+.quiz-dot{width:28px;height:6px;border-radius:99px;background:#ffffff18;transition:background .2s}
+.quiz-dot.active{background:var(--gold)}
+.quiz-dot.done{background:var(--lav)}
+.quiz-question{font-size:15px;font-weight:600;color:#fff7ff;margin:4px 0 12px}
+.quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quiz-opt{display:flex;align-items:center;gap:11px;text-align:left;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:#171222;color:var(--ink);font-size:13px;transition:all .15s}
+.quiz-opt:hover{border-color:var(--lav);background:#261d38;transform:translateY(-1px)}
+.quiz-opt.selected{border-color:var(--gold);background:#33264a;box-shadow:0 0 0 1px #e8d3a544 inset}
+.quiz-opt-icon{font-size:19px;color:var(--gold);flex-shrink:0;width:24px;text-align:center}
+.quiz-opt strong{display:block;font-size:13px;color:#fff7ff}
+.quiz-opt span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.quiz-results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.quiz-rec{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px;border-radius:15px;border:1px solid var(--line);background:#191326}
+.quiz-rec.top-match{border-color:#e8d3a5bb;background:linear-gradient(145deg,#302447,#1b1429);box-shadow:0 0 24px #e8d3a51a}
+.quiz-rec-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#34264b;color:var(--lav);width:fit-content}
+.quiz-rec.top-match .quiz-rec-badge{background:linear-gradient(120deg,#e8d3a5,#f3e5c3);color:#241832}
+.quiz-rec h4{font:18px Georgia,serif;margin:4px 0 2px;color:#fff7ff}
+.quiz-rec p{font-size:12px;color:var(--muted);margin:0}
+.quiz-rec-reason{font-size:11px;color:var(--good);margin-top:4px}
+.quiz-rec-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid #ffffff12}
+.quiz-rec-price{font-weight:700;color:var(--lav);font-size:14px}
+.quiz-toggle-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;border:1px dashed #c9a9ff66;background:#241b35;margin-bottom:18px}
+.quiz-toggle-bar strong{font-size:14px;color:#fff7ff}
+
+@media(max-width:780px){.trust-grid,.public-stats-form,.service-picker-list,.quiz-options,.quiz-results{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
 </style>
 </head>
 <body>
@@ -149,6 +187,38 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 
 <section id="services" class="view hidden"><div class="wrap page">
   <div class="pagehead"><div class="eyebrow">Tarot Sarah menu · Non AI Tarot Reader</div><h1>Layanan Reading</h1><p>Pilih ruang refleksi yang paling dekat dengan hal yang sedang kamu hadapi. <strong style="color:var(--gold)">Setiap paket sudah termasuk gratis 1 Oracle Card.</strong></p></div>
+
+  <div id="quizToggleBar" class="quiz-toggle-bar">
+    <div>
+      <strong>✦ Bingung pilih dari 28 paket?</strong>
+      <div class="tiny" style="margin-top:2px">Jawab 3 pertanyaan singkat untuk dapat rekomendasi paket yang paling pas dengan topik &amp; budgetmu.</div>
+    </div>
+    <button type="button" class="btn small" id="openQuizBtn">Mulai Kuis Rekomendasi</button>
+  </div>
+
+  <div id="serviceQuizCard" class="quiz-card hidden" aria-live="polite">
+    <div class="quiz-head">
+      <div>
+        <div class="eyebrow">Kuis Rekomendasi Paket</div>
+        <h3 id="quizStepTitle">Temukan reading yang paling pas</h3>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="quiz-progress" id="quizProgress">
+          <span class="quiz-dot active"></span>
+          <span class="quiz-dot"></span>
+          <span class="quiz-dot"></span>
+        </div>
+        <button type="button" class="btn secondary small" id="closeQuizBtn" aria-label="Tutup kuis">Tutup</button>
+      </div>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-pills" id="serviceFilterPills" role="tablist" aria-label="Filter kategori layanan"></div>
+    <span class="tiny" id="serviceFilterCount">Menampilkan 0 layanan</span>
+  </div>
+
   <div class="cards" id="allServices"></div>
   <div class="split" style="margin-top:24px">
     <div class="card">
@@ -703,6 +773,280 @@ let clientsSnapLoaded=false;
 let lastOrderText="";
 let lastSubmittedOrderCode="";
 let selectedServiceIds=new Set();
+let activeServiceCategory="all";
+let quizStep=0;
+let quizAnswers={topic:"",budget:"",depth:""};
+
+const SERVICE_CATEGORIES=[
+  {key:"all",label:"Semua"},
+  {key:"cinta",label:"Cinta"},
+  {key:"karier",label:"Karier & Studi"},
+  {key:"diri",label:"Diri & Spiritual"},
+  {key:"cepat",label:"Cepat/Murah"}
+];
+
+const CATEGORY_MAP_BY_NAME={
+  "love reading":["cinta"],
+  "future lover reading":["cinta"],
+  "person reading":["cinta"],
+  "reconciliation reading":["cinta"],
+  "compatibility reading":["cinta"],
+  "family reading":["cinta","diri"],
+  "career & finance reading":["karier"],
+  "workplace deep reading":["karier"],
+  "interview/job reading":["karier"],
+  "academic reading":["karier"],
+  "decision reading":["karier","diri"],
+  "monthly forecast":["karier","diri"],
+  "life path reading":["diri"],
+  "deep reading":["diri"],
+  "personal magnetism reading":["diri"],
+  "dream interpretation":["diri"],
+  "6th sense root reading":["diri"],
+  "energy check":["diri","cepat"],
+  "self healing reading":["diri"],
+  "year ahead reading":["diri"],
+  "past life reading":["diri"],
+  "weekly reading":["diri"],
+  "spirit guide reading":["diri"],
+  "lost item reading":["diri"],
+  "yes/no reading":["cepat"],
+  "mini-insight":["cepat"],
+  "daily reading":["cepat"],
+  "basic reading":["cepat"]
+};
+
+function getServiceCategories(s){
+  const cats=new Set();
+  if(Array.isArray(s.categories))s.categories.forEach(c=>cats.add(String(c).toLowerCase()));
+  if(s.category)cats.add(String(s.category).toLowerCase());
+  const key=String(s.name||"").trim().toLowerCase();
+  if(CATEGORY_MAP_BY_NAME[key])CATEGORY_MAP_BY_NAME[key].forEach(c=>cats.add(c));
+  if(!cats.size){
+    if(/love|lover|reconcil|compatib|person|family|cinta|jodoh|hubungan|keluarga/.test(key))cats.add("cinta");
+    if(/career|workplace|job|interview|academic|finance|studi|karier|kerja|keuangan/.test(key))cats.add("karier");
+    if(/life|healing|dream|spirit|past|energy|magnet|6th|year|weekly|monthly|lost|diri|mimpi/.test(key))cats.add("diri");
+    if(!cats.size)cats.add("diri");
+  }
+  if(Number(s.price||0)<=15000)cats.add("cepat");
+  return [...cats];
+}
+
+function getServiceDepth(s){
+  const text=`${s.cards||""} ${s.desc||""}`.toLowerCase();
+  if(/10|12|8–10|8-10|8 kartu|7 kartu|6–8|6-8/.test(text)||Number(s.price||0)>=35000)return "deep";
+  if(/4 kartu|5 kartu|5–6|5-6|6 kartu/.test(text)||Number(s.price||0)>=20000)return "medium";
+  return "short";
+}
+
+function filterServicesByCategory(list,catKey){
+  if(!catKey||catKey==="all")return list;
+  return list.filter(s=>getServiceCategories(s).includes(catKey));
+}
+
+function renderServiceFilterBar(sorted){
+  const pillsEl=document.getElementById("serviceFilterPills");
+  const countEl=document.getElementById("serviceFilterCount");
+  if(!pillsEl)return;
+  pillsEl.innerHTML=SERVICE_CATEGORIES.map(cat=>{
+    const count=filterServicesByCategory(sorted,cat.key).length;
+    const isActive=activeServiceCategory===cat.key;
+    return `<button type="button" role="tab" aria-selected="${isActive}" class="filter-pill${isActive?" active":""}" onclick="setServiceCategory('${cat.key}')">${esc(cat.label)}<span class="fp-count">${count}</span></button>`;
+  }).join("");
+  const shown=filterServicesByCategory(sorted,activeServiceCategory).length;
+  if(countEl){
+    const label=SERVICE_CATEGORIES.find(c=>c.key===activeServiceCategory)?.label||"Semua";
+    countEl.textContent=activeServiceCategory==="all"
+      ? `Menampilkan ${shown} layanan`
+      : `Kategori ${label}: ${shown} dari ${sorted.length} layanan`;
+  }
+}
+
+window.setServiceCategory=catKey=>{
+  activeServiceCategory=SERVICE_CATEGORIES.some(c=>c.key===catKey)?catKey:"all";
+  renderServices();
+};
+
+const QUIZ_STEPS=[
+  {
+    key:"topic",
+    title:"Langkah 1 dari 3 · Topik",
+    question:"Apa yang paling ingin kamu cari tahu sekarang?",
+    options:[
+      {value:"cinta",icon:"♡",title:"Cinta & Hubungan",desc:"Perasaan dia, jodoh, balikan, kecocokan, atau keluarga"},
+      {value:"karier",icon:"♧",title:"Karier, Keuangan & Studi",desc:"Kerjaan, interview, bisnis, kuliah, atau keputusan besar"},
+      {value:"diri",icon:"✧",title:"Diri, Healing & Spiritual",desc:"Energi hidup, luka batin, mimpi, intuisi, atau spirit guide"},
+      {value:"cepat",icon:"☼",title:"Cek Cepat / Pertanyaan Simpel",desc:"Butuh jawaban ringan, Ya/Tidak, atau energi hari ini"}
+    ]
+  },
+  {
+    key:"budget",
+    title:"Langkah 2 dari 3 · Budget",
+    question:"Kisaran budget yang paling nyaman untukmu?",
+    options:[
+      {value:"hemat",icon:"☾",title:"Hemat (≤ Rp15.000)",desc:"Ringan di kantong, cocok untuk coba pertama kali"},
+      {value:"menengah",icon:"✧",title:"Menengah (Rp20.000 – Rp35.000)",desc:"Seimbang antara detail bacaan dan harga"},
+      {value:"lengkap",icon:"✦",title:"Lengkap (> Rp35.000)",desc:"Sesi mendalam, banyak kartu, atau ramalan jangka panjang"},
+      {value:"bebas",icon:"✺",title:"Bebas saja",desc:"Utamakan yang paling relevan dengan topikku"}
+    ]
+  },
+  {
+    key:"depth",
+    title:"Langkah 3 dari 3 · Kedalaman",
+    question:"Seberapa dalam pembahasan yang kamu butuhkan?",
+    options:[
+      {value:"short",icon:"☼",title:"Singkat & to the point",desc:"1–3 kartu, langsung ke inti pesan"},
+      {value:"medium",icon:"☾",title:"Sedang & terstruktur",desc:"4–6 kartu, cukup detail untuk lihat akar masalah"},
+      {value:"deep",icon:"✦",title:"Mendalam & lengkap",desc:"7–12 kartu atau analisis menyeluruh + follow-up"}
+    ]
+  }
+];
+
+function computeQuizRecommendations(){
+  const sorted=getSortedServices();
+  const {topic,budget,depth}=quizAnswers;
+  const scored=sorted.map(s=>{
+    let score=0;
+    const reasons=[];
+    const cats=getServiceCategories(s);
+    const price=Number(s.price||0);
+    const sDepth=getServiceDepth(s);
+
+    if(topic&&cats.includes(topic)){
+      score+=5;
+      const tLabel=SERVICE_CATEGORIES.find(c=>c.key===topic)?.label||topic;
+      reasons.push(`Cocok topik ${tLabel}`);
+    }else if(topic==="cepat"&&price<=15000){
+      score+=5;
+      reasons.push("Ringkas & cepat");
+    }
+
+    if(budget==="hemat"){
+      if(price<=15000){score+=3;reasons.push("Sesuai budget hemat");}
+      else if(price<=20000){score+=1;}
+      else score-=1.5;
+    }else if(budget==="menengah"){
+      if(price>=20000&&price<=35000){score+=3;reasons.push("Pas di budget menengah");}
+      else if(price<=15000||price===40000){score+=1;}
+    }else if(budget==="lengkap"){
+      if(price>=35000){score+=3;reasons.push("Pembahasan lengkap");}
+      else if(price>=30000){score+=1.5;}
+    }else if(budget==="bebas"){
+      score+=1;
+    }
+
+    if(depth&&sDepth===depth){
+      score+=2.5;
+      reasons.push(depth==="short"?"Bacaan singkat":depth==="medium"?"Detail sedang":"Analisis mendalam");
+    }else if((depth==="deep"&&sDepth==="medium")||(depth==="short"&&sDepth==="medium")){
+      score+=0.5;
+    }
+
+    if(s.isBestSeller){
+      score+=0.6;
+      reasons.push("Favorit klien");
+    }
+
+    return {service:s,score,reasons};
+  });
+
+  return scored
+    .sort((a,b)=>b.score-a.score||(a.service.id||999)-(b.service.id||999))
+    .slice(0,3);
+}
+
+function renderQuiz(){
+  const card=document.getElementById("serviceQuizCard");
+  const titleEl=document.getElementById("quizStepTitle");
+  const progEl=document.getElementById("quizProgress");
+  const bodyEl=document.getElementById("quizBody");
+  if(!card||!bodyEl)return;
+
+  if(progEl){
+    progEl.innerHTML=[0,1,2].map(i=>{
+      const cls=quizStep===3?"done":i<quizStep?"done":i===quizStep?"active":"";
+      return `<span class="quiz-dot ${cls}"></span>`;
+    }).join("");
+  }
+
+  if(quizStep<QUIZ_STEPS.length){
+    const step=QUIZ_STEPS[quizStep];
+    if(titleEl)titleEl.textContent=step.title;
+    bodyEl.innerHTML=`
+      <div class="quiz-question">${esc(step.question)}</div>
+      <div class="quiz-options">
+        ${step.options.map(opt=>{
+          const selected=quizAnswers[step.key]===opt.value;
+          return `<button type="button" class="quiz-opt${selected?" selected":""}" onclick="selectQuizOption('${step.key}','${opt.value}')">
+            <span class="quiz-opt-icon">${esc(opt.icon)}</span>
+            <div><strong>${esc(opt.title)}</strong><span>${esc(opt.desc)}</span></div>
+          </button>`;
+        }).join("")}
+      </div>
+      <div class="quiz-nav">
+        <button type="button" class="btn secondary small" ${quizStep===0?"disabled":""} onclick="prevQuizStep()">← Sebelumnya</button>
+        <span class="tiny">Pilih salah satu untuk lanjut</span>
+      </div>`;
+  }else{
+    const recs=computeQuizRecommendations();
+    if(titleEl)titleEl.textContent="Rekomendasi Paket untuk Kamu";
+    const topicLabel=SERVICE_CATEGORIES.find(c=>c.key===quizAnswers.topic)?.label||"Semua";
+    bodyEl.innerHTML=`
+      <p class="muted" style="font-size:13px;margin:0">Berdasarkan pilihanmu, ini ${recs.length} paket reading yang paling sesuai:</p>
+      <div class="quiz-results">
+        ${recs.map((r,idx)=>{
+          const s=r.service;
+          const sid=esc(s.docId||s.id);
+          return `<div class="quiz-rec${idx===0?" top-match":""}">
+            <div>
+              <span class="quiz-rec-badge">${idx===0?"★ Paling Cocok":`#${idx+1} Alternatif`}</span>
+              <h4>${esc(s.name)}</h4>
+              <p>${esc(s.cards||"Tarot reading")}</p>
+              ${r.reasons.length?`<div class="quiz-rec-reason">✓ ${esc(r.reasons.slice(0,2).join(" · "))}</div>`:""}
+            </div>
+            <div class="quiz-rec-foot">
+              <span class="quiz-rec-price">${esc(s.priceLabel||rupiah(s.price))}</span>
+              <button type="button" class="btn small" onclick="chooseService('${sid}')">Pilih</button>
+            </div>
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="quiz-nav">
+        <button type="button" class="btn secondary small" onclick="resetQuiz()">↻ Ulangi Kuis</button>
+        <button type="button" class="btn secondary small" onclick="applyQuizTopicFilter()">Filter Kategori "${esc(topicLabel)}"</button>
+      </div>`;
+  }
+}
+
+window.selectQuizOption=(key,val)=>{
+  quizAnswers[key]=val;
+  if(quizStep<QUIZ_STEPS.length)quizStep+=1;
+  renderQuiz();
+};
+window.prevQuizStep=()=>{
+  if(quizStep>0){quizStep-=1;renderQuiz();}
+};
+window.resetQuiz=()=>{
+  quizStep=0;
+  quizAnswers={topic:"",budget:"",depth:""};
+  renderQuiz();
+};
+window.applyQuizTopicFilter=()=>{
+  if(quizAnswers.topic){
+    setServiceCategory(quizAnswers.topic);
+    document.getElementById("serviceFilterPills")?.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+};
+
+document.getElementById("openQuizBtn").onclick=()=>{
+  document.getElementById("quizToggleBar").classList.add("hidden");
+  document.getElementById("serviceQuizCard").classList.remove("hidden");
+  renderQuiz();
+};
+document.getElementById("closeQuizBtn").onclick=()=>{
+  document.getElementById("serviceQuizCard").classList.add("hidden");
+  document.getElementById("quizToggleBar").classList.remove("hidden");
+};
 
 /* --- FIREBASE INITIALIZATION --- */
 const isFirebaseConfigured=Boolean(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.apiKey!=="YOUR_API_KEY");
@@ -1208,8 +1552,12 @@ window.toggleServiceSelection=(sid,forcedState)=>{
 };
 function renderServices(){
   const sorted=getSortedServices();
+  const filtered=filterServicesByCategory(sorted,activeServiceCategory);
   document.getElementById("homeServices").innerHTML=sorted.slice(0,3).map(serviceCard).join("");
-  document.getElementById("allServices").innerHTML=sorted.map(serviceCard).join("");
+  renderServiceFilterBar(sorted);
+  document.getElementById("allServices").innerHTML=filtered.length
+    ? filtered.map(serviceCard).join("")
+    : '<div class="empty" style="grid-column:1/-1">Belum ada layanan pada kategori ini.</div>';
   renderServicePicker();
   const testiSel=document.getElementById("testiServiceSelect");
   if(testiSel){
