@@ -120,6 +120,18 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .quiz-toggle-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;border:1px dashed #c9a9ff66;background:#241b35;margin-bottom:18px}
 .quiz-toggle-bar strong{font-size:14px;color:#fff7ff}
 
+
+/* OTHER WORKS / GAME LINK */
+.promo-section{padding:12px 0 58px}
+.promo-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 28px;border-radius:20px;border:1px solid #c9a9ff4d;background:linear-gradient(135deg,#2a1f3f,#1a1427);box-shadow:0 14px 36px #0002}
+.promo-card h3{font:24px Georgia,serif;margin:6px 0 4px;color:#fff7ff}
+.promo-card p{margin:0;color:var(--muted);font-size:14px;max-width:600px}
+.promo-meta{display:flex;align-items:center;gap:16px}
+.promo-icon{width:54px;height:54px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#4d3770,#241938);border:1px solid var(--gold);display:grid;place-items:center;font-size:26px;color:var(--gold);flex-shrink:0}
+.footer-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-links a{color:var(--lav);text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+
 @media(max-width:780px){.trust-grid,.public-stats-form,.service-picker-list,.quiz-options,.quiz-results{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
 </style>
 </head>
@@ -620,7 +632,20 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
   </div>
 </div></section>
 </main>
-<footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>☾ Tarot Sarah · Non AI Tarot Reader · A space for reflection</span><span>Tarot is for insight and self-reflection, not certainty.</span></div></footer>
+<div class="promo-section"><div class="wrap">
+    <div class="promo-card">
+      <div class="promo-meta">
+        <div class="promo-icon" aria-hidden="true">✦</div>
+        <div>
+          <div class="eyebrow">Karya Lainnya · Indie Game di itch.io</div>
+          <h3>Echoes of Seven</h3>
+          <p>Selain tarot reading, kamu juga bisa mampir dan mencoba game karya Sarah di itch.io.</p>
+        </div>
+      </div>
+      <a class="btn secondary" href="https://sarahnabila-13.itch.io/echoes-of-seven" target="_blank" rel="noopener">Mainkan di itch.io ↗</a>
+    </div>
+  </div></div>
+<footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>☾ Tarot Sarah · Non AI Tarot Reader · A space for reflection</span><div class="footer-links"><span>Tarot is for insight and self-reflection, not certainty.</span><a href="https://sarahnabila-13.itch.io/echoes-of-seven" target="_blank" rel="noopener">Game: Echoes of Seven (itch.io) ↗</a></div></div></footer>
 <div id="toast" class="toast hidden" role="status"></div>
 
 <script type="module">
