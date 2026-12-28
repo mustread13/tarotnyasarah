@@ -55,6 +55,23 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .service-picker-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
 .service-picker-name{font-weight:600;line-height:1.3}
 .service-picker-price{color:var(--lav);font-weight:700;font-size:12px;white-space:nowrap;flex-shrink:0}
+.service-picker-item{cursor:default}
+.service-picker-left{cursor:pointer;flex:1}
+.service-picker-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.qty-stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#171222;overflow:hidden;flex-shrink:0}
+.qty-stepper.active{border-color:var(--lav);background:#2e2244}
+.qty-stepper button{width:26px;height:26px;padding:0;border:0;background:transparent;color:var(--ink);font-size:15px;font-weight:700;line-height:1;display:grid;place-items:center;transition:background .15s,color .15s}
+.qty-stepper button:hover:not(:disabled){background:#c9a9ff29;color:#fff}
+.qty-stepper button:disabled{opacity:.35;cursor:not-allowed}
+.qty-stepper .qty-val{min-width:24px;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink);padding:0 2px;user-select:none}
+.qty-stepper.active .qty-val{color:var(--gold)}
+.addonitem.addonrow{cursor:default;flex-wrap:wrap}
+.addon-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.addon-title{display:flex;flex-direction:column;gap:2px}
+.addon-sub{font-size:11px;color:var(--muted)}
+.selected-chip .chip-qty{color:var(--gold);font-weight:700}
+.selected-chip .chip-btn{background:transparent;border:0;color:var(--lav);padding:0 3px;font-size:13px;font-weight:700;line-height:1}
+.selected-chip .chip-btn:hover{color:#fff}
 .selected-summary{display:flex;flex-direction:column;gap:8px;padding:11px 13px;border-radius:11px;background:#241b35;border:1px solid #6b5491}
 .selected-summary-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
 .selected-total{color:var(--gold);font:700 17px Georgia,serif}
@@ -228,7 +245,37 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .spb-row.bonus{color:#ffecc0;font-weight:600}
 .orb-promo-pill{position:absolute;bottom:24px;z-index:2;padding:5px 12px;border-radius:999px;border:1px solid #e8d3a588;background:#1c132be8;color:var(--gold);font-size:11.5px;font-weight:700;letter-spacing:.04em;box-shadow:0 8px 22px #0004;white-space:nowrap}
 
-@media(max-width:780px){.yearend-perks{grid-template-columns:1fr}.yearend-banner{padding:26px 18px}.promo-ribbon{font-size:11.5px}.daily-deck{grid-template-columns:repeat(3,1fr);gap:10px}.tarot-pick{height:178px}.tarot-back-sym{font-size:28px}.tarot-front-sym{font-size:30px}.tarot-front-name{font-size:13px}.daily-wrap{padding:22px 16px}.trust-grid,.public-stats-form,.service-picker-list,.quiz-options,.quiz-results{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
+/* LOYALTY CARD STYLES */
+.loyalty-banner-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 22px;border-radius:18px;border:1px solid #e8d3a566;background:linear-gradient(135deg,#2e2046,#1a1428);box-shadow:0 12px 32px #0003}
+.loyalty-banner-strip h3{font:20px Georgia,serif;margin:2px 0;color:#fff7ff}
+.loyalty-banner-strip p{margin:0;color:var(--muted);font-size:13px}
+.loyalty-card-box{position:relative;overflow:hidden;border-radius:20px;border:1.5px solid #e8d3a588;background:radial-gradient(ellipse at 15% 15%,#462d6899 0,transparent 48%),linear-gradient(150deg,#261a3b,#150f22);padding:24px 22px;margin-top:18px;box-shadow:0 16px 42px #0004}
+.loyalty-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.loyalty-card-head h3{font:24px Georgia,serif;margin:4px 0 2px;color:#fff7ff}
+.loyalty-progress-wrap{margin:10px 0 18px}
+.loyalty-progress-bar{height:10px;border-radius:999px;background:#120c1d;border:1px solid var(--line);overflow:hidden}
+.loyalty-progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#c9a9ff,#e8d3a5);transition:width .35s ease}
+.loyalty-progress-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.stamp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
+.stamp-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;border-radius:16px;border:1px dashed #6b5491;background:#140e20aa;color:var(--muted);padding:10px 6px;transition:transform .18s,border-color .2s,box-shadow .2s}
+.stamp-slot.is-milestone{border-style:solid;border-color:#e8d3a566;background:#1e162faa}
+.stamp-slot.is-filled{border-style:solid;border-color:var(--gold);background:linear-gradient(145deg,#3f2c5f,#241939);color:#fff7ff;box-shadow:0 0 18px #e8d3a52b}
+.stamp-icon{font-size:22px;line-height:1}
+.stamp-slot.is-filled .stamp-icon{color:var(--gold);text-shadow:0 0 12px #e8d3a566}
+.stamp-num{font-size:11px;font-weight:700;letter-spacing:.04em}
+.stamp-tag{position:absolute;top:-7px;right:-4px;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:99px;background:#34264b;border:1px solid #e8d3a577;color:var(--gold);white-space:nowrap}
+.stamp-slot.is-filled .stamp-tag{background:linear-gradient(120deg,#e8d3a5,#f6e7c6);color:#241832}
+.milestone-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.milestone-item{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#171222}
+.milestone-item.unlocked{border-color:#e8d3a5aa;background:linear-gradient(145deg,#31224a,#1b142a);box-shadow:0 0 20px #e8d3a51a}
+.milestone-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.milestone-step{font-weight:700;color:var(--gold);font-size:13px}
+.milestone-desc{font-size:13px;color:var(--ink);line-height:1.45;margin:0}
+.loyalty-lookup-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.loyalty-lookup-row .field{flex:1;min-width:210px}
+.mini-bar{width:96px;height:6px;border-radius:99px;background:#120c1d;border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.mini-bar > span{display:block;height:100%;background:linear-gradient(90deg,#c9a9ff,#e8d3a5)}
+@media(max-width:780px){.stamp-grid{gap:8px}.stamp-slot{min-height:66px;padding:8px 4px}.milestone-grid{grid-template-columns:1fr}.yearend-perks{grid-template-columns:1fr}.yearend-banner{padding:26px 18px}.promo-ribbon{font-size:11.5px}.daily-deck{grid-template-columns:repeat(3,1fr);gap:10px}.tarot-pick{height:178px}.tarot-back-sym{font-size:28px}.tarot-front-sym{font-size:30px}.tarot-front-name{font-size:13px}.daily-wrap{padding:22px 16px}.trust-grid,.public-stats-form,.service-picker-list,.quiz-options,.quiz-results{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
 </style>
 </head>
 <body>
@@ -249,6 +296,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
     <button data-page="services">Layanan</button>
     <button data-page="order">Pesan Reading</button>
     <button data-page="queue">Antrian</button>
+    <button data-page="loyalty">Loyalty</button>
     <button data-page="testimonials">Testimoni</button>
     <button data-page="admin">Admin</button>
   </nav>
@@ -345,6 +393,16 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
     <div class="trust-foot" id="publicStatsUpdated"></div>
   </div></div>
   <div class="section"><div class="wrap"><div class="sectionhead"><div class="eyebrow">A gentle reminder</div><h2>Setiap jawaban dimulai dari dalam diri.</h2><p>Ambil yang terasa relevan, tinggalkan yang tidak sesuai.</p></div><p class="quote">“The cards don't decide your path. They help you notice the paths already in front of you.”</p></div></div>
+  <div class="trust-section" aria-label="Program Loyalty Card Tarot Sarah"><div class="wrap">
+    <div class="loyalty-banner-strip">
+      <div>
+        <div class="eyebrow">Moonlight Loyalty Card · 10 Stempel</div>
+        <h3>Kumpulkan Poin &amp; Raih Bonus Setiap Reading!</h3>
+        <p>Tiap belanja Rp10.000 = 1 poin · 3 poin = 1 stempel. Dapatkan gratis Extra Oracle, Mini-Insight, prioritas antrian, hingga diskon Rp15.000!</p>
+      </div>
+      <button type="button" class="btn gold small" data-go="loyalty">Cek Loyalty Card</button>
+    </div>
+  </div></div>
   <div class="daily-card-section" aria-label="Tarik 1 Kartu Harian"><div class="wrap">
     <div class="daily-wrap">
       <div class="eyebrow">Gratis · Refleksi Harian</div>
@@ -408,8 +466,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
       <h3>Add-On</h3>
       <ul class="cleanlist">
         <li><strong>Pertanyaan (tambahan):</strong> Rp5.000 – Rp10.000 / question</li>
-        <li><strong>Oracle Message (tambahan):</strong> Rp2.000</li>
-        <li><strong>Extra Oracle Card:</strong> Rp2.000 / kartu</li>
+        <li><strong>Extra Oracle Card (tambahan):</strong> Rp2.000 / kartu</li>
       </ul>
     </div>
     <div class="card">
@@ -436,7 +493,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
       <div class="field"><label>Kontak (WhatsApp / Instagram) *</label><input name="contact" required placeholder="0812xxxx / @username"></div>
       <div class="field"><label>Zodiak (opsional)</label><input name="zodiac" placeholder="Contoh: Libra"></div>
       <div class="field full">
-        <label>Pilih paket layanan * <span class="tiny">(bisa pilih lebih dari 1 paket, tanpa batas maksimal)</span></label>
+        <label>Pilih paket layanan * <span class="tiny">(bisa pilih beragam paket sekaligus &amp; 1 paket lebih dari sekali dengan +/-)</span></label>
         <div class="service-picker-wrap">
           <div class="service-picker-top">
             <input type="search" id="servicePickerSearch" class="service-picker-search" placeholder="Cari nama paket (misal: Love, Career, Daily...)">
@@ -474,8 +531,20 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
       <div class="field full">
         <label>Add-On (opsional)</label>
         <div class="addonbox">
-          <label class="addonitem"><span><input type="checkbox" name="addonExtraOracle" value="2000">Extra Oracle Card</span><span class="pill">+Rp2.000 / kartu</span></label>
-          <label class="addonitem"><span><input type="checkbox" name="addonOracleMsg" value="2000">Oracle Message (tambahan)</span><span class="pill">+Rp2.000</span></label>
+          <div class="addonitem addonrow">
+            <div class="addon-title">
+              <strong>Extra Oracle Card (tambahan)</strong>
+              <span class="addon-sub">+Rp2.000 / kartu</span>
+            </div>
+            <div class="addon-right">
+              <input type="hidden" name="addonExtraOracleQty" id="addonExtraOracleQtyInput" value="0">
+              <div class="qty-stepper" id="addonExtraOracleStepper">
+                <button type="button" id="addonExtraOracleDec" aria-label="Kurangi Extra Oracle Card" disabled>−</button>
+                <span class="qty-val" id="addonExtraOracleQtyVal">0</span>
+                <button type="button" id="addonExtraOracleInc" aria-label="Tambah Extra Oracle Card">+</button>
+              </div>
+            </div>
+          </div>
           <label class="addonitem"><span><input type="checkbox" name="addonExtraQ" value="0">Pertanyaan tambahan (konfirmasi admin)</span><span class="pill">Rp5.000–Rp10.000 / question</span></label>
         </div>
       </div>
@@ -533,6 +602,36 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 
     <div class="notice" style="margin-top:18px">
       Baru saja memesan? Pesanan akan muncul di daftar ini setelah pembayaran dikonfirmasi dan status diubah menjadi <b>On Progress</b> oleh Kak Sarah.
+    </div>
+  </div>
+</div></section>
+
+<!-- PUBLIC LOYALTY CARD PAGE -->
+<section id="loyalty" class="view hidden"><div class="wrap page">
+  <div class="pagehead" style="text-align:center">
+    <div class="eyebrow">Moonlight Loyalty Card · Sistem Poin 10 Stempel</div>
+    <h1>Loyalty Card Tarot Sarah</h1>
+    <p>Tiap transaksi <strong>Rp10.000 = 1 poin</strong>, dan setiap <strong>3 poin = 1 stempel</strong> (otomatis terhitung dari pesanan <b>Paid / Completed</b>). Cek progres kartu &amp; klaim bonusmu pakai nomor WhatsApp atau username Instagram.</p>
+  </div>
+
+  <div class="card formcard">
+    <form id="loyaltyLookupForm" class="loyalty-lookup-row">
+      <div class="field">
+        <label for="loyaltyLookupInput">Masukkan WhatsApp atau Instagram kamu</label>
+        <input id="loyaltyLookupInput" required placeholder="Contoh: 0812xxxx atau @username">
+      </div>
+      <button class="btn" id="loyaltyLookupBtn" type="submit">Cek Kartu Saya</button>
+    </form>
+
+    <div id="loyaltyResultWrap" class="hidden"></div>
+
+    <div id="loyaltyDefaultPreview" style="margin-top:18px">
+      <div class="eyebrow" style="margin-bottom:8px">Daftar Reward 10 Stempel</div>
+      <div class="milestone-grid" id="loyaltyDefaultMilestones"></div>
+    </div>
+
+    <div class="notice" style="margin-top:18px">
+      <strong>Info:</strong> Kartu loyalty tidak butuh login. Nama klien disamarkan agar privasi tetap terjaga. Setelah stempel ke-10 diklaim, kartu akan di-reset ke 0 dan kamu bisa mulai mengumpulkan bonus lagi!
     </div>
   </div>
 </div></section>
@@ -643,6 +742,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
         <button class="sidebtn active" data-tab="overview">✧ Overview</button>
         <button class="sidebtn" data-tab="orders">☾ Pesanan</button>
         <button class="sidebtn" data-tab="clients">♧ Klien</button>
+        <button class="sidebtn" data-tab="loyaltyAdmin">✧ Loyalty Card</button>
         <button class="sidebtn" data-tab="testimonialsAdmin">★ Testimoni <span id="pendingTestiBadge" class="tiny"></span></button>
         <button class="sidebtn" data-tab="servicesAdmin">✦ Layanan</button>
         <button class="sidebtn" data-tab="finance">◇ Keuangan</button>
@@ -722,6 +822,23 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
             </div>
           </div>
           <div class="tablewrap" id="clientsTable"></div>
+        </section>
+
+        <section id="tab-loyaltyAdmin" class="adminTab hidden">
+          <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+            <div class="stat"><small>Kartu Loyalty Aktif</small><strong id="statLoyaltyCards">0</strong></div>
+            <div class="stat"><small>Siap Klaim (≥3 stempel)</small><strong id="statLoyaltyReady">0</strong></div>
+            <div class="stat"><small>Kartu Penuh (10 stempel)</small><strong id="statLoyaltyFull">0</strong></div>
+          </div>
+          <div class="toolbar">
+            <h2>Kelola Loyalty Card (10 Stempel)</h2>
+            <div class="actionsrow">
+              <input id="loyaltyAdminSearch" class="searchbar" placeholder="Cari nama / kontak...">
+              <button class="btn small" id="addLoyaltyManualBtn">+ Atur Poin Klien</button>
+            </div>
+          </div>
+          <p class="tiny" style="margin-top:-6px;margin-bottom:12px">Setiap pesanan yang diubah statusnya ke <b>Paid</b> atau <b>Completed</b> otomatis menambahkan poin (<b>Rp10.000 = 1 poin · 3 poin = 1 stempel</b>, akumulasi sisa nominal tersimpan). Kamu juga bisa atur poin manual dengan tombol <b>−1 Poin</b>, <b>+1 Poin</b>, atau <b>Reset ke 0</b>.</p>
+          <div class="tablewrap" id="loyaltyAdminTable"></div>
         </section>
 
         <section id="tab-testimonialsAdmin" class="adminTab hidden">
@@ -835,6 +952,7 @@ import {
   getFirestore,
   collection,
   doc,
+  getDoc,
   addDoc,
   setDoc,
   updateDoc,
@@ -922,21 +1040,25 @@ function computeOrderPromoTotals(selectedList){
   let subtotalOriginal=0;
   let totalDiscount=0;
   let discountCount=0;
+  let totalQty=0;
   selectedList.forEach(s=>{
+    const qty=Math.max(1,Math.floor(Number(s?.qty)||1));
     const p=getServicePromoPricing(s);
-    subtotalOriginal+=p.origPrice;
+    totalQty+=qty;
+    subtotalOriginal+=p.origPrice*qty;
     if(p.eligibleDiscount){
-      totalDiscount+=p.discount;
-      discountCount+=1;
+      totalDiscount+=p.discount*qty;
+      discountCount+=qty;
     }
   });
   return {
     active,
+    totalQty,
     subtotalOriginal,
     discountCount,
     totalDiscount,
     subtotalAfterPromo:subtotalOriginal-totalDiscount,
-    b1g1Count:active?selectedList.length:0,
+    b1g1Count:active?totalQty:0,
     freeOracleTotal:active?YEAR_END_PROMO.freeOraclesTotal:1
   };
 }
@@ -1075,11 +1197,15 @@ let currentUser=null;
 let demoBypassOn=false;
 let unsubOrders=null;
 let unsubClients=null;
+let unsubLoyalty=null;
+let loyaltyRecords=[];
+let activeLoyaltyLookup=null;
 let ordersSnapLoaded=false;
 let clientsSnapLoaded=false;
 let lastOrderText="";
 let lastSubmittedOrderCode="";
-let selectedServiceIds=new Set();
+let selectedServiceQty=new Map();
+let addonExtraOracleQty=0;
 let activeServiceCategory="all";
 let quizStep=0;
 let quizAnswers={topic:"",budget:"",depth:""};
@@ -1539,8 +1665,14 @@ function buildWhatsAppMessage(order){
   const methodsText=Array.isArray(order.readingMethods)&&order.readingMethods.length
     ? order.readingMethods.join(", ")
     : (order.readingMethod||"-");
-  const svcLines=Array.isArray(order.services)&&order.services.length>1
-    ? `*Layanan (${order.services.length} paket):*\n`+order.services.map(item=>`- ${item.name} (${item.priceLabel||rupiah(item.price)})`).join("\n")
+  const totalPkgQty=Array.isArray(order.services)
+    ? order.services.reduce((sum,it)=>sum+Math.max(1,Number(it.qty)||1),0)
+    : 1;
+  const svcLines=Array.isArray(order.services)&&(order.services.length>1||totalPkgQty>1)
+    ? `*Layanan (${totalPkgQty} paket):*\n`+order.services.map(item=>{
+        const q=Math.max(1,Number(item.qty)||1);
+        return `- ${item.name}${q>1?` ×${q}`:""} (${item.priceLabel||rupiah(item.price)})`;
+      }).join("\n")
     : `*Layanan:* ${order.service}`;
   const promoLines=order.promoName?[
     `*Promo:* ${order.promoName}`,
@@ -1581,6 +1713,7 @@ function go(page){
   document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   if(page==="admin")syncAdminView();
   if(page==="queue")renderPublicQueue();
+  if(page==="loyalty")renderLoyaltyPage();
   if(page==="testimonials")renderTestimonials();
   window.scrollTo(0,0);
 }
@@ -1691,6 +1824,338 @@ document.getElementById("testimonialForm").onsubmit=async e=>{
     btn.disabled=false;btn.textContent="Kirim Testimoni";
   }
 };
+
+/* --- MOONLIGHT LOYALTY CARD (10 STAMPS, Rp10.000 = 1 POIN) --- */
+const LOYALTY_POINT_VALUE=10000;
+const LOYALTY_POINTS_PER_STAMP=3;
+const LOYALTY_MAX_STAMPS=10;
+const LOYALTY_MAX_POINTS_PER_CYCLE=LOYALTY_MAX_STAMPS*LOYALTY_POINTS_PER_STAMP;
+const LOYALTY_MILESTONES=[
+  {step:3,title:"Stempel ke-3",reward:"Gratis 1 Extra Oracle Card"},
+  {step:5,title:"Stempel ke-5",reward:"Gratis 1 Mini-Insight / Yes-No Reading atau diskon Rp5.000 (min. paket Rp20.000)"},
+  {step:8,title:"Stempel ke-8",reward:"Gratis 1 pertanyaan lanjutan + Prioritas Antrian (sekali pakai)"},
+  {step:10,title:"Stempel ke-10",reward:"Diskon Rp15.000 untuk paket apa pun min. Rp30.000 (atau gratis 1 Basic Reading), lalu kartu reset ke 0"}
+];
+
+function normalizeLoyaltyDoc(key,data={}){
+  const rawStamps=Math.max(0,Math.floor(Number(data.stamps)||0));
+  const rawCyclePoints=(typeof data.cyclePoints==="number"&&!Number.isNaN(data.cyclePoints))
+    ? Math.max(0,Math.floor(data.cyclePoints))
+    : rawStamps*LOYALTY_POINTS_PER_STAMP;
+  const cyclePoints=Math.min(LOYALTY_MAX_POINTS_PER_CYCLE,rawCyclePoints);
+  const stamps=Math.min(LOYALTY_MAX_STAMPS,Math.floor(cyclePoints/LOYALTY_POINTS_PER_STAMP));
+  return {
+    docId:key,
+    contactKey:key,
+    maskedName:data.maskedName||"Klien",
+    stamps,
+    cyclePoints,
+    totalPoints:Math.max(0,Math.floor(Number(data.totalPoints)||cyclePoints)),
+    cyclesCompleted:Math.max(0,Math.floor(Number(data.cyclesCompleted)||0)),
+    carryRemainder:Math.max(0,Math.floor(Number(data.carryRemainder)||0)),
+    updatedAtMs:Number(data.updatedAtMs)||0
+  };
+}
+
+function getLocalLoyaltyList(){
+  return readLocal("ts_loyalty",[]);
+}
+
+function saveLocalLoyaltyList(list){
+  saveLocal("ts_loyalty",list);
+}
+
+function findLoyaltyByKey(contactKey){
+  if(!contactKey)return null;
+  const src=db?loyaltyRecords:getLocalLoyaltyList();
+  const found=src.find(x=>(x.contactKey||x.docId)===contactKey);
+  return found?normalizeLoyaltyDoc(contactKey,found):null;
+}
+
+function renderMilestoneCards(stamps){
+  return LOYALTY_MILESTONES.map(m=>{
+    const unlocked=stamps>=m.step;
+    const rem=Math.max(0,m.step-stamps);
+    const badge=unlocked
+      ? `<span class="pill" style="border-color:var(--gold);color:var(--gold);background:#e8d3a51a">Tercapai ✓</span>`
+      : `<span class="tiny">Sisa ${rem} stempel lagi</span>`;
+    return `<div class="milestone-item${unlocked?" unlocked":""}">
+      <div class="milestone-top">
+        <span class="milestone-step">☾ ${esc(m.title)}</span>
+        ${badge}
+      </div>
+      <p class="milestone-desc">${esc(m.reward)}</p>
+    </div>`;
+  }).join("");
+}
+
+function renderStampGrid(stamps){
+  const milestoneSteps=new Set(LOYALTY_MILESTONES.map(m=>m.step));
+  let html="";
+  for(let i=1;i<=LOYALTY_MAX_STAMPS;i++){
+    const filled=i<=stamps;
+    const isM=milestoneSteps.has(i);
+    html+=`<div class="stamp-slot${filled?" is-filled":""}${isM?" is-milestone":""}" aria-label="Stempel ${i} ${filled?"terisi":"belum terisi"}">
+      ${isM?`<span class="stamp-tag">${filled?"Reward ✓":"🎁 #"+i}</span>`:""}
+      <span class="stamp-icon">${filled?(isM?"✦":"☾"):"○"}</span>
+      <span class="stamp-num">#${i}</span>
+    </div>`;
+  }
+  return html;
+}
+
+function renderLoyaltyPage(){
+  const defMil=document.getElementById("loyaltyDefaultMilestones");
+  if(defMil)defMil.innerHTML=renderMilestoneCards(0);
+  if(activeLoyaltyLookup)renderLoyaltyResult(activeLoyaltyLookup);
+}
+
+function renderLoyaltyResult(rec){
+  const wrap=document.getElementById("loyaltyResultWrap");
+  const defPrev=document.getElementById("loyaltyDefaultPreview");
+  if(!wrap)return;
+  if(!rec){
+    wrap.classList.add("hidden");
+    if(defPrev)defPrev.classList.remove("hidden");
+    return;
+  }
+  if(defPrev)defPrev.classList.add("hidden");
+  wrap.classList.remove("hidden");
+
+  const pct=Math.min(100,Math.round((rec.cyclePoints/LOYALTY_MAX_POINTS_PER_CYCLE)*100));
+  const pointsInStamp=rec.cyclePoints%LOYALTY_POINTS_PER_STAMP;
+  const nextM=LOYALTY_MILESTONES.find(m=>rec.stamps<m.step);
+  const unlocked=LOYALTY_MILESTONES.filter(m=>rec.stamps>=m.step);
+  const remToNextRp=Math.max(0,LOYALTY_POINT_VALUE-(rec.carryRemainder%LOYALTY_POINT_VALUE));
+  const claimMsg=[
+    `Halo Kak Sarah! ☾ Saya ingin cek / klaim reward Moonlight Loyalty Card:`,
+    `*Kontak:* ${rec.rawInput||rec.contactKey}`,
+    `*Stempel saat ini:* ${rec.stamps} / ${LOYALTY_MAX_STAMPS} (${rec.cyclePoints}/${LOYALTY_MAX_POINTS_PER_CYCLE} poin)`,
+    unlocked.length?`*Reward tercapai:* ${unlocked.map(u=>`${u.title} (${u.reward})`).join("; ")}`:null,
+    `Terima kasih Kak! ✨`
+  ].filter(Boolean).join("\n");
+  const claimUrl=buildWaUrl(adminWhatsapp,claimMsg);
+
+  wrap.innerHTML=`<div class="loyalty-card-box">
+    <div class="loyalty-card-head">
+      <div>
+        <div class="eyebrow">Moonlight Loyalty Card · ${esc(rec.maskedName)}</div>
+        <h3>${rec.stamps} / ${LOYALTY_MAX_STAMPS} Stempel</h3>
+        <span class="tiny">Poin kartu ini: <b>${rec.cyclePoints}/${LOYALTY_MAX_POINTS_PER_CYCLE}</b> (3 poin = 1 stempel) · Total seumur hidup: ${rec.totalPoints} poin · Kartu selesai: ${rec.cyclesCompleted}×</span>
+      </div>
+      <span class="pill ${rec.stamps>=LOYALTY_MAX_STAMPS?"live":""}" style="${rec.stamps>=3?"border-color:var(--gold);color:var(--gold)":""}">
+        ${rec.stamps>=LOYALTY_MAX_STAMPS?"Kartu Penuh! Siap Klaim & Reset":nextM?`Menuju ${nextM.title} (${nextM.step-rec.stamps} lagi)`:"Siap Klaim"}
+      </span>
+    </div>
+
+    <div class="loyalty-progress-wrap">
+      <div class="loyalty-progress-bar"><div class="loyalty-progress-fill" style="width:${pct}%"></div></div>
+      <div class="loyalty-progress-meta">
+        <span>${pct}% terisi (${rec.stamps<LOYALTY_MAX_STAMPS?`${pointsInStamp}/${LOYALTY_POINTS_PER_STAMP} poin menuju stempel berikutnya`:"Penuh"})</span>
+        <span>${rec.carryRemainder>0?`Sisa akumulasi: ${rupiah(rec.carryRemainder)} (+${rupiah(remToNextRp)} lagi untuk +1 poin)`:"Rp10.000 = 1 poin · 3 poin = 1 stempel"}</span>
+      </div>
+    </div>
+
+    <div class="stamp-grid">${renderStampGrid(rec.stamps)}</div>
+
+    <div class="milestone-grid">${renderMilestoneCards(rec.stamps)}</div>
+
+    <div class="actions" style="margin-top:18px">
+      ${unlocked.length?`<a class="btn wa" href="${claimUrl}" target="_blank" rel="noopener">Klaim Reward via WhatsApp</a>`:""}
+      <button type="button" class="btn secondary" onclick="go('order')">Pesan Reading Sekarang</button>
+    </div>
+  </div>`;
+}
+
+document.getElementById("loyaltyLookupForm").onsubmit=async e=>{
+  e.preventDefault();
+  const raw=(document.getElementById("loyaltyLookupInput")?.value||"").trim();
+  if(!raw)return;
+  const key=toClientKey(raw);
+  const btn=document.getElementById("loyaltyLookupBtn");
+  btn.disabled=true;btn.textContent="Mencari...";
+  try{
+    let found=null;
+    if(db){
+      try{
+        const snap=await getDoc(doc(db,"loyalty",key));
+        if(snap.exists())found=normalizeLoyaltyDoc(key,snap.data());
+      }catch(err){
+        console.warn("Loyalty lookup fallback:",err);
+        toast("Belum dapat membaca data cloud loyalty. Pastikan Firestore Rules mengizinkan baca koleksi 'loyalty'.");
+      }
+    }else{
+      found=findLoyaltyByKey(key);
+    }
+    if(found){
+      activeLoyaltyLookup={...found,rawInput:raw};
+      renderLoyaltyResult(activeLoyaltyLookup);
+      toast(`Kartu ditemukan: ${found.stamps}/10 stempel.`);
+    }else{
+      activeLoyaltyLookup={
+        ...normalizeLoyaltyDoc(key,{maskedName:maskClientName(raw.startsWith("@")?raw.slice(1):"Klien Baru"),stamps:0,totalPoints:0,cyclesCompleted:0,carryRemainder:0}),
+        rawInput:raw
+      };
+      renderLoyaltyResult(activeLoyaltyLookup);
+      toast("Belum ada stempel tercatat untuk kontak ini.");
+    }
+  }finally{
+    btn.disabled=false;btn.textContent="Cek Kartu Saya";
+  }
+};
+
+async function upsertLoyaltyRecord(contactKey,name,updater){
+  if(!contactKey)return;
+  let current=null;
+  if(db){
+    const ref=doc(db,"loyalty",contactKey);
+    try{
+      const snap=await getDoc(ref);
+      current=snap.exists()?normalizeLoyaltyDoc(contactKey,snap.data()):normalizeLoyaltyDoc(contactKey,{maskedName:maskClientName(name||"Klien")});
+    }catch{
+      current=findLoyaltyByKey(contactKey)||normalizeLoyaltyDoc(contactKey,{maskedName:maskClientName(name||"Klien")});
+    }
+    const next={...updater(current),contactKey,maskedName:maskClientName(name||current.maskedName||"Klien"),updatedAtMs:Date.now()};
+    await setDoc(ref,next,{merge:true});
+    return next;
+  }else{
+    const list=getLocalLoyaltyList();
+    const idx=list.findIndex(x=>(x.contactKey||x.docId)===contactKey);
+    current=idx>=0?normalizeLoyaltyDoc(contactKey,list[idx]):normalizeLoyaltyDoc(contactKey,{maskedName:maskClientName(name||"Klien")});
+    const next={...updater(current),docId:contactKey,contactKey,maskedName:maskClientName(name||current.maskedName||"Klien"),updatedAtMs:Date.now()};
+    if(idx>=0)list[idx]=next;
+    else list.unshift(next);
+    saveLocalLoyaltyList(list);
+    loyaltyRecords=list;
+    if(isAdminAuthorized())renderAdmin();
+    return next;
+  }
+}
+
+async function awardLoyaltyFromOrder(orderData){
+  if(!orderData||orderData.loyaltyAwarded)return false;
+  const price=Math.max(0,Math.floor(Number(orderData.price)||0));
+  if(price<=0)return false;
+  const contactKey=orderData.contactKey||toClientKey(orderData.contact);
+  if(!contactKey)return false;
+  let earnedPoints=0;
+  await upsertLoyaltyRecord(contactKey,orderData.name,cur=>{
+    const totalRp=cur.carryRemainder+price;
+    earnedPoints=Math.floor(totalRp/LOYALTY_POINT_VALUE);
+    const nextCarry=totalRp%LOYALTY_POINT_VALUE;
+    const nextCyclePoints=Math.min(LOYALTY_MAX_POINTS_PER_CYCLE,cur.cyclePoints+earnedPoints);
+    const nextStamps=Math.min(LOYALTY_MAX_STAMPS,Math.floor(nextCyclePoints/LOYALTY_POINTS_PER_STAMP));
+    return {
+      ...cur,
+      cyclePoints:nextCyclePoints,
+      stamps:nextStamps,
+      totalPoints:cur.totalPoints+earnedPoints,
+      carryRemainder:nextCarry
+    };
+  });
+  return {earnedPoints,contactKey};
+}
+
+window.adjustLoyaltyStamps=async(contactKey,name,deltaPoints)=>{
+  if(!isAdminAuthorized())return;
+  const updated=await upsertLoyaltyRecord(contactKey,name,cur=>{
+    const d=Math.floor(Number(deltaPoints)||0);
+    const nextCyclePoints=Math.max(0,Math.min(LOYALTY_MAX_POINTS_PER_CYCLE,cur.cyclePoints+d));
+    const nextStamps=Math.min(LOYALTY_MAX_STAMPS,Math.floor(nextCyclePoints/LOYALTY_POINTS_PER_STAMP));
+    const nextTotal=Math.max(0,cur.totalPoints+(d>0?d:0));
+    return {...cur,cyclePoints:nextCyclePoints,stamps:nextStamps,totalPoints:nextTotal};
+  });
+  toast(`${name}: ${updated.cyclePoints}/${LOYALTY_MAX_POINTS_PER_CYCLE} poin (${updated.stamps}/10 stempel).`);
+};
+
+window.resetLoyaltyCard=async(contactKey,name)=>{
+  if(!isAdminAuthorized())return;
+  if(!confirm(`Reset kartu loyalty ${name} kembali ke 0 poin / 0 stempel?`))return;
+  await upsertLoyaltyRecord(contactKey,name,cur=>({
+    ...cur,
+    cyclePoints:0,
+    stamps:0,
+    cyclesCompleted:cur.cyclesCompleted+(cur.stamps>=LOYALTY_MAX_STAMPS?1:0)
+  }));
+  toast(`Kartu loyalty ${name} berhasil di-reset ke 0.`);
+};
+
+document.getElementById("addLoyaltyManualBtn").onclick=async()=>{
+  if(!isAdminAuthorized())return;
+  const name=prompt("Nama klien:");if(!name)return;
+  const contact=prompt("Kontak WhatsApp / Instagram (@username):");if(!contact)return;
+  const val=prompt("Jumlah poin kartu saat ini (0–30, tiap 3 poin = 1 stempel):","3");if(val===null)return;
+  const nextCyclePoints=Math.max(0,Math.min(LOYALTY_MAX_POINTS_PER_CYCLE,Math.floor(Number(val)||0)));
+  const nextStamps=Math.min(LOYALTY_MAX_STAMPS,Math.floor(nextCyclePoints/LOYALTY_POINTS_PER_STAMP));
+  const key=toClientKey(contact);
+  await upsertLoyaltyRecord(key,name.trim(),cur=>({
+    ...cur,
+    cyclePoints:nextCyclePoints,
+    stamps:nextStamps,
+    totalPoints:Math.max(cur.totalPoints,nextCyclePoints)
+  }));
+  if(db){
+    await setDoc(doc(db,"clients",key),{name:name.trim(),contact:contact.trim(),contactKey:key,updatedAtMs:Date.now()},{merge:true}).catch(()=>{});
+  }else{
+    const idx=cloudClients.findIndex(c=>(c.contactKey||c.docId)===key);
+    if(idx<0){
+      cloudClients.unshift({docId:key,name:name.trim(),contact:contact.trim(),contactKey:key,readerNotes:"",updatedAtMs:Date.now()});
+      saveLocal("ts_clients",cloudClients);
+    }
+    renderAdmin();
+  }
+  toast(`Kartu loyalty ${name.trim()} diset ke ${nextCyclePoints}/${LOYALTY_MAX_POINTS_PER_CYCLE} poin (${nextStamps}/10 stempel).`);
+};
+
+function renderLoyaltyAdmin(){
+  const tableEl=document.getElementById("loyaltyAdminTable");
+  if(!tableEl)return;
+  const list=db?loyaltyRecords:getLocalLoyaltyList();
+  const clientsByKey=new Map(mergedClientsList().map(c=>[c.clientKey,c]));
+  const normalized=list.map(item=>{
+    const key=item.contactKey||item.docId;
+    const c=clientsByKey.get(key);
+    return {
+      ...normalizeLoyaltyDoc(key,item),
+      displayName:c?.name||item.maskedName||"Klien",
+      contact:c?.contact||key
+    };
+  }).sort((a,b)=>b.cyclePoints-a.cyclePoints||b.updatedAtMs-a.updatedAtMs);
+
+  const cardsCountEl=document.getElementById("statLoyaltyCards");
+  const readyCountEl=document.getElementById("statLoyaltyReady");
+  const fullCountEl=document.getElementById("statLoyaltyFull");
+  if(cardsCountEl)cardsCountEl.textContent=normalized.length;
+  if(readyCountEl)readyCountEl.textContent=normalized.filter(x=>x.stamps>=3).length;
+  if(fullCountEl)fullCountEl.textContent=normalized.filter(x=>x.stamps>=LOYALTY_MAX_STAMPS).length;
+
+  const q=(document.getElementById("loyaltyAdminSearch")?.value||"").trim().toLowerCase();
+  const filtered=q?normalized.filter(x=>[x.displayName,x.contact,x.maskedName].some(v=>String(v||"").toLowerCase().includes(q))):normalized;
+
+  if(!filtered.length){
+    tableEl.innerHTML='<div class="empty">Belum ada data kartu loyalty. Ubah status pesanan ke <b>Paid / Completed</b> atau klik <b>+ Atur Poin Klien</b>.</div>';
+    return;
+  }
+
+  tableEl.innerHTML=`<table><thead><tr><th>Klien</th><th>Stempel Saat Ini</th><th>Total Poin</th><th>Reward Aktif</th><th>Aksi</th></tr></thead><tbody>${filtered.map(r=>{
+    const pct=Math.min(100,Math.round((r.cyclePoints/LOYALTY_MAX_POINTS_PER_CYCLE)*100));
+    const unlocked=LOYALTY_MILESTONES.filter(m=>r.stamps>=m.step).map(m=>`#${m.step}`);
+    const safeName=esc(r.displayName).replace(/'/g,"&#39;");
+    return `<tr>
+      <td><b>${esc(r.displayName)}</b><br><span class="tiny">${esc(r.contact)}</span></td>
+      <td><b>${r.stamps} / 10 stempel</b> · <span class="tiny">${r.cyclePoints}/${LOYALTY_MAX_POINTS_PER_CYCLE} poin</span><div class="mini-bar"><span style="width:${pct}%"></span></div>${r.carryRemainder>0?`<span class="tiny">Sisa: ${rupiah(r.carryRemainder)}</span>`:""}</td>
+      <td>${r.totalPoints} poin<br><span class="tiny">Reset selesai: ${r.cyclesCompleted}×</span></td>
+      <td>${unlocked.length?`<span class="pill" style="border-color:var(--gold);color:var(--gold)">Siap Klaim: ${unlocked.join(", ")}</span>`:'<span class="tiny">Belum tercapai</span>'}</td>
+      <td><div class="actionsrow">
+        <button class="btn secondary small" onclick="adjustLoyaltyStamps('${esc(r.contactKey)}','${safeName}',-1)" ${r.cyclePoints<=0?"disabled":""}>−1 Poin</button>
+        <button class="btn secondary small" onclick="adjustLoyaltyStamps('${esc(r.contactKey)}','${safeName}',1)" ${r.cyclePoints>=LOYALTY_MAX_POINTS_PER_CYCLE?"disabled":""}>+1 Poin</button>
+        <button class="btn danger small" onclick="resetLoyaltyCard('${esc(r.contactKey)}','${safeName}')">Reset ke 0</button>
+      </div></td>
+    </tr>`;
+  }).join("")}</tbody></table>`;
+}
+
+document.getElementById("loyaltyAdminSearch").oninput=()=>renderLoyaltyAdmin();
 
 /* --- PUBLIC QUEUE RENDERING & LOOKUP (ON PROGRESS ONLY) --- */
 function getLocalQueueFromOrders(){
@@ -1809,37 +2274,52 @@ function getSortedServices(){
 }
 function getServiceId(s){return String(s.docId||s.id);}
 function getSelectedServicesList(){
-  return getSortedServices().filter(s=>selectedServiceIds.has(getServiceId(s)));
+  return getSortedServices()
+    .filter(s=>selectedServiceQty.has(getServiceId(s)))
+    .map(s=>({...s,qty:Math.max(1,Math.floor(Number(selectedServiceQty.get(getServiceId(s)))||1))}));
+}
+function syncAddonStepperUI(){
+  const valEl=document.getElementById("addonExtraOracleQtyVal");
+  const inpEl=document.getElementById("addonExtraOracleQtyInput");
+  const decEl=document.getElementById("addonExtraOracleDec");
+  const wrapEl=document.getElementById("addonExtraOracleStepper");
+  if(valEl)valEl.textContent=String(addonExtraOracleQty);
+  if(inpEl)inpEl.value=String(addonExtraOracleQty);
+  if(decEl)decEl.disabled=addonExtraOracleQty<=0;
+  if(wrapEl)wrapEl.classList.toggle("active",addonExtraOracleQty>0);
 }
 function updateOrderEstimate(){
   const selected=getSelectedServicesList();
   const form=document.getElementById("orderForm");
-  let addonTotal=0;
-  let hasExtraQ=false;
-  if(form){
-    if(form.querySelector('input[name="addonExtraOracle"]')?.checked)addonTotal+=2000;
-    if(form.querySelector('input[name="addonOracleMsg"]')?.checked)addonTotal+=2000;
-    if(form.querySelector('input[name="addonExtraQ"]')?.checked)hasExtraQ=true;
-  }
+  const addonTotal=addonExtraOracleQty*2000;
+  const hasExtraQ=Boolean(form?.querySelector('input[name="addonExtraQ"]')?.checked);
   const promo=computeOrderPromoTotals(selected);
   const grandTotal=promo.subtotalAfterPromo+addonTotal;
   const countEl=document.getElementById("selectedServicesCount");
   const totalEl=document.getElementById("liveOrderEstimate");
   const chipsEl=document.getElementById("selectedServicesChips");
   const promoBox=document.getElementById("selectedPromoBreakdown");
-  if(countEl)countEl.textContent=selected.length?`${selected.length} paket dipilih`:"0 paket dipilih (wajib pilih minimal 1)";
+  if(countEl){
+    if(!selected.length){
+      countEl.textContent="0 paket dipilih (wajib pilih minimal 1)";
+    }else if(promo.totalQty>selected.length){
+      countEl.textContent=`${promo.totalQty} paket dipilih (${selected.length} jenis)`;
+    }else{
+      countEl.textContent=`${promo.totalQty} paket dipilih`;
+    }
+  }
   if(totalEl)totalEl.textContent=rupiah(grandTotal)+(hasExtraQ?" + pertanyaan tambahan":"");
   if(chipsEl){
     chipsEl.innerHTML=selected.map(s=>{
       const sid=getServiceId(s);
-      return `<span class="selected-chip">${esc(s.name)} <button type="button" aria-label="Hapus ${esc(s.name)}" onclick="toggleServiceSelection('${esc(sid)}')">×</button></span>`;
+      return `<span class="selected-chip">${esc(s.name)}${s.qty>1?` <span class="chip-qty">×${s.qty}</span>`:""} <button type="button" class="chip-btn" aria-label="Kurangi ${esc(s.name)}" onclick="adjustServiceQty('${esc(sid)}',-1)">−</button><button type="button" class="chip-btn" aria-label="Tambah ${esc(s.name)}" onclick="adjustServiceQty('${esc(sid)}',1)">+</button><button type="button" aria-label="Hapus semua ${esc(s.name)}" onclick="setServiceQty('${esc(sid)}',0)">×</button></span>`;
     }).join("");
   }
   if(promoBox){
     if(promo.active && selected.length){
       promoBox.classList.remove("hidden");
       promoBox.innerHTML=`
-        <div class="spb-row"><span>Subtotal normal</span><span>${rupiah(promo.subtotalOriginal)}</span></div>
+        <div class="spb-row"><span>Subtotal normal (${promo.totalQty} paket)</span><span>${rupiah(promo.subtotalOriginal)}</span></div>
         ${promo.totalDiscount>0
           ? `<div class="spb-row discount"><span>✨ Diskon Year-End (${promo.discountCount} paket &gt; Rp4.000)</span><span>-${rupiah(promo.totalDiscount)}</span></div>`
           : `<div class="spb-row"><span>✨ Diskon Rp5.000</span><span>Khusus paket &gt; Rp4.000</span></div>`}
@@ -1857,34 +2337,60 @@ function renderServicePicker(){
   const q=(document.getElementById("servicePickerSearch")?.value||"").trim().toLowerCase();
   const sorted=getSortedServices();
   const validIds=new Set(sorted.map(getServiceId));
-  selectedServiceIds.forEach(id=>{if(!validIds.has(id))selectedServiceIds.delete(id);});
+  [...selectedServiceQty.keys()].forEach(id=>{if(!validIds.has(id))selectedServiceQty.delete(id);});
   const filtered=q?sorted.filter(s=>[s.name,s.desc,s.cards].some(v=>String(v||"").toLowerCase().includes(q))):sorted;
   if(!filtered.length){
     listEl.innerHTML='<div class="service-picker-empty">Tidak ada paket yang cocok dengan pencarian.</div>';
   }else{
     listEl.innerHTML=filtered.map(s=>{
       const sid=getServiceId(s);
-      const isChecked=selectedServiceIds.has(sid);
+      const qty=Math.max(0,Math.floor(Number(selectedServiceQty.get(sid))||0));
+      const isChecked=qty>0;
       const bestBadge=s.isBestSeller?' <span class="tiny" style="color:var(--gold)">★ Terlaris</span>':"";
-      return `<label class="service-picker-item${isChecked?" checked":""}">
-        <div class="service-picker-left">
+      const pr=getServicePromoPricing(s);
+      const priceHtml=pr.eligibleDiscount
+        ? `<span class="picker-price-old">${esc(pr.origLabel)}</span><span class="picker-price-new">${esc(pr.finalLabel)}</span>`
+        : `<span class="service-picker-price">${esc(pr.origLabel)}</span>`;
+      return `<div class="service-picker-item${isChecked?" checked":""}">
+        <label class="service-picker-left">
           <input type="checkbox" ${isChecked?"checked":""} onchange="toggleServiceSelection('${esc(sid)}',this.checked)">
           <div class="service-picker-meta">
             <span class="service-picker-name">${esc(s.name)}${bestBadge}</span>
             <span class="tiny">${esc(s.cards||"Tarot reading")}</span>
           </div>
+        </label>
+        <div class="service-picker-right">
+          <div class="picker-price-col">${priceHtml}</div>
+          <div class="qty-stepper${isChecked?" active":""}">
+            <button type="button" aria-label="Kurangi jumlah ${esc(s.name)}" ${qty<=0?"disabled":""} onclick="adjustServiceQty('${esc(sid)}',-1)">−</button>
+            <span class="qty-val" aria-live="polite">${qty}</span>
+            <button type="button" aria-label="Tambah jumlah ${esc(s.name)}" onclick="adjustServiceQty('${esc(sid)}',1)">+</button>
+          </div>
         </div>
-        <div class="picker-price-col">${(()=>{const pr=getServicePromoPricing(s);return pr.eligibleDiscount?`<span class="picker-price-old">${esc(pr.origLabel)}</span><span class="picker-price-new">${esc(pr.finalLabel)}</span>`:`<span class="service-picker-price">${esc(pr.origLabel)}</span>`;})()}</div>
-      </label>`;
+      </div>`;
     }).join("");
   }
+  syncAddonStepperUI();
   updateOrderEstimate();
 }
+window.setServiceQty=(sid,nextQty)=>{
+  const key=String(sid);
+  const q=Math.max(0,Math.floor(Number(nextQty)||0));
+  if(q<=0)selectedServiceQty.delete(key);
+  else selectedServiceQty.set(key,q);
+  renderServicePicker();
+};
+window.adjustServiceQty=(sid,delta)=>{
+  const key=String(sid);
+  const cur=Math.max(0,Math.floor(Number(selectedServiceQty.get(key))||0));
+  window.setServiceQty(key,cur+Number(delta||0));
+};
 window.toggleServiceSelection=(sid,forcedState)=>{
   const key=String(sid);
-  const shouldAdd=typeof forcedState==="boolean"?forcedState:!selectedServiceIds.has(key);
-  if(shouldAdd)selectedServiceIds.add(key);
-  else selectedServiceIds.delete(key);
+  const cur=Math.max(0,Math.floor(Number(selectedServiceQty.get(key))||0));
+  const shouldAdd=typeof forcedState==="boolean"?forcedState:cur===0;
+  if(shouldAdd)selectedServiceQty.set(key,cur>0?cur:1);
+  else selectedServiceQty.delete(key);
   renderServicePicker();
 };
 function renderServices(){
@@ -1902,7 +2408,9 @@ function renderServices(){
   }
 }
 window.chooseService=id=>{
-  selectedServiceIds.add(String(id));
+  const key=String(id);
+  const cur=Math.max(0,Math.floor(Number(selectedServiceQty.get(key))||0));
+  selectedServiceQty.set(key,cur+1);
   go("order");
   resetOrderView();
   renderServicePicker();
@@ -2013,16 +2521,25 @@ function resetOrderView(){
 }
 document.getElementById("servicePickerSearch").oninput=()=>renderServicePicker();
 document.getElementById("clearSelectedServicesBtn").onclick=()=>{
-  selectedServiceIds.clear();
+  selectedServiceQty.clear();
   renderServicePicker();
 };
-["addonExtraOracle","addonOracleMsg","addonExtraQ"].forEach(name=>{
-  const el=document.querySelector(`input[name="${name}"]`);
-  if(el)el.addEventListener("change",updateOrderEstimate);
-});
+document.getElementById("addonExtraOracleDec").onclick=()=>{
+  addonExtraOracleQty=Math.max(0,addonExtraOracleQty-1);
+  syncAddonStepperUI();
+  updateOrderEstimate();
+};
+document.getElementById("addonExtraOracleInc").onclick=()=>{
+  addonExtraOracleQty+=1;
+  syncAddonStepperUI();
+  updateOrderEstimate();
+};
+const extraQCheckbox=document.querySelector('input[name="addonExtraQ"]');
+if(extraQCheckbox)extraQCheckbox.addEventListener("change",updateOrderEstimate);
 document.getElementById("newOrderBtn").onclick=()=>{
   document.getElementById("orderForm").reset();
-  selectedServiceIds.clear();
+  selectedServiceQty.clear();
+  addonExtraOracleQty=0;
   const searchEl=document.getElementById("servicePickerSearch");
   if(searchEl)searchEl.value="";
   renderServicePicker();
@@ -2049,17 +2566,24 @@ document.getElementById("orderForm").onsubmit=async e=>{
   const f=new FormData(e.target);
   const selectedList=getSelectedServicesList();
   if(!selectedList.length)return toast("Silakan pilih minimal 1 paket layanan terlebih dahulu.");
-  const serviceNamesJoined=selectedList.map(x=>x.name).join(", ");
+  const serviceNamesJoined=selectedList.map(x=>x.qty>1?`${x.name} (×${x.qty})`:x.name).join(", ");
   const promoCalc=computeOrderPromoTotals(selectedList);
   const serviceItems=selectedList.map(x=>{
     const pr=getServicePromoPricing(x);
+    const qty=Math.max(1,Math.floor(Number(x.qty)||1));
     return {
       id:getServiceId(x),
       name:x.name,
-      originalPrice:pr.origPrice,
-      discount:pr.discount,
-      price:pr.finalPrice,
-      priceLabel:pr.eligibleDiscount?`${pr.finalLabel} (normal ${pr.origLabel})`:pr.origLabel
+      qty,
+      unitOriginalPrice:pr.origPrice,
+      unitDiscount:pr.discount,
+      unitPrice:pr.finalPrice,
+      originalPrice:pr.origPrice*qty,
+      discount:pr.discount*qty,
+      price:pr.finalPrice*qty,
+      priceLabel:qty>1
+        ? `${qty}× ${pr.finalLabel} = ${rupiah(pr.finalPrice*qty)}`
+        : (pr.eligibleDiscount?`${pr.finalLabel} (normal ${pr.origLabel})`:pr.origLabel)
     };
   });
   const servicesBasePrice=promoCalc.subtotalAfterPromo;
@@ -2075,8 +2599,11 @@ document.getElementById("orderForm").onsubmit=async e=>{
   try{
     let addonTotal=0;
     const addons=[];
-    if(f.get("addonExtraOracle")){addonTotal+=2000;addons.push("Extra Oracle Card (+Rp2.000)");}
-    if(f.get("addonOracleMsg")){addonTotal+=2000;addons.push("Oracle Message tambahan (+Rp2.000)");}
+    if(addonExtraOracleQty>0){
+      const sub=addonExtraOracleQty*2000;
+      addonTotal+=sub;
+      addons.push(`Extra Oracle Card ×${addonExtraOracleQty} (+${rupiah(sub)})`);
+    }
     if(f.get("addonExtraQ")){addons.push("Pertanyaan tambahan (5~10K/question)");}
 
     const name=f.get("name").trim();
@@ -2110,6 +2637,7 @@ document.getElementById("orderForm").onsubmit=async e=>{
       promoFreeOracles:promoCalc.freeOracleTotal,
       price:servicesBasePrice+addonTotal,
       zodiac,
+      addonExtraOracleQty,
       addons,
       questions:f.get("questions").trim(),
       userNotes,
@@ -2150,7 +2678,7 @@ document.getElementById("orderForm").onsubmit=async e=>{
       <div class="receipt-row"><span>ID Pesanan</span><strong>${esc(orderCode)}</strong></div>
       <div class="receipt-row"><span>Nama</span><strong>${esc(orderPayload.name)}</strong></div>
       <div class="receipt-row"><span>Kontak</span><strong>${esc(orderPayload.contact)}</strong></div>
-      <div class="receipt-row"><span>Layanan${serviceItems.length>1?` (${serviceItems.length} paket)`:""}</span><strong>${serviceItems.length>1?serviceItems.map(x=>`${esc(x.name)} (${esc(x.priceLabel)})`).join("<br>"):esc(orderPayload.service)}</strong></div>
+      <div class="receipt-row"><span>Layanan${promoCalc.totalQty>1?` (${promoCalc.totalQty} paket)`:""}</span><strong>${(serviceItems.length>1||promoCalc.totalQty>1)?serviceItems.map(x=>`${esc(x.name)}${x.qty>1?` ×${x.qty}`:""} (${esc(x.priceLabel)})`).join("<br>"):esc(orderPayload.service)}</strong></div>
       <div class="receipt-row"><span>Metode Reading</span><strong>${esc(readingMethods.join(", "))}</strong></div>
       <div class="receipt-row"><span>Sistematika</span><strong>${esc(readingSystem)}</strong></div>
       ${orderPayload.promoName?`<div class="receipt-row"><span>Promo Aktif</span><strong style="color:var(--gold)">${esc(orderPayload.promoName)}</strong></div>`:""}
@@ -2181,6 +2709,7 @@ function isAdminAuthorized(){
 function detachAdminListeners(){
   if(unsubOrders){unsubOrders();unsubOrders=null;}
   if(unsubClients){unsubClients();unsubClients=null;}
+  if(unsubLoyalty){unsubLoyalty();unsubLoyalty=null;}
   ordersSnapLoaded=false;
   clientsSnapLoaded=false;
 }
@@ -2216,6 +2745,13 @@ function attachAdminListeners(){
     autoSyncPublicStatsIfNeeded();
   },err=>{
     console.error("Firestore clients error:",err);
+  });
+
+  unsubLoyalty=onSnapshot(collection(db,"loyalty"),snap=>{
+    loyaltyRecords=snap.docs.map(d=>({docId:d.id,...d.data()}));
+    if(isAdminAuthorized())renderLoyaltyAdmin();
+  },err=>{
+    console.warn("Firestore loyalty listener waiting for rules:",err);
   });
 }
 
@@ -2402,17 +2938,28 @@ function orderRows(list){
 window.changeStatus=async(oid,status)=>{
   if(!isAdminAuthorized())return;
   const targetOrder=orders.find(o=>String(o.docId||o.id)===String(oid));
+  let loyaltyMsg="";
+  const shouldAward=targetOrder && ["Paid","Completed"].includes(status) && !targetOrder.loyaltyAwarded;
   if(db){
-    await updateDoc(doc(db,"orders",oid),{status});
+    const patch={status,...(shouldAward?{loyaltyAwarded:true}:{})};
+    await updateDoc(doc(db,"orders",oid),patch);
     if(targetOrder)await syncOrderQueueDoc(oid,{...targetOrder,status});
   }else{
-    orders=orders.map(o=>(o.docId||o.id)===oid?{...o,status}:o);
+    orders=orders.map(o=>(o.docId||o.id)===oid?{...o,status,...(shouldAward?{loyaltyAwarded:true}:{})}:o);
     saveLocal("ts_orders",orders);
     renderAdmin();
     renderPublicQueue();
   }
+  if(shouldAward){
+    try{
+      const res=await awardLoyaltyFromOrder(targetOrder);
+      if(res&&res.earnedPoints>0)loyaltyMsg=` +${res.earnedPoints} poin loyalty ditambahkan (3 poin = 1 stempel).`;
+    }catch(err){
+      console.warn("Gagal menambah poin loyalty:",err);
+    }
+  }
   await syncPublicStatsToCloud(false);
-  toast(status==="In Progress"?"Status diubah ke In Progress & masuk daftar antrian publik.":"Status pesanan diperbarui.");
+  toast((status==="In Progress"?"Status diubah ke In Progress & masuk daftar antrian publik.":"Status pesanan diperbarui.")+loyaltyMsg);
 };
 
 window.deleteOrder=async oid=>{
@@ -2634,6 +3181,7 @@ function renderAdmin(){
   document.getElementById("financeRevenue").textContent=rupiah(revenue);
   document.getElementById("financePaid").textContent=paid.length;
   document.getElementById("financeList").innerHTML=paid.length?orderRows(paid):'<div class="empty">Belum ada pemasukan tercatat. Ubah status pesanan menjadi Paid atau Completed untuk mencatat pembayaran.</div>';
+  renderLoyaltyAdmin();
 }
 
 window.toggleBestSeller=async(sid,nextVal)=>{
@@ -2656,7 +3204,8 @@ document.getElementById("autoBestSellerBtn").onclick=async()=>{
     if(Array.isArray(o.services)&&o.services.length){
       o.services.forEach(item=>{
         const key=String(item.name||"").trim().toLowerCase();
-        if(key)counts.set(key,(counts.get(key)||0)+1);
+        const qty=Math.max(1,Number(item.qty)||1);
+        if(key)counts.set(key,(counts.get(key)||0)+qty);
       });
     }else{
       const key=String(o.service||"").trim().toLowerCase();
@@ -2859,6 +3408,7 @@ window.resetDailyCard=()=>{
 };
 
 renderDailyCard();
+renderLoyaltyPage();
 </script>
 </body>
 </html>
