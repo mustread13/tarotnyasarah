@@ -830,10 +830,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
             <div class="stat"><small>Siap Klaim (≥3 stempel)</small><strong id="statLoyaltyReady">0</strong></div>
             <div class="stat"><small>Kartu Penuh (10 stempel)</small><strong id="statLoyaltyFull">0</strong></div>
           </div>
+          <div id="loyaltyRulesWarning" class="notice warn hidden" style="margin-bottom:14px">
+            <strong>Firestore Rules untuk <code>loyalty</code> belum aktif!</strong> Tambahkan rule <code>match /loyalty/{clientId} { allow read: if true; allow write: if request.auth != null; }</code> di Firebase Console → Firestore Database → Rules, lalu klik Publish.
+          </div>
           <div class="toolbar">
             <h2>Kelola Loyalty Card (10 Stempel)</h2>
             <div class="actionsrow">
               <input id="loyaltyAdminSearch" class="searchbar" placeholder="Cari nama / kontak...">
+              <button class="btn secondary small" id="syncLoyaltyFromOrdersBtn">↻ Sinkronkan dari Pesanan</button>
               <button class="btn small" id="addLoyaltyManualBtn">+ Atur Poin Klien</button>
             </div>
           </div>
@@ -1200,6 +1204,10 @@ let unsubClients=null;
 let unsubLoyalty=null;
 let loyaltyRecords=[];
 let activeLoyaltyLookup=null;
+let loyaltyRulesError=false;
+let loyaltySnapLoaded=false;
+let loyaltySyncInProgress=false;
+let loyaltyAutoSyncSignature="";
 let ordersSnapLoaded=false;
 let clientsSnapLoaded=false;
 let lastOrderText="";
@@ -1872,6 +1880,72 @@ function findLoyaltyByKey(contactKey){
   return found?normalizeLoyaltyDoc(contactKey,found):null;
 }
 
+/* Kartu turunan dari pesanan Paid/Completed.
+   Dipakai supaya klien yang pesanannya sudah Completed tetap muncul di list
+   walau dokumen di koleksi 'loyalty' belum terbentuk (pesanan lama, sudah
+   pernah Paid, atau write ke Firestore sempat gagal / terhalang Rules). */
+function getDerivedLoyaltyFromOrders(){
+  const agg=new Map();
+  orders
+    .filter(o=>["Paid","Completed"].includes(o.status))
+    .forEach(o=>{
+      const key=o.contactKey||toClientKey(o.contact);
+      if(!key||key==="ig_")return;
+      const cur=agg.get(key)||{name:o.name||"Klien",contact:o.contact||key,totalRp:0,orderCount:0,updatedAtMs:0};
+      cur.name=o.name||cur.name;
+      cur.contact=o.contact||cur.contact;
+      cur.totalRp+=Math.max(0,Math.floor(Number(o.price)||0));
+      cur.orderCount+=1;
+      cur.updatedAtMs=Math.max(cur.updatedAtMs,Number(o.createdAtMs)||0);
+      agg.set(key,cur);
+    });
+  const out=new Map();
+  agg.forEach((info,key)=>{
+    const totalPoints=Math.floor(info.totalRp/LOYALTY_POINT_VALUE);
+    const cyclePoints=Math.min(LOYALTY_MAX_POINTS_PER_CYCLE,totalPoints);
+    out.set(key,{
+      ...normalizeLoyaltyDoc(key,{
+        maskedName:maskClientName(info.name),
+        cyclePoints,
+        stamps:Math.min(LOYALTY_MAX_STAMPS,Math.floor(cyclePoints/LOYALTY_POINTS_PER_STAMP)),
+        totalPoints,
+        cyclesCompleted:0,
+        carryRemainder:info.totalRp%LOYALTY_POINT_VALUE,
+        updatedAtMs:info.updatedAtMs
+      }),
+      displayName:info.name,
+      contact:info.contact,
+      orderCount:info.orderCount,
+      isDerived:true
+    });
+  });
+  return out;
+}
+
+function upsertLocalLoyaltyRecord(rec){
+  if(!rec)return;
+  const key=rec.contactKey||rec.docId;
+  if(!key)return;
+  const idx=loyaltyRecords.findIndex(x=>(x.contactKey||x.docId)===key);
+  const entry={docId:key,...rec,contactKey:key};
+  if(idx>=0)loyaltyRecords[idx]={...loyaltyRecords[idx],...entry};
+  else loyaltyRecords.unshift(entry);
+}
+
+/* Backfill otomatis: begitu pesanan + loyalty selesai dimuat di admin,
+   klien Paid/Completed yang kartunya belum ada langsung disinkronkan
+   sekali, tanpa harus klik tombol sinkron manual. */
+function maybeAutoSyncLoyalty(){
+  if(!db||!isAdminAuthorized()||!ordersSnapLoaded||!loyaltySnapLoaded||loyaltySyncInProgress)return;
+  const stored=new Set(loyaltyRecords.map(x=>x.contactKey||x.docId));
+  const missing=[...getDerivedLoyaltyFromOrders().keys()].filter(k=>!stored.has(k)).sort();
+  if(!missing.length)return;
+  const sig=missing.join("|");
+  if(sig===loyaltyAutoSyncSignature)return;
+  loyaltyAutoSyncSignature=sig;
+  syncLoyaltyFromOrders({onlyMissing:true,auto:true});
+}
+
 function renderMilestoneCards(stamps){
   return LOYALTY_MILESTONES.map(m=>{
     const unlocked=stamps>=m.step;
@@ -2015,8 +2089,10 @@ async function upsertLoyaltyRecord(contactKey,name,updater){
     }catch{
       current=findLoyaltyByKey(contactKey)||normalizeLoyaltyDoc(contactKey,{maskedName:maskClientName(name||"Klien")});
     }
-    const next={...updater(current),contactKey,maskedName:maskClientName(name||current.maskedName||"Klien"),updatedAtMs:Date.now()};
+    const next={...updater(current),docId:contactKey,contactKey,maskedName:maskClientName(name||current.maskedName||"Klien"),updatedAtMs:Date.now()};
     await setDoc(ref,next,{merge:true});
+    upsertLocalLoyaltyRecord(next);
+    if(isAdminAuthorized())renderLoyaltyAdmin();
     return next;
   }else{
     const list=getLocalLoyaltyList();
@@ -2035,9 +2111,8 @@ async function upsertLoyaltyRecord(contactKey,name,updater){
 async function awardLoyaltyFromOrder(orderData){
   if(!orderData||orderData.loyaltyAwarded)return false;
   const price=Math.max(0,Math.floor(Number(orderData.price)||0));
-  if(price<=0)return false;
   const contactKey=orderData.contactKey||toClientKey(orderData.contact);
-  if(!contactKey)return false;
+  if(!contactKey||contactKey==="ig_")return false;
   let earnedPoints=0;
   await upsertLoyaltyRecord(contactKey,orderData.name,cur=>{
     const totalRp=cur.carryRemainder+price;
@@ -2108,19 +2183,29 @@ document.getElementById("addLoyaltyManualBtn").onclick=async()=>{
 };
 
 function renderLoyaltyAdmin(){
+  const warnEl=document.getElementById("loyaltyRulesWarning");
+  if(warnEl)warnEl.classList.toggle("hidden",!loyaltyRulesError);
   const tableEl=document.getElementById("loyaltyAdminTable");
   if(!tableEl)return;
   const list=db?loyaltyRecords:getLocalLoyaltyList();
   const clientsByKey=new Map(mergedClientsList().map(c=>[c.clientKey,c]));
-  const normalized=list.map(item=>{
+  const storedKeys=new Set(list.map(item=>item.contactKey||item.docId));
+  const derived=[...getDerivedLoyaltyFromOrders().values()]
+    .filter(r=>!storedKeys.has(r.contactKey))
+    .map(r=>{
+      const c=clientsByKey.get(r.contactKey);
+      return {...r,displayName:c?.name||r.displayName,contact:c?.contact||r.contact};
+    });
+  const normalized=[...list.map(item=>{
     const key=item.contactKey||item.docId;
     const c=clientsByKey.get(key);
     return {
       ...normalizeLoyaltyDoc(key,item),
       displayName:c?.name||item.maskedName||"Klien",
-      contact:c?.contact||key
+      contact:c?.contact||key,
+      isDerived:false
     };
-  }).sort((a,b)=>b.cyclePoints-a.cyclePoints||b.updatedAtMs-a.updatedAtMs);
+  }),...derived].sort((a,b)=>b.cyclePoints-a.cyclePoints||b.updatedAtMs-a.updatedAtMs);
 
   const cardsCountEl=document.getElementById("statLoyaltyCards");
   const readyCountEl=document.getElementById("statLoyaltyReady");
@@ -2142,20 +2227,130 @@ function renderLoyaltyAdmin(){
     const unlocked=LOYALTY_MILESTONES.filter(m=>r.stamps>=m.step).map(m=>`#${m.step}`);
     const safeName=esc(r.displayName).replace(/'/g,"&#39;");
     return `<tr>
-      <td><b>${esc(r.displayName)}</b><br><span class="tiny">${esc(r.contact)}</span></td>
+      <td><b>${esc(r.displayName)}</b><br><span class="tiny">${esc(r.contact)}</span>${r.isDerived?`<br><span class="tiny" style="color:var(--warn)">Dari ${r.orderCount} pesanan Paid/Completed · belum tersinkron ke cloud</span>`:""}</td>
       <td><b>${r.stamps} / 10 stempel</b> · <span class="tiny">${r.cyclePoints}/${LOYALTY_MAX_POINTS_PER_CYCLE} poin</span><div class="mini-bar"><span style="width:${pct}%"></span></div>${r.carryRemainder>0?`<span class="tiny">Sisa: ${rupiah(r.carryRemainder)}</span>`:""}</td>
       <td>${r.totalPoints} poin<br><span class="tiny">Reset selesai: ${r.cyclesCompleted}×</span></td>
       <td>${unlocked.length?`<span class="pill" style="border-color:var(--gold);color:var(--gold)">Siap Klaim: ${unlocked.join(", ")}</span>`:'<span class="tiny">Belum tercapai</span>'}</td>
       <td><div class="actionsrow">
-        <button class="btn secondary small" onclick="adjustLoyaltyStamps('${esc(r.contactKey)}','${safeName}',-1)" ${r.cyclePoints<=0?"disabled":""}>−1 Poin</button>
+        ${r.isDerived
+          ? `<button class="btn small" onclick="syncLoyaltyFromOrders({onlyMissing:true})">↻ Sinkronkan Kartu Ini</button>`
+          : `<button class="btn secondary small" onclick="adjustLoyaltyStamps('${esc(r.contactKey)}','${safeName}',-1)" ${r.cyclePoints<=0?"disabled":""}>−1 Poin</button>
         <button class="btn secondary small" onclick="adjustLoyaltyStamps('${esc(r.contactKey)}','${safeName}',1)" ${r.cyclePoints>=LOYALTY_MAX_POINTS_PER_CYCLE?"disabled":""}>+1 Poin</button>
-        <button class="btn danger small" onclick="resetLoyaltyCard('${esc(r.contactKey)}','${safeName}')">Reset ke 0</button>
+        <button class="btn danger small" onclick="resetLoyaltyCard('${esc(r.contactKey)}','${safeName}')">Reset ke 0</button>`}
       </div></td>
     </tr>`;
   }).join("")}</tbody></table>`;
 }
 
 document.getElementById("loyaltyAdminSearch").oninput=()=>renderLoyaltyAdmin();
+
+async function syncLoyaltyFromOrders(options={}){
+  if(!isAdminAuthorized()||loyaltySyncInProgress)return false;
+  const onlyMissing=Boolean(options.onlyMissing);
+  const eligible=orders
+    .filter(o=>["Paid","Completed"].includes(o.status))
+    .sort((a,b)=>(a.createdAtMs||0)-(b.createdAtMs||0));
+  if(!eligible.length){
+    if(!options.auto)toast("Belum ada pesanan berstatus Paid / Completed.");
+    return false;
+  }
+
+  const btn=document.getElementById("syncLoyaltyFromOrdersBtn");
+  loyaltySyncInProgress=true;
+  if(btn){btn.disabled=true;btn.textContent="Menyinkronkan...";}
+  try{
+    // Hitung ulang dari seluruh pesanan Paid/Completed per kontak agar akurat & tidak dobel.
+    // Mode onlyMissing (otomatis / tombol di kartu turunan) hanya membuat kartu
+    // yang belum ada, jadi poin manual kartu lain tidak tertimpa.
+    const storedKeys=new Set((db?loyaltyRecords:getLocalLoyaltyList()).map(x=>x.contactKey||x.docId));
+    const agg=new Map();
+    eligible.forEach(o=>{
+      const key=o.contactKey||toClientKey(o.contact);
+      if(!key||key==="ig_")return;
+      if(onlyMissing&&storedKeys.has(key))return;
+      const cur=agg.get(key)||{name:o.name||"Klien",totalRp:0,orderIds:[]};
+      cur.name=o.name||cur.name;
+      cur.totalRp+=Math.max(0,Math.floor(Number(o.price)||0));
+      cur.orderIds.push(o.docId||o.id);
+      agg.set(key,cur);
+    });
+
+    if(!agg.size){
+      if(!options.auto)toast("Semua klien Paid/Completed sudah punya kartu loyalty.");
+      renderLoyaltyAdmin();
+      return true;
+    }
+
+    let syncedClients=0;
+    for(const [key,info] of agg.entries()){
+      const totalPts=Math.floor(info.totalRp/LOYALTY_POINT_VALUE);
+      const carry=info.totalRp%LOYALTY_POINT_VALUE;
+      const existing=findLoyaltyByKey(key);
+      const cycles=existing?existing.cyclesCompleted:0;
+      const usedPts=cycles*LOYALTY_MAX_POINTS_PER_CYCLE;
+      const cyclePts=Math.min(LOYALTY_MAX_POINTS_PER_CYCLE,Math.max(0,totalPts-usedPts));
+      const stamps=Math.min(LOYALTY_MAX_STAMPS,Math.floor(cyclePts/LOYALTY_POINTS_PER_STAMP));
+      const payload={
+        contactKey:key,
+        maskedName:maskClientName(info.name),
+        cyclePoints:cyclePts,
+        stamps,
+        totalPoints:totalPts,
+        cyclesCompleted:cycles,
+        carryRemainder:carry,
+        updatedAtMs:Date.now()
+      };
+      if(db){
+        await setDoc(doc(db,"loyalty",key),payload,{merge:true});
+        upsertLocalLoyaltyRecord({docId:key,...payload});
+      }else{
+        const list=getLocalLoyaltyList();
+        const idx=list.findIndex(x=>(x.contactKey||x.docId)===key);
+        const rec={docId:key,...payload};
+        if(idx>=0)list[idx]=rec;
+        else list.unshift(rec);
+        saveLocalLoyaltyList(list);
+        loyaltyRecords=list;
+      }
+      syncedClients+=1;
+    }
+
+    const syncedKeys=new Set(agg.keys());
+    const toMark=eligible.filter(o=>!o.loyaltyAwarded&&syncedKeys.has(o.contactKey||toClientKey(o.contact)));
+    if(db){
+      await Promise.all(toMark.map(o=>
+        updateDoc(doc(db,"orders",o.docId||o.id),{loyaltyAwarded:true}).catch(()=>{})
+      ));
+      const markedIds=new Set(toMark.map(o=>String(o.docId||o.id)));
+      orders=orders.map(o=>markedIds.has(String(o.docId||o.id))?{...o,loyaltyAwarded:true}:o);
+    }else{
+      orders=orders.map(o=>["Paid","Completed"].includes(o.status)&&syncedKeys.has(o.contactKey||toClientKey(o.contact))?{...o,loyaltyAwarded:true}:o);
+      saveLocal("ts_orders",orders);
+    }
+
+    loyaltyRulesError=false;
+    renderLoyaltyAdmin();
+    toast(options.auto
+      ? `Kartu loyalty otomatis ditambahkan untuk ${syncedClients} klien dari pesanan Paid/Completed.`
+      : `Berhasil sinkronisasi ${syncedClients} kartu loyalty dari ${eligible.length} pesanan Paid/Completed.`);
+    return true;
+  }catch(err){
+    console.error("Gagal sinkronisasi loyalty:",err);
+    if(String(err?.code||"").includes("permission")){
+      loyaltyRulesError=true;
+      renderLoyaltyAdmin();
+      toast("Gagal menyimpan ke Firebase: pastikan Firestore Rules koleksi 'loyalty' sudah di-Publish!");
+    }else{
+      toast("Gagal sinkronisasi: "+(err.message||"cek koneksi."));
+    }
+    return false;
+  }finally{
+    loyaltySyncInProgress=false;
+    if(btn){btn.disabled=false;btn.textContent="↻ Sinkronkan dari Pesanan";}
+  }
+}
+window.syncLoyaltyFromOrders=syncLoyaltyFromOrders;
+document.getElementById("syncLoyaltyFromOrdersBtn").onclick=()=>syncLoyaltyFromOrders();
 
 /* --- PUBLIC QUEUE RENDERING & LOOKUP (ON PROGRESS ONLY) --- */
 function getLocalQueueFromOrders(){
@@ -2712,6 +2907,8 @@ function detachAdminListeners(){
   if(unsubLoyalty){unsubLoyalty();unsubLoyalty=null;}
   ordersSnapLoaded=false;
   clientsSnapLoaded=false;
+  loyaltySnapLoaded=false;
+  loyaltyAutoSyncSignature="";
 }
 
 function autoSyncPublicStatsIfNeeded(){
@@ -2732,6 +2929,7 @@ function attachAdminListeners(){
     ordersSnapLoaded=true;
     renderAdmin();
     autoSyncPublicStatsIfNeeded();
+    maybeAutoSyncLoyalty();
   },err=>{
     console.error("Firestore orders error:",err);
     toast("Gagal memuat pesanan: "+(err.message||"Cek Firestore Rules."));
@@ -2748,10 +2946,17 @@ function attachAdminListeners(){
   });
 
   unsubLoyalty=onSnapshot(collection(db,"loyalty"),snap=>{
+    loyaltyRulesError=false;
+    loyaltySnapLoaded=true;
     loyaltyRecords=snap.docs.map(d=>({docId:d.id,...d.data()}));
     if(isAdminAuthorized())renderLoyaltyAdmin();
+    maybeAutoSyncLoyalty();
   },err=>{
+    loyaltyRulesError=true;
+    loyaltySnapLoaded=true;
     console.warn("Firestore loyalty listener waiting for rules:",err);
+    if(isAdminAuthorized())renderLoyaltyAdmin();
+    maybeAutoSyncLoyalty();
   });
 }
 
@@ -2811,6 +3016,7 @@ if(auth){
       detachAdminListeners();
       orders=[];
       cloudClients=[];
+      loyaltyRecords=[];
     }
     syncAdminView();
   });
@@ -2938,28 +3144,60 @@ function orderRows(list){
 window.changeStatus=async(oid,status)=>{
   if(!isAdminAuthorized())return;
   const targetOrder=orders.find(o=>String(o.docId||o.id)===String(oid));
+  const isPaidOrCompleted=["Paid","Completed"].includes(status);
+  const contactKey=targetOrder?(targetOrder.contactKey||toClientKey(targetOrder.contact)):null;
+  const hadLoyaltyCard=contactKey?Boolean(findLoyaltyByKey(contactKey)):false;
   let loyaltyMsg="";
-  const shouldAward=targetOrder && ["Paid","Completed"].includes(status) && !targetOrder.loyaltyAwarded;
+
+  // 1) Simpan statusnya dulu, supaya pesanan ini ikut terhitung
+  //    saat kartu loyalty diturunkan / disinkronkan dari pesanan.
   if(db){
-    const patch={status,...(shouldAward?{loyaltyAwarded:true}:{})};
-    await updateDoc(doc(db,"orders",oid),patch);
+    await updateDoc(doc(db,"orders",oid),{status});
     if(targetOrder)await syncOrderQueueDoc(oid,{...targetOrder,status});
-  }else{
-    orders=orders.map(o=>(o.docId||o.id)===oid?{...o,status,...(shouldAward?{loyaltyAwarded:true}:{})}:o);
+  }
+  orders=orders.map(o=>String(o.docId||o.id)===String(oid)?{...o,status}:o);
+  if(!db){
     saveLocal("ts_orders",orders);
-    renderAdmin();
     renderPublicQueue();
   }
-  if(shouldAward){
+
+  // 2) Baru urus loyalty-nya.
+  if(targetOrder&&isPaidOrCompleted&&!targetOrder.loyaltyAwarded){
     try{
-      const res=await awardLoyaltyFromOrder(targetOrder);
-      if(res&&res.earnedPoints>0)loyaltyMsg=` +${res.earnedPoints} poin loyalty ditambahkan (3 poin = 1 stempel).`;
+      const res=await awardLoyaltyFromOrder({...targetOrder,status});
+      if(res===false){
+        loyaltyMsg=" (Kartu loyalty belum dibuat: kontak pesanan kosong.)";
+      }else{
+        loyaltyRulesError=false;
+        loyaltyMsg=res.earnedPoints>0
+          ? ` +${res.earnedPoints} poin loyalty ditambahkan (3 poin = 1 stempel).`
+          : " Kartu loyalty dibuat, nominal tersimpan ke akumulasi poin.";
+        if(db){
+          await updateDoc(doc(db,"orders",oid),{loyaltyAwarded:true}).catch(()=>{});
+        }
+        orders=orders.map(o=>String(o.docId||o.id)===String(oid)?{...o,loyaltyAwarded:true}:o);
+        if(!db)saveLocal("ts_orders",orders);
+      }
     }catch(err){
-      console.warn("Gagal menambah poin loyalty:",err);
+      console.error("Gagal menambah poin loyalty:",err);
+      if(String(err?.code||"").includes("permission")){
+        loyaltyRulesError=true;
+        loyaltyMsg=" (Poin gagal masuk: cek Firestore Rules untuk koleksi 'loyalty'!)";
+      }else{
+        loyaltyMsg=" (Poin loyalty gagal disimpan: "+(err.message||"cek koneksi")+")";
+      }
     }
+  }else if(targetOrder&&isPaidOrCompleted&&targetOrder.loyaltyAwarded&&!hadLoyaltyCard){
+    // Pesanan lama sudah ditandai loyaltyAwarded (mis. dari status Paid)
+    // tapi kartunya tidak ada di koleksi 'loyalty'. Hitung ulang dari
+    // semua pesanan Paid/Completed klien ini, jangan dilewati begitu saja.
+    const ok=await syncLoyaltyFromOrders({onlyMissing:true,auto:true});
+    loyaltyMsg=ok?" Kartu loyalty klien ini ditambahkan dari riwayat pesanannya.":" (Kartu loyalty belum tersinkron, cek Firestore Rules 'loyalty'.)";
   }
+
   await syncPublicStatsToCloud(false);
   toast((status==="In Progress"?"Status diubah ke In Progress & masuk daftar antrian publik.":"Status pesanan diperbarui.")+loyaltyMsg);
+  if(isAdminAuthorized())renderAdmin();
 };
 
 window.deleteOrder=async oid=>{
