@@ -275,6 +275,21 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
 .loyalty-lookup-row .field{flex:1;min-width:210px}
 .mini-bar{width:96px;height:6px;border-radius:99px;background:#120c1d;border:1px solid var(--line);overflow:hidden;margin-top:4px}
 .mini-bar > span{display:block;height:100%;background:linear-gradient(90deg,#c9a9ff,#e8d3a5)}
+/* WA AUTO NOTIFY MODAL & SETTINGS */
+.wa-modal-backdrop{position:fixed;inset:0;z-index:60;background:#090612cc;backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
+.wa-modal{width:min(540px,100%);max-height:92vh;overflow-y:auto;background:linear-gradient(155deg,#2b2042,#171124);border:1.5px solid #9ed7bd99;border-radius:20px;padding:22px;box-shadow:0 24px 60px #0008}
+.wa-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.wa-modal-head h3{font:22px Georgia,serif;margin:6px 0 2px;color:#fff7ff}
+.wa-modal-meta{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.wa-modal textarea{min-height:130px;font-size:13px;line-height:1.5;background:#120d1d;border-color:#9ed7bd55}
+.wa-modal-close{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;width:32px;height:32px;display:grid;place-items:center;font-size:18px;line-height:1;flex-shrink:0}
+.wa-modal-close:hover{color:var(--ink);border-color:var(--lav)}
+.wa-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#171222;margin-bottom:8px;cursor:pointer;font-size:13px}
+.wa-toggle-row span{display:flex;align-items:center;gap:8px}
+.wa-toggle-row input{width:auto;margin:0;accent-color:var(--good)}
+.wa-tpl-group{margin-top:12px}
+.wa-tpl-group label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.wa-tpl-group textarea{min-height:76px;font-size:12.5px}
 @media(max-width:780px){.stamp-grid{gap:8px}.stamp-slot{min-height:66px;padding:8px 4px}.milestone-grid{grid-template-columns:1fr}.yearend-perks{grid-template-columns:1fr}.yearend-banner{padding:26px 18px}.promo-ribbon{font-size:11.5px}.daily-deck{grid-template-columns:repeat(3,1fr);gap:10px}.tarot-pick{height:178px}.tarot-back-sym{font-size:28px}.tarot-front-sym{font-size:30px}.tarot-front-name{font-size:13px}.daily-wrap{padding:22px 16px}.trust-grid,.public-stats-form,.service-picker-list,.quiz-options,.quiz-results{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.actions{justify-content:center}.orb{min-height:260px}.orb:before{width:230px;height:230px}.orb:after{width:185px;height:185px}.orbcore{width:135px;height:135px}.cards,.how,.status-selector,.choice-grid,.choice-grid.two{grid-template-columns:1fr}.adminlayout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:auto;min-height:68px;align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{width:100%;justify-content:space-between}.navlinks button{padding:7px 9px;font-size:13px}.section{padding:42px 0}.queue-item{flex-direction:column;align-items:flex-start}.status-banner{text-align:left}}
 </style>
 </head>
@@ -508,6 +523,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
             <div id="selectedServicesChips" class="selected-chips"></div>
             <div id="selectedPromoBreakdown" class="selected-promo-breakdown hidden"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Pilih Tarot Deck * <span class="tiny">(pilih salah satu deck yang ingin digunakan)</span></label>
+        <div class="choice-grid">
+          <label class="choice-chip"><input type="radio" name="tarotDeck" value="Van Gogh Tarot" required><span>Van Gogh Tarot</span></label>
+          <label class="choice-chip"><input type="radio" name="tarotDeck" value="The Wild Unknown Tarot" required><span>The Wild Unknown Tarot</span></label>
+          <label class="choice-chip"><input type="radio" name="tarotDeck" value="Basic Rider Waite Tarot" required><span>Basic Rider Waite Tarot</span></label>
         </div>
       </div>
 
@@ -919,6 +943,40 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
               </form>
             </div>
           </div>
+
+          <div class="card" style="margin-top:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <div>
+                <div class="eyebrow">WhatsApp Notification · 3 Trigger Otomatis</div>
+                <h3 style="margin:4px 0 0">Pesan WA Otomatis (Antrian #1, Completed, Stempel Loyalty)</h3>
+              </div>
+              <span class="pill live">1-Klik wa.me</span>
+            </div>
+            <p class="muted" style="font-size:13px;margin:8px 0 12px">Setiap kali klien naik ke <b>Antrian #1</b>, pesanan diubah ke <b>Completed</b>, atau klien mendapat <b>stempel Loyalty baru</b>, popup pesan WA akan otomatis muncul dengan teks yang siap kirim (1-klik). Placeholder yang bisa dipakai: <code>{nama}</code>, <code>{id}</code>, <code>{layanan}</code>, <code>{deck}</code>, <code>{stempel}</code>, <code>{poin}</code>, <code>{reward}</code>.</p>
+            <form id="waAutoSettingsForm">
+              <label class="wa-toggle-row"><span><input type="checkbox" id="waFlagQueue1"><strong>Aktifkan notifikasi Antrian #1</strong></span><span class="tiny">Saat masuk posisi #1</span></label>
+              <label class="wa-toggle-row"><span><input type="checkbox" id="waFlagCompleted"><strong>Aktifkan notifikasi Reading Completed</strong></span><span class="tiny">Saat status Completed</span></label>
+              <label class="wa-toggle-row"><span><input type="checkbox" id="waFlagLoyalty"><strong>Aktifkan notifikasi Stempel Loyalty Baru</strong></span><span class="tiny">Saat stempel bertambah</span></label>
+
+              <div class="wa-tpl-group">
+                <label for="waTplQueue1">Template Pesan — Antrian #1</label>
+                <textarea id="waTplQueue1"></textarea>
+              </div>
+              <div class="wa-tpl-group">
+                <label for="waTplCompleted">Template Pesan — Reading Completed</label>
+                <textarea id="waTplCompleted"></textarea>
+              </div>
+              <div class="wa-tpl-group">
+                <label for="waTplLoyalty">Template Pesan — Dapat Stempel Loyalty Card</label>
+                <textarea id="waTplLoyalty"></textarea>
+              </div>
+
+              <div class="actionsrow" style="margin-top:14px">
+                <button class="btn wa small" type="submit">Simpan Pengaturan Pesan WA</button>
+                <button class="btn secondary small" type="button" id="waTplResetBtn">Reset Template Default</button>
+              </div>
+            </form>
+          </div>
         </section>
       </div>
     </div>
@@ -939,6 +997,30 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(
     </div>
   </div></div>
 <footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>☾ Tarot Sarah · Non AI Tarot Reader · A space for reflection</span><div class="footer-links"><span>Tarot is for insight and self-reflection, not certainty.</span><a href="https://sarahnabila-13.itch.io/echoes-of-seven" target="_blank" rel="noopener">Game: Echoes of Seven (itch.io) ↗</a></div></div></footer>
+<div id="waNotifyModal" class="wa-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="waNotifyTitle">
+  <div class="wa-modal">
+    <div class="wa-modal-head">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span id="waNotifyBadge" class="pill live">Notifikasi WA</span>
+          <span id="waNotifyCounter" class="tiny"></span>
+        </div>
+        <h3 id="waNotifyTitle">Kirim Pesan WhatsApp ke Klien</h3>
+      </div>
+      <button type="button" class="wa-modal-close" id="waNotifyCloseBtn" aria-label="Tutup notifikasi">×</button>
+    </div>
+    <div id="waNotifyMeta" class="wa-modal-meta"></div>
+    <div class="field">
+      <label for="waNotifyText">Isi pesan (bisa diedit sebelum dikirim)</label>
+      <textarea id="waNotifyText"></textarea>
+    </div>
+    <div class="actionsrow" style="margin-top:14px">
+      <a id="waNotifySendBtn" class="btn wa" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+      <button type="button" class="btn secondary" id="waNotifyCopyBtn">Salin Pesan</button>
+      <button type="button" class="btn secondary" id="waNotifySkipBtn">Lewati / Tutup</button>
+    </div>
+  </div>
+</div>
 <div id="toast" class="toast hidden" role="status"></div>
 
 <script type="module">
@@ -1189,6 +1271,178 @@ let cloudClients=[];
 let publicQueue=[];
 let testimonials=[];
 let adminWhatsapp=readLocal("ts_admin_wa",DEFAULT_ADMIN_WA);
+
+const DEFAULT_WA_TEMPLATES={
+  queue1:"Halo {nama}! ☾ Pesanan Tarot Reading kamu ({id} — {layanan}{deck_line}) sekarang berada di *Antrian #1* dan sedang mulai Kak Sarah baca ya. Mohon ditunggu hasilnya ✨",
+  completed:"Halo {nama}! ☾ Bacaan Tarot Reading kamu ({id} — {layanan}{deck_line}) sudah *Completed*! Terima kasih sudah mempercayakan ruang refleksimu bersama Tarot Sarah. Semoga pesannya bermanfaat ya ✨",
+  loyalty:"Halo {nama}! ☾ Selamat, kamu baru saja mendapatkan stempel baru di *Moonlight Loyalty Card* Tarot Sarah!\n\nTotal stempel kamu sekarang: *{stempel}/10 stempel* ({poin}/30 poin){reward_line}\n\nTerima kasih sudah selalu setia membaca bersama Kak Sarah ✨"
+};
+const DEFAULT_WA_AUTO_FLAGS={queue1:true,completed:true,loyalty:true};
+let waTemplates={...DEFAULT_WA_TEMPLATES,...readLocal("ts_wa_templates",{})};
+let waAutoFlags={...DEFAULT_WA_AUTO_FLAGS,...readLocal("ts_wa_auto_flags",{})};
+let waNotifyQueue=[];
+let waNotifySentKeys=new Set();
+
+function formatWaTemplate(tpl,vars={}){
+  const deckVal=String(vars.deck||"").trim();
+  const rewardVal=String(vars.reward||"").trim();
+  return String(tpl||"")
+    .replaceAll("{nama}",vars.nama||"Kak")
+    .replaceAll("{id}",vars.id||"-")
+    .replaceAll("{layanan}",vars.layanan||"Tarot Reading")
+    .replaceAll("{deck}",deckVal||"-")
+    .replaceAll("{deck_line}",deckVal?` · Deck: ${deckVal}`:"")
+    .replaceAll("{stempel}",String(vars.stempel??0))
+    .replaceAll("{poin}",String(vars.poin??0))
+    .replaceAll("{reward}",rewardVal)
+    .replaceAll("{reward_line}",rewardVal?`\n🎁 *Reward baru terbuka:* ${rewardVal}`:"");
+}
+
+function getTopInProgressOrder(list=orders){
+  return [...list]
+    .filter(o=>o.status==="In Progress")
+    .sort((a,b)=>(a.createdAtMs||0)-(b.createdAtMs||0))[0]||null;
+}
+
+function syncWaAutoSettingsUI(){
+  const f1=document.getElementById("waFlagQueue1");
+  const f2=document.getElementById("waFlagCompleted");
+  const f3=document.getElementById("waFlagLoyalty");
+  const t1=document.getElementById("waTplQueue1");
+  const t2=document.getElementById("waTplCompleted");
+  const t3=document.getElementById("waTplLoyalty");
+  if(f1)f1.checked=Boolean(waAutoFlags.queue1);
+  if(f2)f2.checked=Boolean(waAutoFlags.completed);
+  if(f3)f3.checked=Boolean(waAutoFlags.loyalty);
+  if(t1&&document.activeElement!==t1)t1.value=waTemplates.queue1||DEFAULT_WA_TEMPLATES.queue1;
+  if(t2&&document.activeElement!==t2)t2.value=waTemplates.completed||DEFAULT_WA_TEMPLATES.completed;
+  if(t3&&document.activeElement!==t3)t3.value=waTemplates.loyalty||DEFAULT_WA_TEMPLATES.loyalty;
+}
+
+function buildWaNotifyHref(contact,text){
+  const raw=String(contact||"").trim();
+  const phone=normalizePhone(raw);
+  if(phone.length>=9&&!raw.startsWith("@")){
+    return {href:`https://wa.me/${phone}?text=${encodeURIComponent(text)}`,isWa:true,isIg:false};
+  }
+  if(raw.startsWith("@")){
+    return {href:`https://instagram.com/${encodeURIComponent(raw.slice(1))}`,isWa:false,isIg:true};
+  }
+  return {href:"",isWa:false,isIg:false};
+}
+
+function renderWaNotifyModal(){
+  const modal=document.getElementById("waNotifyModal");
+  if(!modal)return;
+  if(!waNotifyQueue.length){
+    modal.classList.add("hidden");
+    return;
+  }
+  const cur=waNotifyQueue[0];
+  document.getElementById("waNotifyBadge").textContent=cur.badge||"Notifikasi WA";
+  document.getElementById("waNotifyTitle").textContent=cur.title||"Kirim Pesan WhatsApp ke Klien";
+  document.getElementById("waNotifyCounter").textContent=waNotifyQueue.length>1?`1 dari ${waNotifyQueue.length} notifikasi`:"";
+  document.getElementById("waNotifyMeta").textContent=`Klien: ${cur.name||"-"} · Kontak: ${cur.contact||"-"}${cur.orderCode?` · ID: ${cur.orderCode}`:""}`;
+  const textEl=document.getElementById("waNotifyText");
+  textEl.value=cur.message||"";
+  const sendBtn=document.getElementById("waNotifySendBtn");
+  const skipBtn=document.getElementById("waNotifySkipBtn");
+  const target=buildWaNotifyHref(cur.contact,cur.message||"");
+  if(target.href){
+    sendBtn.classList.remove("hidden");
+    sendBtn.href=target.href;
+    sendBtn.className=target.isWa?"btn wa":"btn secondary";
+    sendBtn.textContent=target.isWa?(waNotifyQueue.length>1?"Kirim WA & Lanjut":"Kirim ke WhatsApp"):"Buka Instagram (Salin Pesan Dulu)";
+  }else{
+    sendBtn.classList.add("hidden");
+  }
+  skipBtn.textContent=waNotifyQueue.length>1?"Lewati & Lanjut":"Tutup";
+  modal.classList.remove("hidden");
+}
+
+function enqueueWaNotification(item){
+  if(!item||!item.contact)return;
+  const dedupeKey=item.dedupeKey||"";
+  if(dedupeKey&&(waNotifySentKeys.has(dedupeKey)||waNotifyQueue.some(x=>x.dedupeKey===dedupeKey)))return;
+  if(dedupeKey)waNotifySentKeys.add(dedupeKey);
+  waNotifyQueue.push(item);
+  renderWaNotifyModal();
+}
+
+function closeCurrentWaNotification(){
+  waNotifyQueue.shift();
+  renderWaNotifyModal();
+}
+
+function triggerQueue1Notification(order){
+  if(!waAutoFlags.queue1||!order||order.waNotifiedQueue1)return;
+  const oid=String(order.docId||order.id||"");
+  const code=order.orderCode||oid;
+  const msg=formatWaTemplate(waTemplates.queue1,{
+    nama:order.name,
+    id:code,
+    layanan:order.service,
+    deck:order.tarotDeck||""
+  });
+  if(db&&oid){
+    updateDoc(doc(db,"orders",oid),{waNotifiedQueue1:true}).catch(()=>{});
+  }
+  orders=orders.map(o=>String(o.docId||o.id)===oid?{...o,waNotifiedQueue1:true}:o);
+  if(!db)saveLocal("ts_orders",orders);
+  enqueueWaNotification({
+    dedupeKey:`queue1:${oid}`,
+    badge:"Antrian #1",
+    title:`${order.name} Sekarang di Antrian #1`,
+    name:order.name,
+    contact:order.contact,
+    orderCode:code,
+    message:msg
+  });
+}
+
+function triggerCompletedNotification(order){
+  if(!waAutoFlags.completed||!order)return;
+  const oid=String(order.docId||order.id||"");
+  const code=order.orderCode||oid;
+  const msg=formatWaTemplate(waTemplates.completed,{
+    nama:order.name,
+    id:code,
+    layanan:order.service,
+    deck:order.tarotDeck||""
+  });
+  enqueueWaNotification({
+    dedupeKey:`completed:${oid}:${Date.now()}`,
+    badge:"Reading Completed",
+    title:`Bacaan ${order.name} Sudah Completed`,
+    name:order.name,
+    contact:order.contact,
+    orderCode:code,
+    message:msg
+  });
+}
+
+function triggerLoyaltyStampNotification({contactKey,name,contact,prevStamps,newStamps,newCyclePoints}){
+  if(!waAutoFlags.loyalty||newStamps<=prevStamps)return;
+  const unlocked=LOYALTY_MILESTONES.filter(m=>prevStamps<m.step&&newStamps>=m.step);
+  const rewardText=unlocked.map(m=>`${m.title} (${m.reward})`).join("; ");
+  const resolvedContact=contact||(mergedClientsList().find(c=>c.clientKey===contactKey)?.contact)||"";
+  if(!resolvedContact)return;
+  const msg=formatWaTemplate(waTemplates.loyalty,{
+    nama:name,
+    stempel:newStamps,
+    poin:newCyclePoints,
+    reward:rewardText
+  });
+  enqueueWaNotification({
+    dedupeKey:`loyalty:${contactKey}:${newStamps}:${Date.now()}`,
+    badge:"Stempel Loyalty Baru",
+    title:`${name} Dapat Stempel Baru (${newStamps}/10)`,
+    name,
+    contact:resolvedContact,
+    orderCode:"",
+    message:msg
+  });
+}
 let readerStatus=readLocal("ts_reader_status","available");
 let readerStatusNote=readLocal("ts_reader_status_note","");
 let baseOrdersOffset=Number(readLocal("ts_base_orders",0))||0;
@@ -1695,6 +1949,7 @@ function buildWhatsAppMessage(order){
     `*Kontak:* ${order.contact}`,
     svcLines,
     ...promoLines,
+    `*Tarot Deck:* ${order.tarotDeck||"-"}`,
     `*Metode Reading:* ${methodsText}`,
     `*Sistematika:* ${order.readingSystem||"-"}`,
     order.addons?.length ? `*Add-On:* ${order.addons.join(", ")}` : null,
@@ -2114,7 +2369,9 @@ async function awardLoyaltyFromOrder(orderData){
   const contactKey=orderData.contactKey||toClientKey(orderData.contact);
   if(!contactKey||contactKey==="ig_")return false;
   let earnedPoints=0;
-  await upsertLoyaltyRecord(contactKey,orderData.name,cur=>{
+  let prevStamps=0;
+  const updated=await upsertLoyaltyRecord(contactKey,orderData.name,cur=>{
+    prevStamps=cur.stamps;
     const totalRp=cur.carryRemainder+price;
     earnedPoints=Math.floor(totalRp/LOYALTY_POINT_VALUE);
     const nextCarry=totalRp%LOYALTY_POINT_VALUE;
@@ -2128,18 +2385,36 @@ async function awardLoyaltyFromOrder(orderData){
       carryRemainder:nextCarry
     };
   });
-  return {earnedPoints,contactKey};
+  return {
+    earnedPoints,
+    contactKey,
+    prevStamps,
+    newStamps:updated.stamps,
+    newCyclePoints:updated.cyclePoints
+  };
 }
 
 window.adjustLoyaltyStamps=async(contactKey,name,deltaPoints)=>{
   if(!isAdminAuthorized())return;
+  let prevStamps=0;
   const updated=await upsertLoyaltyRecord(contactKey,name,cur=>{
+    prevStamps=cur.stamps;
     const d=Math.floor(Number(deltaPoints)||0);
     const nextCyclePoints=Math.max(0,Math.min(LOYALTY_MAX_POINTS_PER_CYCLE,cur.cyclePoints+d));
     const nextStamps=Math.min(LOYALTY_MAX_STAMPS,Math.floor(nextCyclePoints/LOYALTY_POINTS_PER_STAMP));
     const nextTotal=Math.max(0,cur.totalPoints+(d>0?d:0));
     return {...cur,cyclePoints:nextCyclePoints,stamps:nextStamps,totalPoints:nextTotal};
   });
+  if(updated.stamps>prevStamps){
+    triggerLoyaltyStampNotification({
+      contactKey,
+      name,
+      contact:"",
+      prevStamps,
+      newStamps:updated.stamps,
+      newCyclePoints:updated.cyclePoints
+    });
+  }
   toast(`${name}: ${updated.cyclePoints}/${LOYALTY_MAX_POINTS_PER_CYCLE} poin (${updated.stamps}/10 stempel).`);
 };
 
@@ -2691,6 +2966,15 @@ if(db){
         publicStatsUpdatedAt=data.publicStatsUpdatedAt;
         saveLocal("ts_public_stats_updated",publicStatsUpdatedAt);
       }
+      if(data.waTemplates&&typeof data.waTemplates==="object"){
+        waTemplates={...DEFAULT_WA_TEMPLATES,...data.waTemplates};
+        saveLocal("ts_wa_templates",waTemplates);
+      }
+      if(data.waAutoFlags&&typeof data.waAutoFlags==="object"){
+        waAutoFlags={...DEFAULT_WA_AUTO_FLAGS,...data.waAutoFlags};
+        saveLocal("ts_wa_auto_flags",waAutoFlags);
+      }
+      syncWaAutoSettingsUI();
       renderReaderStatus();
       renderPublicStats();
     }
@@ -2783,6 +3067,9 @@ document.getElementById("orderForm").onsubmit=async e=>{
   });
   const servicesBasePrice=promoCalc.subtotalAfterPromo;
 
+  const tarotDeck=String(f.get("tarotDeck")||"").trim();
+  if(!tarotDeck)return toast("Silakan pilih Tarot Deck terlebih dahulu.");
+
   const readingMethods=f.getAll("readingMethod").map(v=>String(v).trim()).filter(Boolean);
   if(!readingMethods.length)return toast("Silakan pilih minimal satu Metode Reading (Voice Note / PDF / Chat).");
 
@@ -2822,6 +3109,7 @@ document.getElementById("orderForm").onsubmit=async e=>{
       services:serviceItems,
       serviceIds:serviceItems.map(x=>x.id),
       serviceId:serviceItems[0].id,
+      tarotDeck,
       readingMethods,
       readingSystem,
       originalPrice:promoCalc.subtotalOriginal+addonTotal,
@@ -2874,6 +3162,7 @@ document.getElementById("orderForm").onsubmit=async e=>{
       <div class="receipt-row"><span>Nama</span><strong>${esc(orderPayload.name)}</strong></div>
       <div class="receipt-row"><span>Kontak</span><strong>${esc(orderPayload.contact)}</strong></div>
       <div class="receipt-row"><span>Layanan${promoCalc.totalQty>1?` (${promoCalc.totalQty} paket)`:""}</span><strong>${(serviceItems.length>1||promoCalc.totalQty>1)?serviceItems.map(x=>`${esc(x.name)}${x.qty>1?` ×${x.qty}`:""} (${esc(x.priceLabel)})`).join("<br>"):esc(orderPayload.service)}</strong></div>
+      <div class="receipt-row"><span>Tarot Deck</span><strong>${esc(tarotDeck)}</strong></div>
       <div class="receipt-row"><span>Metode Reading</span><strong>${esc(readingMethods.join(", "))}</strong></div>
       <div class="receipt-row"><span>Sistematika</span><strong>${esc(readingSystem)}</strong></div>
       ${orderPayload.promoName?`<div class="receipt-row"><span>Promo Aktif</span><strong style="color:var(--gold)">${esc(orderPayload.promoName)}</strong></div>`:""}
@@ -2987,6 +3276,7 @@ function syncAdminView(){
     document.getElementById("adminSyncBadge").className=db?"pill live":"pill demo";
     document.getElementById("adminWaInput").value=adminWhatsapp;
     document.getElementById("statusNoteInput").value=readerStatusNote;
+    syncWaAutoSettingsUI();
     const boInp=document.getElementById("baseOrdersInput");
     if(boInp)boInp.value=String(baseOrdersOffset);
     const bcInp=document.getElementById("baseClientsInput");
@@ -3077,6 +3367,60 @@ document.getElementById("waSettingsForm").onsubmit=async e=>{
   toast("Nomor WhatsApp admin disimpan ke Cloud.");
 };
 
+document.getElementById("waAutoSettingsForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!isAdminAuthorized())return;
+  waAutoFlags={
+    queue1:Boolean(document.getElementById("waFlagQueue1")?.checked),
+    completed:Boolean(document.getElementById("waFlagCompleted")?.checked),
+    loyalty:Boolean(document.getElementById("waFlagLoyalty")?.checked)
+  };
+  waTemplates={
+    queue1:(document.getElementById("waTplQueue1")?.value||"").trim()||DEFAULT_WA_TEMPLATES.queue1,
+    completed:(document.getElementById("waTplCompleted")?.value||"").trim()||DEFAULT_WA_TEMPLATES.completed,
+    loyalty:(document.getElementById("waTplLoyalty")?.value||"").trim()||DEFAULT_WA_TEMPLATES.loyalty
+  };
+  saveLocal("ts_wa_auto_flags",waAutoFlags);
+  saveLocal("ts_wa_templates",waTemplates);
+  if(db){
+    await setDoc(doc(db,"settings","store"),{waAutoFlags,waTemplates,updatedAt:serverTimestamp()},{merge:true});
+  }
+  toast("Template & toggle pesan WA otomatis disimpan.");
+};
+
+document.getElementById("waTplResetBtn").onclick=()=>{
+  waTemplates={...DEFAULT_WA_TEMPLATES};
+  document.getElementById("waTplQueue1").value=waTemplates.queue1;
+  document.getElementById("waTplCompleted").value=waTemplates.completed;
+  document.getElementById("waTplLoyalty").value=waTemplates.loyalty;
+  toast("Template dikembalikan ke default. Klik Simpan untuk menyimpan.");
+};
+
+document.getElementById("waNotifyText").oninput=e=>{
+  if(!waNotifyQueue.length)return;
+  const cur=waNotifyQueue[0];
+  cur.message=e.target.value;
+  const target=buildWaNotifyHref(cur.contact,cur.message);
+  const sendBtn=document.getElementById("waNotifySendBtn");
+  if(target.href&&sendBtn)sendBtn.href=target.href;
+};
+document.getElementById("waNotifySendBtn").onclick=()=>{
+  setTimeout(()=>{closeCurrentWaNotification();},150);
+};
+document.getElementById("waNotifyCopyBtn").onclick=async()=>{
+  const text=document.getElementById("waNotifyText")?.value||"";
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("Pesan WA disalin ke clipboard.");
+  }catch{
+    const ta=document.getElementById("waNotifyText");
+    if(ta){ta.select();document.execCommand("copy");}
+    toast("Pesan WA disalin.");
+  }
+};
+document.getElementById("waNotifySkipBtn").onclick=()=>closeCurrentWaNotification();
+document.getElementById("waNotifyCloseBtn").onclick=()=>closeCurrentWaNotification();
+
 document.getElementById("changePassForm").onsubmit=async e=>{
   e.preventDefault();
   if(!auth||!currentUser)return toast("Fitur ini aktif saat login dengan Firebase Authentication.");
@@ -3135,7 +3479,7 @@ function orderRows(list){
     const code=o.orderCode||o.id;
     const qPos=o.status==="In Progress"?onProgressList.findIndex(x=>(x.docId||x.id)===oid)+1:0;
     const methodsText=Array.isArray(o.readingMethods)&&o.readingMethods.length?o.readingMethods.join(", "):(o.readingMethod||"");
-    const formatBadge=[methodsText,o.readingSystem].filter(Boolean).join(" · ");
+    const formatBadge=[o.tarotDeck,methodsText,o.readingSystem].filter(Boolean).join(" · ");
     const replyMsg=`Halo ${o.name}, terima kasih sudah memesan *${o.service}* (${code}) di Tarot Sarah ☾`;
     return `<tr><td><b>${esc(code)}</b><br><span class="tiny">${new Date(o.date).toLocaleDateString("id-ID")}</span></td><td>${esc(o.name)}<br><span class="tiny">${esc(o.contact)}${o.zodiac?" · "+esc(o.zodiac):""}</span></td><td>${esc(o.service)}${formatBadge?`<br><span class="tiny" style="color:var(--gold)">${esc(formatBadge)}</span>`:""}</td><td>${rupiah(o.price)}</td><td><span class="status ${statusClass(o.status)}">${esc(o.status)}${qPos?` (#${qPos})`:""}</span></td><td><div class="actionsrow">${contactQuickLink(o.name,o.contact,replyMsg)}<select aria-label="Ubah status" onchange="changeStatus('${esc(oid)}',this.value)" style="width:auto;padding:6px;font-size:11px"><option ${o.status==="Awaiting Payment"?"selected":""}>Awaiting Payment</option><option ${o.status==="Paid"?"selected":""}>Paid</option><option ${o.status==="In Progress"?"selected":""}>In Progress</option><option ${o.status==="Completed"?"selected":""}>Completed</option><option ${o.status==="Cancelled"?"selected":""}>Cancelled</option></select><button class="btn danger small" onclick="deleteOrder('${esc(oid)}')">Hapus</button></div></td></tr><tr><td colspan="6"><span class="tiny">Pertanyaan: ${esc(o.questions)} ${o.notes?" · Catatan: "+esc(o.notes):""}</span></td></tr>`;
   }).join("")}</tbody></table>`;
@@ -3143,6 +3487,8 @@ function orderRows(list){
 
 window.changeStatus=async(oid,status)=>{
   if(!isAdminAuthorized())return;
+  const prevTopOrder=getTopInProgressOrder(orders);
+  const prevTopId=prevTopOrder?String(prevTopOrder.docId||prevTopOrder.id):"";
   const targetOrder=orders.find(o=>String(o.docId||o.id)===String(oid));
   const isPaidOrCompleted=["Paid","Completed"].includes(status);
   const contactKey=targetOrder?(targetOrder.contactKey||toClientKey(targetOrder.contact)):null;
@@ -3177,6 +3523,16 @@ window.changeStatus=async(oid,status)=>{
         }
         orders=orders.map(o=>String(o.docId||o.id)===String(oid)?{...o,loyaltyAwarded:true}:o);
         if(!db)saveLocal("ts_orders",orders);
+        if(res.newStamps>res.prevStamps){
+          triggerLoyaltyStampNotification({
+            contactKey:res.contactKey,
+            name:targetOrder.name,
+            contact:targetOrder.contact,
+            prevStamps:res.prevStamps,
+            newStamps:res.newStamps,
+            newCyclePoints:res.newCyclePoints
+          });
+        }
       }
     }catch(err){
       console.error("Gagal menambah poin loyalty:",err);
@@ -3195,6 +3551,15 @@ window.changeStatus=async(oid,status)=>{
     loyaltyMsg=ok?" Kartu loyalty klien ini ditambahkan dari riwayat pesanannya.":" (Kartu loyalty belum tersinkron, cek Firestore Rules 'loyalty'.)";
   }
 
+  if(targetOrder&&status==="Completed"){
+    triggerCompletedNotification({...targetOrder,status});
+  }
+  const nextTopOrder=getTopInProgressOrder(orders);
+  const nextTopId=nextTopOrder?String(nextTopOrder.docId||nextTopOrder.id):"";
+  if(nextTopOrder&&nextTopId!==prevTopId){
+    triggerQueue1Notification(nextTopOrder);
+  }
+
   await syncPublicStatsToCloud(false);
   toast((status==="In Progress"?"Status diubah ke In Progress & masuk daftar antrian publik.":"Status pesanan diperbarui.")+loyaltyMsg);
   if(isAdminAuthorized())renderAdmin();
@@ -3203,16 +3568,24 @@ window.changeStatus=async(oid,status)=>{
 window.deleteOrder=async oid=>{
   if(!isAdminAuthorized())return;
   if(!confirm("Hapus pesanan ini? (Data profil klien di tab Klien tetap aman tersimpan)"))return;
+  const prevTopOrder=getTopInProgressOrder(orders);
+  const prevTopId=prevTopOrder?String(prevTopOrder.docId||prevTopOrder.id):"";
   if(db){
     await Promise.all([
       deleteDoc(doc(db,"orders",oid)),
       deleteDoc(doc(db,"queue",oid)).catch(()=>{})
     ]);
-  }else{
-    orders=orders.filter(o=>(o.docId||o.id)!==oid);
+  }
+  orders=orders.filter(o=>String(o.docId||o.id)!==String(oid));
+  if(!db){
     saveLocal("ts_orders",orders);
     renderAdmin();
     renderPublicQueue();
+  }
+  const nextTopOrder=getTopInProgressOrder(orders);
+  const nextTopId=nextTopOrder?String(nextTopOrder.docId||nextTopOrder.id):"";
+  if(nextTopOrder&&nextTopId!==prevTopId){
+    triggerQueue1Notification(nextTopOrder);
   }
   await syncPublicStatsToCloud(false);
   toast("Pesanan dihapus.");
@@ -3365,7 +3738,7 @@ function renderAdmin(){
   if(pendingBadge)pendingBadge.textContent=pendingCount?`(${pendingCount})`:"";
 
   const oQuery=(document.getElementById("orderSearch")?.value||"").trim().toLowerCase();
-  const filteredOrders=oQuery?orders.filter(o=>[o.orderCode,o.name,o.contact,o.service,o.readingSystem,(o.readingMethods||[]).join(" "),o.questions].some(v=>String(v||"").toLowerCase().includes(oQuery))):orders;
+  const filteredOrders=oQuery?orders.filter(o=>[o.orderCode,o.name,o.contact,o.service,o.tarotDeck,o.readingSystem,(o.readingMethods||[]).join(" "),o.questions].some(v=>String(v||"").toLowerCase().includes(oQuery))):orders;
   document.getElementById("ordersTable").innerHTML=orderRows(filteredOrders);
 
   const cQuery=(document.getElementById("clientSearch")?.value||"").trim().toLowerCase();
@@ -3526,7 +3899,7 @@ window.removeService=async sid=>{
 
 document.getElementById("exportBtn").onclick=()=>{
   if(!isAdminAuthorized())return;
-  const csv=[["ID","Tanggal","Nama","Kontak","Layanan","Metode Reading","Sistematika","Harga","Status","Pertanyaan","Catatan"],...orders.map(o=>[o.orderCode||o.id,o.date,o.name,o.contact,o.service,(o.readingMethods||[]).join(", "),o.readingSystem||"",o.price,o.status,o.questions,o.notes])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const csv=[["ID","Tanggal","Nama","Kontak","Layanan","Tarot Deck","Metode Reading","Sistematika","Harga","Status","Pertanyaan","Catatan"],...orders.map(o=>[o.orderCode||o.id,o.date,o.name,o.contact,o.service,o.tarotDeck||"",(o.readingMethods||[]).join(", "),o.readingSystem||"",o.price,o.status,o.questions,o.notes])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
   a.download="tarot-sarah-orders.csv";
